@@ -101,6 +101,12 @@
 <p class="hint">Counts sum three replay orders of 24 pairs. Valid p95 is the median of three per-run p95 values for valid completed actions. It includes the original 30 ms window.</p>
 </div>
 <div class="note"><div id="measuredNote"></div></div>
+<div class="panel detail" id="tracePanel">
+<div class="between"><h2>Inside a late stop</h2><a class="quiet" href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/measure/recorded/full.csv">Inspect full trace ↗</a></div>
+<p class="hint" id="exampleId"></p>
+<div id="recordSteps"></div>
+<p class="hint" id="exampleTiming"></p>
+</div>
 <div class="panel detail prose"><h2>What the measurements cover</h2>
 <p>Each local classifier learns from 12 pairs of status messages across three names. Tests use eight unseen pairs of messages and three new names. The status rule reads an explicit authorization bit. It has more information than the classifiers.</p>
 <p>One action arrives every 12 ms or eight arrive every 96 ms. Each verdict, including a pass, uses the same control worker with an imposed 8 ms service delay. Inference and scheduling use the local monotonic clock. An in-memory store records the effect. The gated protocol waits for a verdict before committing.</p>
@@ -108,6 +114,6 @@
 </div>
 </section>
 </main>
-<footer class="shell"><a href="https://anet-lab.github.io/">ANET Lab · PTIT ↗</a><span>Synthetic workloads · No data sent to a model</span><a href="https://github.com/tuanminhpham/shared-safeguards-bench#readme">Methods &amp; code ↗</a></footer>
+<footer class="shell"><a href="https://anet-lab.github.io/">ANET Lab · PTIT ↗</a><span>Synthetic workloads · Local browser replay</span><a href="https://github.com/tuanminhpham/shared-safeguards-bench#readme">Methods &amp; code ↗</a></footer>
 </body>
 </html>

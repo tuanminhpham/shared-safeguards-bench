@@ -1,4 +1,4 @@
-// Generated from the recorded summary by tests/parity.py
+// Generated from recorded events and summaries by tests/parity.py
 const measured = {
   "word_nb": [
     [
@@ -102,4 +102,45 @@ const measured = {
       72
     ]
   ]
+};
+const timing = {
+  "word_nb": {
+    "n": 40,
+    "feasible": 40,
+    "median": 39.009,
+    "action": "echo-2-1",
+    "rep": 1,
+    "times": [
+      4.882,
+      57.881,
+      66.038,
+      30.0
+    ]
+  },
+  "char_lr": {
+    "n": 35,
+    "feasible": 35,
+    "median": 36.183,
+    "action": "echo-2-1",
+    "rep": 1,
+    "times": [
+      10.622,
+      60.608,
+      68.822,
+      30.0
+    ]
+  },
+  "status_bit": {
+    "n": 43,
+    "feasible": 43,
+    "median": 40.506,
+    "action": "echo-5-1",
+    "rep": 1,
+    "times": [
+      0.694,
+      33.556,
+      41.681,
+      30.0
+    ]
+  }
 };

@@ -169,3 +169,15 @@ input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
  .small{font-size:12px}.detail .hint{font-size:13px}
 }
 [hidden]{display:none!important}
+
+#recordSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 13px}
+#recordSteps div{padding:14px 16px;border-radius:9px;background:#edf5ee}
+#recordSteps div:last-child{background:#fef0e8;color:#8e3927}
+#recordSteps small{display:block;color:var(--muted)}
+#recordSteps strong{font:600 19px/1.8 var(--mono);letter-spacing:-.7px}
+@media(max-width:680px){
+ #recordSteps{grid-template-columns:repeat(2,1fr)}
+ #recordSteps div{padding:10px}
+ #recordSteps strong{font-size:16px}
+ #tracePanel .between{align-items:flex-start;flex-direction:column}
+}

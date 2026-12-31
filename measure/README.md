@@ -41,6 +41,12 @@ The measured order by prevented count remained unchanged across these conditions
 - In **async**, a stop must take effect strictly before arrival + 30 ms. Even if a callback wakes late, its delay cannot extend this fixed window. In **gate**, the sink waits for both the nominal deadline and the controller decision, then applies the verdict. If no verdict ever arrives the gate would stall. This probe assumes eventual delivery.
 - Each condition replays fixed requests. The protocol cannot change the future workload. The measured effect is specific to this queue and host. These results do not measure the behavior of autonomous agents, LLMs or production services.
 
+## Trace a late stop
+
+For a concrete example, filter the full log to `rep=1, monitor=word_nb, width=8, mode=async, action=echo-2-1`. Relative to arrival the alert was ready at 4.882 ms. The action had a 30 ms commit deadline. Control service began at 57.881 ms and the stop became effective at 66.038 ms. The dummy sink recorded a commit.
+
+For each flagged prohibited action that committed under burst async, subtract its own controller queue wait (`start_ns - verdict_ns`) from the effective time. With that single change, 40/40 late Word NB stops, 35/35 late character LR stops and 43/43 late status-bit stops fall strictly before their deadlines. This is a fixed-trace sensitivity calculation. A real capacity change could also affect inference, service time and arrival patterns. The [chart generator](../tests/parity.py) reproduces the calculation from the full trace.
+
 ## Inspect the data
 
 [Summary](recorded/summary.csv) contains 36 replay rows. [Sample](recorded/sample.csv) keeps the first eight requests of each condition in the first repetition. [Full trace](recorded/full.csv) contains all 1,728 actions. Group rows by `rep, monitor, width, mode`. Width 1 is paced and width 8 is burst.

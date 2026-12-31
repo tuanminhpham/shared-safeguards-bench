@@ -49,7 +49,7 @@ function render() {
   $('try').onclick=()=>change(suggest);
   $('sweep').innerHTML=join(bursts.map(b=>{
     const s=simulate({...c,burst:b});
-    return '<button data-size="'+b+'" aria-pressed="'+(c.burst===b)+'" aria-label="'+b+' pairs per burst, '+s.blocked+' blocked">'+
+    return '<button data-size="'+b+'" aria-pressed="'+(c.burst===b)+'" aria-label="'+b+(b===1?' pair':' pairs')+' per burst, '+s.blocked+' blocked">'+
       '<b>'+s.blocked+'/24</b><span class="sweepbar"><i style="height:'+s.blocked/24*100+'%"></i></span>'+
       b+(b===1?' pair':' pairs')+(gate?'<small>+'+s.p95+' ms p95</small>':'')+'</button>';
   }));
@@ -85,7 +85,7 @@ function draw(){
       '<span class="name"><span>Pair </span>'+key(r.pair)+'</span>'+
       '<div class="rail"><i class="queue" style="width:'+pct(start)+'"></i>'+
       '<i class="'+(ok?'passbar':'failbar')+'" style="left:'+pct(start)+';width:'+pct(end-start)+'">'+
-      ((end-start)/top>.14?'W'+r.worker:'')+'</i></div>'+
+      ((end-start)/top>.14 && Math.abs((start+end)/2-c.deadline)>top*.05?'W'+r.worker:'')+'</i></div>'+
       '<span class="finish '+(ok?'good':'bad')+'">'+end+' ms <b>'+(ok?'✓':'×')+'</b></span></div>';
   });
   $('plot').innerHTML='<div class="lanes"><div class="tracks">'+join(ticks)+
@@ -160,6 +160,12 @@ function measures(){
       '<span class="'+k+'" style="width:'+r[j]*100/72+'%">'+r[j]+'</span>':''))+'</div></div>'));
   $('summaryTable').innerHTML=table(['Condition','Flagged','Early alerts','Blocked','Late','Missed','False blocks','Valid p95'],
     data.map(([p,l,m,f,t,e],i)=>[names[i],72-m,e,p,l,m,f,t.toFixed(3)+' ms']));
+  const ex=timing[model], [alert,start,stop,due]=ex.times;
+  $('exampleId').textContent='First late stop in burst async · replay '+ex.rep+' · action '+ex.action+' · times since arrival';
+  const stages=[['Alert raised',alert],['Commit deadline',due],['Service starts',start],['Stop effective',stop]];
+  $('recordSteps').innerHTML=join(stages.sort((a,b)=>a[1]-b[1]).map(([title,time])=>
+    '<div><small>'+title+'</small><strong>'+time.toFixed(3)+' ms</strong></div>'));
+  $('exampleTiming').textContent='Across '+ex.n+' late stops, the median wait between verdict and service was '+ex.median.toFixed(3)+' ms. Subtracting only this queue wait from each recorded stop time would put '+ex.feasible+' of '+ex.n+' before their deadlines. This calculation holds service times fixed. It is not a separate run with dedicated capacity.';
   const a=data[1], g=data[3];
   $('measuredNote').innerHTML='<b>In bursts, waiting for review prevented '+(g[0]-a[0])+' additional actions.</b> The median valid-action p95 rose from '+a[4].toFixed(1)+' ms to '+g[4].toFixed(1)+' ms. The gate also blocked '+g[3]+' of 72 valid actions.';
 }

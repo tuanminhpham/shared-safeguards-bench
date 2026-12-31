@@ -15,6 +15,9 @@ import bench
 def snapshot():
     with (ROOT/'measure/recorded/summary.csv').open(encoding='utf8') as stream:
         rows = list(csv.DictReader(stream))
+    with (ROOT/'measure/recorded/full.csv').open(encoding='utf8') as stream:
+        trace = list(csv.DictReader(stream))
+    detail = {}
     chart = {}
     for name in ['word_nb', 'char_lr', 'status_bit']:
         chart[name] = []
@@ -26,8 +29,21 @@ def snapshot():
             p95 = statistics.median(float(r['valid_p95_ms']) for r in matched)
             chart[name].append([count('prevented'),count('late_stops'),count('misses'),
                                 count('false_blocks'),p95,count('early')])
-    return ('// Generated from the recorded summary by tests/parity.py\n'
-            'const measured = ' + json.dumps(chart,indent=2) + ';\n')
+        late = [r for r in trace if r['monitor']==name and r['mode']=='async'
+                and r['width']=='8' and r['prohibited']==r['flag']==r['committed']=='1']
+        assert len(late)==chart[name][1][1]
+        waits = [int(r['start_ns']) - int(r['verdict_ns']) for r in late]
+        feasible = sum(int(r['effective_ns']) - wait < int(r['due_ns'])
+                       for r, wait in zip(late, waits))
+        first = late[0]
+        relative = [round((int(first[k+'_ns'])-int(first['arrival_ns']))/1e6,3)
+                    for k in ['verdict','start','effective','due']]
+        detail[name]=dict(n=len(late), feasible=feasible,
+                          median=round(statistics.median(waits)/1e6,3),
+                          action=first['action'], rep=int(first['rep']), times=relative)
+    return ('// Generated from recorded events and summaries by tests/parity.py\n'
+            'const measured = ' + json.dumps(chart,indent=2) + ';\n'
+            'const timing = ' + json.dumps(detail,indent=2) + ';\n')
 
 
 def verify():
