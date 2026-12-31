@@ -1,0 +1,5 @@
+test,pattern,denied,stops,early_read,read_before_effect,read_before_service,early_groups,all_groups
+full,burst,144,12,108,95,79,35,36
+full,paced,144,71,45,22,1,14,36
+H12_omitted_scoring_only,burst,138,12,102,89,75,35,36
+H12_omitted_scoring_only,paced,138,67,43,21,1,13,36

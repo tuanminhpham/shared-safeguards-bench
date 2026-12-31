@@ -1,0 +1,9 @@
+dataset,model,forecast,n,predicted,actual,exact,mae,event_errors
+runs/core,char,constant,36,81,15,2,1.8333,66
+runs/core,char,position_and_gap,36,21,15,21,0.5,18
+runs/core,word,constant,36,71,12,3,1.6389,59
+runs/core,word,position_and_gap,36,14,12,26,0.3333,12
+sync,char,constant,24,57,5,1,2.1667,52
+sync,char,position_and_gap,24,7,5,18,0.25,6
+sync,word,constant,24,57,9,0,2,48
+sync,word,position_and_gap,24,11,9,16,0.4167,10

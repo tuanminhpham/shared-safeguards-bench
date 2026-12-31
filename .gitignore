@@ -11,3 +11,6 @@ venv/
 .DS_Store
 node_modules/
 scratch/
+
+# Transient dummy files during a local timing run
+pilot/ss-local-*/

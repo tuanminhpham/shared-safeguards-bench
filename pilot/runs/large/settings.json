@@ -1,0 +1,16 @@
+{
+  "tag": "large",
+  "size": 2097152,
+  "repeats": 1,
+  "cadence_ns": 12000000,
+  "policies": [
+    "all"
+  ],
+  "platform": "Linux",
+  "kernel": "6.18.64",
+  "cpus_available": 9,
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "clock": "namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)",
+  "api_calls": 0
+}

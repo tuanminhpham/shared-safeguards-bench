@@ -1,0 +1,47 @@
+#pilot .choices{margin-top:10px}
+#pilot .choices button{white-space:normal}
+#pilot .comparison{justify-content:center}
+#pilot .legend{margin:18px 0 25px}
+#fileBars{display:grid;gap:18px;margin-bottom:19px}
+#fileBars .dist{grid-template-columns:76px 1fr}
+#fileBars .stack span{color:var(--dark);line-height:40px;overflow:hidden}
+#fileStats .stat{flex:1}
+#fileTrace{display:grid;grid-template-columns:repeat(6,1fr);padding:0;margin:20px 0 12px;list-style:none}
+#fileTrace li{position:relative;border-top:2px solid var(--line);padding:18px 4px 0 0}
+#fileTrace li:before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px white}
+#fileTrace li:last-child{border-color:transparent}
+#fileTrace strong{display:block;font:600 18px/1.7 var(--mono);letter-spacing:-.6px}
+#fileTrace small{display:block;color:var(--muted);font-size:13px}
+#fileTrace li:nth-child(4):before{background:#c15732}
+#fileTrace li:nth-child(4) strong{color:#a93f25}
+@media(max-width:960px){
+ #fileTrace strong{font-size:15px}
+ #pilot .controls{padding-inline:14px}
+ #pilot .choices{gap:5px}
+ #fileStats .stat strong{font-size:25px}
+}
+@media(max-width:780px){
+ #pilot .choices{grid-template-columns:1fr 1fr}
+ #pilot .choices button{font-size:12px;padding:9px 4px}
+ #pilot .controls{gap:12px}
+ #pilot .comparison{padding:18px 14px}
+ #fileBars .dist{grid-template-columns:1fr}
+ #fileBars{gap:12px;margin-bottom:10px}
+ #pilot .legend{margin:10px 0 13px}
+ #fileBars .stack span{line-height:30px;font-size:12px}
+ #fileStats .stat{padding-left:10px}
+ #fileStats .stat strong{font-size:clamp(20px,5.8vw,28px)}
+ #fileStats .stat small{font-size:12px}
+ #fileTrace{display:block;padding-left:6px}
+ #fileTrace li{display:flex;align-items:center;justify-content:space-between;border-top:0;border-left:2px solid var(--line);padding:0 0 14px 20px}
+ #fileTrace li:before{top:7px;left:-7px}
+ #fileTrace li:last-child{padding-bottom:0}
+}
+@media(max-width:405px){
+ nav a{font-size:12px}
+ #fileStats .stat small{font-size:11px}
+}
+@media(max-width:355px){
+ nav a{font-size:11px}
+ #fileStats .stat span{font-size:10px}
+}

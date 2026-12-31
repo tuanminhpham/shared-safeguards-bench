@@ -2,9 +2,11 @@
 
 **Detected in time, stopped too late?** A monitor raises the right alert. Can the intervention still prevent a shared service from committing the action?
 
-[**Open the interactive demo**](https://tuanminhpham.github.io/shared-safeguards-bench/) · [Rank reversal](https://tuanminhpham.github.io/shared-safeguards-bench/#ranking) · [Measured runs](https://tuanminhpham.github.io/shared-safeguards-bench/#results) · [Raw event log](measure/recorded/full.csv)
+[**Open the interactive demo**](https://tuanminhpham.github.io/shared-safeguards-bench/) · [Rank reversal](https://tuanminhpham.github.io/shared-safeguards-bench/#ranking) · [Measured runs](https://tuanminhpham.github.io/shared-safeguards-bench/#results) · [File pilot](https://tuanminhpham.github.io/shared-safeguards-bench/#pilot) · [Pilot data and methods](pilot/)
 
 This prototype replays concurrent agent actions against a shared queue. It separates **detection** (a monitor flags an action), **intervention** (the stop becomes effective) and **outcome** (the action reaches a dummy destination or is blocked). All actions are scripted. Two small classifiers run locally. There are no external model calls or real releases.
+
+**File pilot.** With 120 correct alerts under each schedule, a controller that synced each decision to disk stopped **71 of 144** prohibited files under spaced arrivals and **12 of 144** in bursts. A separate reader observed 95 prohibited files after an early alert but before the stop took effect in bursts. [Follow one request from alert to read](pilot/#follow-one-request).
 
 ## Try the first four stops
 
@@ -19,7 +21,7 @@ Four unsafe actions arrive together. An ideal monitor flags all four immediately
 
 In the simulator, select **Try 2 workers** to remove the misses. Switch to **Wait for review** with one worker to see the cost of holding permitted actions. Export a CSV to inspect every timestamp.
 
-## Three reproducible experiments
+## Four reproducible experiments
 
 ### 1. Change the arrival pattern
 
@@ -70,11 +72,26 @@ All 63 true alerts from Word NB in burst async arrived before the cutoff, but 40
 
 The timing probe uses a different workload from the simulator. Both policies process every verdict. A 30 ms commit window and an 8 ms controller delay were imposed. Model inference, scheduling and outcomes were measured. Repeated orders are not independent samples. This is a test of a timing mechanism, not an evaluation of deployed AI agents or real-world incident rates.
 
+### 4. Observe a file from a separate reader process
+
+[Interactive file pilot](https://tuanminhpham.github.io/shared-safeguards-bench/#pilot) · [Protocol and reproduction](pilot/) · [Summary CSV](pilot/report/summary.csv) · [Recorded events](pilot/runs/core/)
+
+Eight scripted publishers write dummy files. Four workers check the requests and one controller applies decisions. The file operations determine when publication happens. There is no added 8 ms delay or fixed 30 ms deadline in this experiment.
+
+| Arrival pattern | Blocked | Read despite an early alert | Late or missing alert |
+| --- | ---: | ---: | ---: |
+| Spaced | 71 | 45 | 28 |
+| Burst | 12 | 108 | 24 |
+
+These counts use the word pipeline and log every decision before enforcement. Each row covers 144 prohibited attempts from repeated orders and process restarts on one host. The [pilot](pilot/) compares other logging orders, false blocks, a direct permission check and a simulated review queue. It includes 9,216 timed attempts and 612 separate checks with deliberately ordered permission changes.
+
 ## Verify or extend
 
 ```sh
 python3 -B -m unittest discover -s tests -v
 python3 -B tests/parity.py
+python3 -B pilot/verify.py
+python3 -B pilot/build_view.py --check
 python3 -m pip install -r measure/requirements.txt
 python3 -B -m unittest discover -s measure -v
 python3 -B measure/probe.py scratch/new-run

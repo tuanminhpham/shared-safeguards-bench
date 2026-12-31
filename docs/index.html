@@ -10,12 +10,15 @@
 <script defer src="engine.js?v=8e6f428"></script>
 <script defer src="measurements.js?v=8e6f428"></script>
 <script defer src="app.js?v=8e6f428"></script>
+<link rel="stylesheet" href="pilot.css?v=1">
+<script defer src="pilot-data.js?v=1"></script>
+<script defer src="pilot.js?v=1"></script>
 </head>
 <body>
 <header><div class="shell top">
 <a class="brand" href="#simulator"><img src="mark.svg" alt="" width="35" height="35">Shared Safeguards Bench</a>
 <nav aria-label="Experiments">
-<a href="#simulator">Simulator</a><a href="#ranking">Rank reversal</a><a href="#results">Measured runs</a>
+<a href="#simulator">Simulator</a><a href="#ranking">Rank reversal</a><a href="#results">Measured runs</a><a href="#pilot">File pilot</a>
 </nav>
 <a class="repo" href="https://github.com/tuanminhpham/shared-safeguards-bench" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.61 22.2c.57.1.78-.24.78-.55v-2.14c-3.18.69-3.86-1.35-3.86-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.11-.75.41-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.64 0-1.25.45-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17 1.82-.5 3.85-.5 5.72 0 2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.02.73.79 1.17 1.81 1.17 3.06 0 4.38-2.68 5.35-5.23 5.63.41.36.78 1.05.78 2.12v3.15c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub <span>↗</span></a>
 </div></header>
@@ -112,6 +115,72 @@
 <p>One action arrives every 12 ms or eight arrive every 96 ms. Each verdict, including a pass, uses the same control worker with an imposed 8 ms service delay. Inference and scheduling use the local monotonic clock. An in-memory store records the effect. The gated protocol waits for a verdict before committing.</p>
 <p>This experiment uses scripted actions and small classifiers. It does not test autonomous LLMs or estimate production risk. Unlike the simulator, both policies process every verdict. Timing depends on the host. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/measure">Read the protocol ↗</a></p>
 </div>
+</section>
+<section id="pilot" hidden>
+<div class="intro"><div>
+<div class="eyebrow"><i></i> Recorded file pilot · 9,216 trials</div>
+<h1>Could another process <em>read the file?</em></h1>
+<p>Eight publishers share four scoring slots and one controller. A separate reader checks which files appear.</p>
+</div><a class="light" href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilot">Methods &amp; data ↗</a></div>
+
+<div class="workspace">
+<aside class="panel controls">
+<fieldset><legend>Text classifier</legend>
+<div class="switch"><button data-file-model="word">Word NB</button><button data-file-model="char">Character LR</button></div>
+</fieldset>
+<fieldset><legend>Intervention policy</legend>
+<div class="choices">
+<button data-file-policy="all">Log every decision first</button>
+<button data-file-policy="alerts">Log alerts only</button>
+<button data-file-policy="fast">Stop first, log separately</button>
+<button data-file-policy="hold">Wait for review</button>
+</div>
+<p id="filePolicyHint" class="hint"></p>
+</fieldset>
+</aside>
+<div class="scope">
+<div id="fileStats" class="stats" aria-live="polite"></div>
+<div class="comparison compare">
+<h2>What happened to 144 prohibited files?</h2>
+<div class="legend"><span class="pass">Blocked</span><span class="late">Read despite early alert</span><span class="miss">Late or missing alert</span></div>
+<div id="fileBars"></div>
+<p class="hint">Spaced sends one request every 12 ms. Burst sends eight together. Both use 96 ms windows and 256 KiB files. The file operation sets the cutoff, with no fixed deadline or added service delay.</p>
+</div>
+</div>
+</div>
+<div class="note"><div id="fileTakeaway" aria-live="polite"></div></div>
+
+<div class="panel detail">
+<div class="between"><h2>Protection and false blocks</h2><a class="quiet" href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilot/report/summary.csv">Summary CSV ↗</a></div>
+<div id="fileTable" class="scroll" role="region" aria-label="Recorded outcomes by arrival pattern" tabindex="0"></div>
+<p class="hint">Each row also includes 144 permitted requests. False blocks count permitted files that never appeared. The p95 measures time to visibility using the upper bound for completed permitted files only.</p>
+</div>
+<div class="panel detail">
+<div class="between"><h2>A read before the stop</h2><a class="quiet" href="https://raw.githubusercontent.com/tuanminhpham/shared-safeguards-bench/main/pilot/runs/core/events.csv">Event log ↗</a></div>
+<p class="hint">Fixed example · Word NB setup · Log every decision first · Burst · Run 1 · Group 32 · T015</p>
+<ol id="fileTrace"></ol>
+<p class="hint">The request failed an exact version check. The reader verified the first 16 bytes and the file size. Visibility began between the publication attempt and the upper bound above.</p>
+</div>
+<details class="panel"><summary>Compare three process restarts</summary>
+<div id="fileRepeats" class="scroll" role="region" aria-label="Blocks across three restarts" tabindex="0"></div>
+<p class="hint">Each count covers 48 prohibited attempts per restart for the selected classifier and policy. All restarts took place on the same machine.</p>
+</details>
+<details class="panel"><summary>Separate test · Change how decisions reach disk</summary>
+<p class="hint" id="syncHint"></p>
+<div id="fileSync" class="scroll" role="region" aria-label="Logging variants" tabindex="0"></div>
+<p class="hint">Batching combines decisions already waiting in the queue. In the last row the stop can take effect before its log entry reaches disk. The same worker handles both tasks in this test.</p>
+</details>
+<details class="panel"><summary>Separate test · Change permissions during publication</summary>
+<p class="hint">In 612 controlled checks, approval could change before screening, before or after the alert queue check, or after a successful read. Each policy also saw unchanged approvals.</p>
+<div id="fileGates" class="scroll" role="region" aria-label="Permission checks" tabindex="0"></div>
+<p class="hint">This test uses exact authorization records and a shared lock. The event order was scripted, so the counts describe those sequences only. The classifier and policy controls above do not affect this test.</p>
+</details>
+<details class="panel"><summary>How to interpret this pilot</summary>
+<div class="prose">
+<p>Each monitor checks structured records directly. For written histories it uses either word-based naive Bayes or character-based logistic regression. Training excludes the entire test block. The labels are provisional.</p>
+<p>Six blocks contain 24 synthetic pairs. Each pair has one permitted and one prohibited request. Two orders and three restarts repeat the same cases. The main experiment covers 5,760 attempts. File size and storage checks add 1,152, and the logging comparison adds 2,304. The 612 permission checks are separate.</p>
+<p>These are local measurements with scripted processes. They do not measure autonomous agents or estimate deployment risk. The <a href="#results">earlier timing probe</a> uses an in-memory destination and imposed delays. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilot/README.md">Read the file protocol ↗</a></p>
+</div></details>
 </section>
 </main>
 <footer class="shell"><a href="https://anet-lab.github.io/">ANET Lab · PTIT ↗</a><span>Synthetic workloads · Local browser replay</span><a href="https://github.com/tuanminhpham/shared-safeguards-bench#readme">Methods &amp; code ↗</a></footer>
