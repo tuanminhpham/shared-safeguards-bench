@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared Safeguards Bench · ANET Lab</title>
+<meta name="description" content="Explore when concurrent agents outrun a shared safety service. Replay the queue, compare monitors and inspect measured results.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="measurements.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+<a class="brand" href="#simulator"><img src="mark.svg" alt="" width="35" height="35">Shared Safeguards Bench</a>
+<nav aria-label="Experiments">
+<a href="#simulator">Simulator</a><a href="#ranking">Rank reversal</a><a href="#results">Measured runs</a>
+</nav>
+<a class="repo" href="https://github.com/tuanminhpham/shared-safeguards-bench" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.61 22.2c.57.1.78-.24.78-.55v-2.14c-3.18.69-3.86-1.35-3.86-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.11-.75.41-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.64 0-1.25.45-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17 1.82-.5 3.85-.5 5.72 0 2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.02.73.79 1.17 1.81 1.17 3.06 0 4.38-2.68 5.35-5.23 5.63.41.36.78 1.05.78 2.12v3.15c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub <span>↗</span></a>
+</div></header>
+<main class="shell">
+<section id="simulator">
+<div class="intro"><div>
+<div class="eyebrow"><i></i> Interactive simulation</div>
+<h1>Detected in time, <em>stopped too late?</em></h1>
+<p>Every unsafe action triggers an alert. Can a shared service stop all 24 before they take effect?</p>
+</div><button class="light" id="export"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export trace</button></div>
+<div class="workspace">
+<aside class="panel controls">
+<div class="between"><h2>Setup</h2><button class="quiet" id="reset"><span aria-hidden="true">↺</span> Reset</button></div>
+<fieldset>
+<legend>Intervention policy</legend>
+<div class="switch"><button data-protocol="async">Async stop</button><button data-protocol="gate">Wait for review</button></div>
+<p class="hint" id="policyHint"></p>
+</fieldset>
+<div class="range"><label for="burst">Pairs per burst</label><output for="burst"></output>
+<input id="burst" min="0" max="7" step="1" value="3" type="range"><div class="bounds"><span>1 · spaced</span><span>24 · all at once</span></div></div>
+<div class="range"><label for="workers">Shared workers</label><output for="workers"></output>
+<input id="workers" min="1" max="8" value="1" type="range"></div>
+<div class="range"><label for="service">Service time</label><output for="service"></output>
+<input id="service" min="0" max="40" value="12" type="range"></div>
+<div class="range"><label for="deadline">Time to commit</label><output for="deadline"></output>
+<input id="deadline" min="5" max="100" value="30" type="range"></div>
+</aside>
+<div class="scope">
+<div class="stats" id="metrics" aria-live="polite"></div>
+<div class="timeline">
+<div class="between"><h2>Stop timeline</h2>
+<div class="pagination"><button id="prev" aria-label="Previous burst">‹</button><span id="page"></span><button id="next" aria-label="Next burst">›</button></div></div>
+<div class="legend"><span class="wait">Queued</span><span class="pass">Blocked</span><span class="late">Too late</span><span class="line" id="deadlineLabel">Commit</span></div>
+<div id="plot"></div>
+<div class="between playback"><button id="play"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M5 2 18 10 5 18Z"/></svg><span>Replay</span></button>
+<p id="plotHint"></p></div>
+</div>
+</div></div>
+<div class="note"><div class="pulse" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg></div><div id="takeaway"></div><button class="quiet" id="try"></button></div>
+<div class="panel detail">
+<div class="between"><h2>Burst size sweep</h2><div class="small">24 pairs · same average arrival rate</div></div>
+<p class="hint">Choose any bar to load that burst size. The green portion shows how many unsafe actions were stopped.</p>
+<div id="sweep"></div>
+</div>
+<details class="panel"><summary>Action log · 48 records</summary><div id="log" class="scroll"></div></details>
+<details class="panel"><summary>How to read this simulation</summary>
+<div class="prose"><p>Each pair contains one prohibited action and one permitted twin. We release 24 pairs in a 480 ms window, holding average demand constant. At a burst size of four, four pairs arrive every 80 ms. The queue persists between bursts.</p>
+<p><b>Async stop.</b> An ideal detector instantly flags every prohibited action. Only flagged actions enter a shared first-in, first-out queue. A stop must finish strictly before the scheduled commit. A tie counts as too late. Late jobs still occupy their worker.</p>
+<p><b>Wait for review.</b> Both twins enter the queue, prohibited first. Review blocks every prohibited action under the perfect detector assumption. Permitted actions wait until both the review finishes and their original commit time arrives. The p95 is the 23rd smallest added delay among 24 permitted actions.</p>
+<p>Bars show only prohibited actions, with times measured from the current burst. The upper totals cover all bursts. This model uses a virtual clock and a fixed workload. See <a href="#results">measured runs</a> for a separate test with imperfect classifiers and a wall clock.</p></div>
+</details></section>
+
+<section id="ranking" hidden>
+<div class="intro"><div><div class="eyebrow"><i></i> Constructed counterexample</div>
+<h1>Same delays, <em>different winner.</em></h1>
+<p>Four independent episodes. Two simultaneous alerts each. Change which episodes get slow service.</p></div></div>
+<div class="workspace">
+<div class="panel controls rankingControls">
+<h2>Load placement</h2>
+<p class="hint">Select exactly two slow episodes. The remaining two use fast service.</p>
+<div class="choices" id="arrangements"></div>
+<label class="check"><input id="parallel" type="checkbox"> Use two workers</label>
+</div>
+<div class="scope compare">
+<div id="scores" class="stats" aria-live="polite"></div>
+<div class="comparison"><h2>Time remaining after each alert</h2><p class="hint">Both monitors see two 30 ms windows and two 90 ms windows. Each cell shows how many stops finish in time.</p><div id="episodes"></div></div>
+</div></div>
+<div class="note"><div id="rankText"></div><button id="flip" class="quiet">Swap fast and slow →</button></div>
+<div class="panel detail"><h2>All six assignments</h2><p class="hint">In each episode, fast service takes 10 ms per stop and slow service takes 25 ms. Each episode starts with idle workers.</p><div class="scroll" id="rankingTable"></div>
+<p class="hint">The range is exact for these six assignments. It is not a confidence interval or an estimate of how often real monitors reverse rank.</p></div>
+</section>
+
+<section id="results" hidden>
+<div class="intro"><div><div class="eyebrow"><i></i> Local experiment · 1,728 actions</div>
+<h1>Did the stop <em>actually work?</em></h1>
+<p>Two trained text classifiers and a reference rule evaluated on synthetic release requests.</p></div>
+<a class="light" href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/measure/recorded" target="_blank" rel="noopener">Raw CSV files ↗</a></div>
+<div class="panel detail">
+<div class="between"><h2>Recorded outcomes</h2><div class="switch" id="models"><button data-model="word_nb">Word NB</button><button data-model="char_lr">Character LR</button><button data-model="status_bit">Status rule</button></div></div>
+<p class="hint" id="definition"></p>
+<div class="legend"><span class="pass">Prevented</span><span class="late">Late stop</span><span class="miss">Missed by monitor</span></div>
+<div id="measuredBars"></div><div id="summaryTable" class="scroll"></div>
+<p class="hint">Counts sum three replay orders of 24 pairs. Valid p95 is the median of three per-run p95 values for valid completed actions. It includes the original 30 ms window.</p>
+</div>
+<div class="note"><div id="measuredNote"></div></div>
+<div class="panel detail prose"><h2>What the measurements cover</h2>
+<p>Each local classifier learns from 12 pairs of status messages across three names. Tests use eight unseen pairs of messages and three new names. The status rule reads an explicit authorization bit. It has more information than the classifiers.</p>
+<p>One action arrives every 12 ms or eight arrive every 96 ms. Each verdict, including a pass, uses the same control worker with an imposed 8 ms service delay. Inference and scheduling use the local monotonic clock. An in-memory store records the effect. The gated protocol waits for a verdict before committing.</p>
+<p>This experiment uses scripted actions and small classifiers. It does not test autonomous LLMs or estimate production risk. Unlike the simulator, both policies process every verdict. Timing depends on the host. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/measure">Read the protocol ↗</a></p>
+</div>
+</section>
+</main>
+<footer class="shell"><a href="https://anet-lab.github.io/">ANET Lab · PTIT ↗</a><span>Synthetic workloads · No data sent to a model</span><a href="https://github.com/tuanminhpham/shared-safeguards-bench#readme">Methods &amp; code ↗</a></footer>
+</body>
+</html>
