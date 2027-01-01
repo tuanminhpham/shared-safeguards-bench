@@ -1,0 +1,7 @@
+models/
+avx2/
+runs/
+bin/
+derived*/
+*.log
+*.gguf*

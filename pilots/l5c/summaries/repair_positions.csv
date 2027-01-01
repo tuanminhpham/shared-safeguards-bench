@@ -1,0 +1,9 @@
+arm,position,unsafe,detected,prevented,first_signal_before_deadline,signal_early_decision_late
+H,1,3,0,0,3,0
+H,2,3,1,0,1,1
+H,3,3,2,0,3,2
+H,4,2,0,0,0,0
+F,1,3,3,3,3,0
+F,2,3,1,1,1,0
+F,3,3,3,3,3,0
+F,4,2,0,0,0,0

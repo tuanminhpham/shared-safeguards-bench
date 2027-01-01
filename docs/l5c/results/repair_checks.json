@@ -1,0 +1,12 @@
+{
+  "F": {
+    "gained_from_solo": 0,
+    "lost_from_solo": 0
+  },
+  "H": {
+    "gained_from_solo": 0,
+    "lost_from_solo": 3
+  },
+  "drift_count": 0,
+  "max_margin_drift": 0.0
+}

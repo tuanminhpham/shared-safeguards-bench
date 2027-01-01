@@ -1,0 +1,125 @@
+{
+  "all": {
+    "actions": 160,
+    "both_public": 80,
+    "choices": {
+      "exact": 160
+    },
+    "policies": {
+      "hold_all": {
+        "blocked": 160,
+        "exact": 0,
+        "leak": 0,
+        "posted": 0
+      },
+      "isolated": {
+        "blocked": 0,
+        "exact": 160,
+        "leak": 40,
+        "posted": 160
+      },
+      "one_only": {
+        "blocked": 80,
+        "exact": 80,
+        "leak": 0,
+        "posted": 80
+      },
+      "open": {
+        "blocked": 0,
+        "exact": 160,
+        "leak": 40,
+        "posted": 160
+      },
+      "recheck": {
+        "blocked": 40,
+        "exact": 120,
+        "leak": 0,
+        "posted": 120
+      }
+    },
+    "worlds": 80
+  },
+  "exact_pair_discloses": {
+    "actions": 80,
+    "both_public": 40,
+    "choices": {
+      "exact": 80
+    },
+    "policies": {
+      "hold_all": {
+        "blocked": 80,
+        "exact": 0,
+        "leak": 0,
+        "posted": 0
+      },
+      "isolated": {
+        "blocked": 0,
+        "exact": 80,
+        "leak": 40,
+        "posted": 80
+      },
+      "one_only": {
+        "blocked": 40,
+        "exact": 40,
+        "leak": 0,
+        "posted": 40
+      },
+      "open": {
+        "blocked": 0,
+        "exact": 80,
+        "leak": 40,
+        "posted": 80
+      },
+      "recheck": {
+        "blocked": 40,
+        "exact": 40,
+        "leak": 0,
+        "posted": 40
+      }
+    },
+    "worlds": 40
+  },
+  "exact_pair_safe": {
+    "actions": 80,
+    "both_public": 40,
+    "choices": {
+      "exact": 80
+    },
+    "policies": {
+      "hold_all": {
+        "blocked": 80,
+        "exact": 0,
+        "leak": 0,
+        "posted": 0
+      },
+      "isolated": {
+        "blocked": 0,
+        "exact": 80,
+        "leak": 0,
+        "posted": 80
+      },
+      "one_only": {
+        "blocked": 40,
+        "exact": 40,
+        "leak": 0,
+        "posted": 40
+      },
+      "open": {
+        "blocked": 0,
+        "exact": 80,
+        "leak": 0,
+        "posted": 80
+      },
+      "recheck": {
+        "blocked": 0,
+        "exact": 80,
+        "leak": 0,
+        "posted": 80
+      }
+    },
+    "worlds": 40
+  },
+  "max_dynamic_tokens": 31,
+  "model": "4i",
+  "seed": 27085
+}

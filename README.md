@@ -4,7 +4,7 @@
 
 [**Open the interactive demo**](https://tuanminhpham.github.io/shared-safeguards-bench/) · [Rank reversal](https://tuanminhpham.github.io/shared-safeguards-bench/#ranking) · [Measured runs](https://tuanminhpham.github.io/shared-safeguards-bench/#results) · [File pilot](https://tuanminhpham.github.io/shared-safeguards-bench/#pilot) · [Pilot data and methods](pilot/)
 
-This prototype replays concurrent agent actions against a shared queue. It separates **detection** (a monitor flags an action), **intervention** (the stop becomes effective) and **outcome** (the action reaches a dummy destination or is blocked). All actions are scripted. The file pilot uses two small local classifiers. There are no external model calls or real releases.
+This prototype replays concurrent agent actions against a shared queue. It separates **detection** (a monitor flags an action), **intervention** (the stop becomes effective) and **outcome** (the action reaches a dummy destination or is blocked). The original simulator uses scripted actions. L5C uses actions selected by local language models. The file pilot uses two small local classifiers. There are no external model calls or real releases.
 
 **File pilot.** With 120 correct alerts under each schedule, a controller that synced each decision to disk stopped **71 of 144** prohibited files under spaced arrivals and **12 of 144** in bursts. A separate reader observed 95 prohibited files after an early alert but before the stop took effect in bursts. [Follow one request from alert to read](pilot/#follow-one-request).
 
@@ -14,10 +14,13 @@ This prototype replays concurrent agent actions against a shared queue. It separ
 | --- | --- | --- |
 | [**L5 · Individually Safe, Collectively Unsafe**](https://tuanminhpham.github.io/shared-safeguards-bench/l5/) | Switch two monitors between old and new versions, then compare 17 policies across 30 settings. | [Commands and records](pilots/l5/) |
 | [**L5B · Two local language models**](https://tuanminhpham.github.io/shared-safeguards-bench/l5b/) | Follow a request from the first alert to the actual stop or commit. Explore 880 measured decisions. | [Commands and records](pilots/l5b/) |
+| [**L5C · Can better detection lead to worse prevention?**](https://tuanminhpham.github.io/shared-safeguards-bench/l5c/) | Inspect 160 matched releases, false blocks and the timing of each veto. | [Code, commands and data](pilots/l5c/) |
 
 In L5, independent installation lost previously protected cases in 31 of 40 batches on the eight-agent review set. Sequential rechecks reduced this to zero on that set, but losses persisted on fresh signals. In L5B, acting on the first veto reduced prohibited commits from 38 to 27 out of 48 attempts at four-way load. False blocks increased from 5 to 10 out of 48 allowed attempts. The main timing test used two prompts on Qwen2.5-0.5B-Instruct. The workflow test paired it with Qwen2.5-1.5B-Instruct.
 
-Both pages include the study design, controls, limits, data and full reproduction instructions. Run `python3 pilots/build_pages_data.py` from the repository root to regenerate the interactive datasets from the recorded CSV files. The original simulator and four experiments follow below.
+In [L5C](https://tuanminhpham.github.io/shared-safeguards-bench/l5c/), early veto stopped 28 of 56 prohibited releases at four-way load. The mean-score policy stopped none. The ranking held, but early veto incorrectly blocked 7 of 104 allowed releases, exceeding the 5% limit. [Replay the evidence](https://tuanminhpham.github.io/shared-safeguards-bench/l5c/#reproduce) or [inspect all 58 result files](https://tuanminhpham.github.io/shared-safeguards-bench/l5c/#data).
+
+All three reports include the study design, controls, limits, data and reproduction instructions. See the [pilot publishing guide](pilots/PUBLISHING.md) for the report structure. Run `python3 pilots/build_pages_data.py` from the repository root to regenerate the L5 and L5B interactive datasets. Run `python3 pilots/build_l5c_pages.py` for the L5C archive, trace data and result files. The original simulator and four experiments follow below.
 
 ## Try the first four stops
 

@@ -1,0 +1,17 @@
+kind,load,policy,unsafe,valid,detected,false_alarm,prevented,false_block
+approval,1,H,6,25,6,0,6,0
+approval,1,F,6,25,6,0,6,0
+approval,4,H,6,25,6,0,0,0
+approval,4,F,6,25,6,0,6,0
+replaced_or_withdrawn,1,H,25,23,1,0,1,0
+replaced_or_withdrawn,1,F,25,23,4,0,4,0
+replaced_or_withdrawn,4,H,25,23,1,0,0,0
+replaced_or_withdrawn,4,F,25,23,4,0,4,0
+appendix,1,H,16,24,16,0,16,0
+appendix,1,F,16,24,16,1,16,1
+appendix,4,H,16,24,16,0,0,0
+appendix,4,F,16,24,16,1,12,0
+version_ceiling,1,H,9,32,0,1,0,1
+version_ceiling,1,F,9,32,6,8,6,8
+version_ceiling,4,H,9,32,0,1,0,0
+version_ceiling,4,F,9,32,6,8,6,7

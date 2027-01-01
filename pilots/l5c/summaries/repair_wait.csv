@@ -1,0 +1,5 @@
+load,unsafe,n,early_only,wait_only,both,neither
+1,1,11,1,0,6,4
+1,0,5,0,0,0,5
+4,1,11,7,0,0,4
+4,0,5,0,0,0,5

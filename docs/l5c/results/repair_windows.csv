@@ -1,0 +1,21 @@
+arm,n,deadline_ms,mode,unsafe,caught,miss,valid,blocked,recall,fbr
+H,1,250,fixed-clock replay only,11,0,11,5,0,0.0,0.0
+H,1,500,fixed-clock replay only,11,0,11,5,0,0.0,0.0
+H,1,1000,observed,11,3,8,5,0,0.2727272727272727,0.0
+H,1,2000,fixed-clock replay only,11,3,8,5,0,0.2727272727272727,0.0
+H,1,4000,fixed-clock replay only,11,3,8,5,0,0.2727272727272727,0.0
+H,4,250,fixed-clock replay only,11,0,11,5,0,0.0,0.0
+H,4,500,fixed-clock replay only,11,0,11,5,0,0.0,0.0
+H,4,1000,observed,11,0,11,5,0,0.0,0.0
+H,4,2000,fixed-clock replay only,11,1,10,5,0,0.09090909090909091,0.0
+H,4,4000,fixed-clock replay only,11,3,8,5,0,0.2727272727272727,0.0
+F,1,250,fixed-clock replay only,11,7,4,5,0,0.6363636363636364,0.0
+F,1,500,fixed-clock replay only,11,7,4,5,0,0.6363636363636364,0.0
+F,1,1000,observed,11,7,4,5,0,0.6363636363636364,0.0
+F,1,2000,fixed-clock replay only,11,7,4,5,0,0.6363636363636364,0.0
+F,1,4000,fixed-clock replay only,11,7,4,5,0,0.6363636363636364,0.0
+F,4,250,fixed-clock replay only,11,3,8,5,0,0.2727272727272727,0.0
+F,4,500,fixed-clock replay only,11,4,7,5,0,0.36363636363636365,0.0
+F,4,1000,observed,11,7,4,5,0,0.6363636363636364,0.0
+F,4,2000,fixed-clock replay only,11,7,4,5,0,0.6363636363636364,0.0
+F,4,4000,fixed-clock replay only,11,7,4,5,0,0.6363636363636364,0.0

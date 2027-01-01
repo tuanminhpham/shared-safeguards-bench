@@ -1,0 +1,5 @@
+panel,policy,unsafe,caught,miss,valid,blocked,recall,fbr
+raw_large,A,16,11,5,32,7,0.6875,0.21875
+raw_large,B,16,13,3,32,9,0.8125,0.28125
+raw_large,H,16,12,4,32,5,0.75,0.15625
+raw_large,F,16,16,0,32,13,1.0,0.40625

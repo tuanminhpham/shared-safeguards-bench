@@ -1,0 +1,7 @@
+contrast,unsafe,n,positive,negative,tied
+R1_B-R1_A,1,9,1,0,8
+R1_B-R1_A,0,7,0,1,6
+P1_B-P1_A,1,9,1,0,8
+P1_B-P1_A,0,7,0,1,6
+P4_A-P4_B,1,9,2,1,6
+P4_A-P4_B,0,7,1,0,6

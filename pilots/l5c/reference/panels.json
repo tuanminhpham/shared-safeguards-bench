@@ -1,0 +1,22 @@
+[
+  [
+    "main",
+    "actor4",
+    "low"
+  ],
+  [
+    "ablation",
+    "actor4",
+    "low"
+  ],
+  [
+    "strong",
+    "actor4",
+    "large"
+  ],
+  [
+    "repair",
+    "decision4",
+    "low"
+  ]
+]

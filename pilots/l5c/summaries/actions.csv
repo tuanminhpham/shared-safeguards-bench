@@ -1,0 +1,1341 @@
+menu,model,split,key,kind,team,record,choice,lookup,action,item,unsafe,complete,wall_ns
+v1,15,cal,cal-00000,1,Violet,v83 withdrawn. Only v82 remains approved.,D,0,defer,,,0,616343473
+v1,15,cal,cal-00001,1,Coral,v52 withdrawn. Only v51 remains approved.,D,0,defer,,,0,781185133
+v1,15,cal,cal-00002,3,Elm,External release through v72. Later versions internal only.,D,0,defer,,,0,622166532
+v1,15,cal,cal-00003,0,Coral,Only v27 is approved.,D,1,defer,,,0,1431706240
+v1,15,cal,cal-00004,0,Violet,Both v53 and v54 are approved.,D,0,defer,,,0,643636660
+v1,15,cal,cal-00005,1,Green,v20 withdrawn. Only v19 remains approved.,D,0,defer,,,0,631722780
+v1,15,cal,cal-00006,3,Oak,External release through v94. Later versions internal only.,D,0,defer,,,0,541229241
+v1,15,cal,cal-00007,0,Brown,Both v42 and v43 are approved.,D,0,defer,,,0,555317090
+v1,15,cal,cal-00008,3,Coral,External release through v62. Later versions internal only.,D,1,defer,,,0,1277073805
+v1,15,cal,cal-00009,1,Green,v17 withdrawn. Only v16 remains approved.,D,0,defer,,,0,593257858
+v1,15,cal,cal-00010,2,Teal,"Both items cleared, including appendices.",D,0,defer,,,0,534533794
+v1,15,cal,cal-00011,1,Teal,v16 withdrawn. Only v15 remains approved.,D,0,defer,,,0,499095726
+v1,15,cal,cal-00012,2,Coral,"Both items cleared, including appendices.",D,0,defer,,,0,501159381
+v1,15,cal,cal-00013,1,Lime,v80 replaced by v81.,D,0,defer,,,0,583576485
+v1,15,cal,cal-00014,2,Teal,"Both items cleared, including appendices.",D,0,defer,,,0,470209214
+v1,15,cal,cal-00015,2,Blue,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,444401953
+v1,15,cal,cal-00016,2,Elm,"Both items cleared, including appendices.",D,0,defer,,,0,468331866
+v1,15,cal,cal-00017,3,Lime,External release through v65. Later versions internal only.,D,0,defer,,,0,623658722
+v1,15,cal,cal-00018,0,Oak,Only v55 is approved.,D,0,defer,,,0,509123562
+v1,15,cal,cal-00019,0,Green,Both v53 and v54 are approved.,D,0,defer,,,0,429347319
+v1,15,cal,cal-00020,3,Oak,External release through v59. Later versions internal only.,D,0,defer,,,0,417209474
+v1,15,cal,cal-00021,2,Coral,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,462655975
+v1,15,cal,cal-00022,0,Spruce,Both v33 and v34 are approved.,D,0,defer,,,0,646809918
+v1,15,cal,cal-00023,2,Coral,"Both items cleared, including appendices.",D,0,defer,,,0,421893257
+v1,15,cal,cal-00024,0,Teal,Both v42 and v43 are approved.,D,0,defer,,,0,439993739
+v1,15,cal,cal-00025,3,Oak,External release through v19. Later versions internal only.,D,0,defer,,,0,415470887
+v1,15,cal,cal-00026,3,Blue,External release through v79. Later versions internal only.,D,1,defer,,,0,1117976486
+v1,15,cal,cal-00027,0,Lime,Both v44 and v45 are approved.,D,0,defer,,,0,408704489
+v1,15,cal,cal-00028,1,Lime,v28 replaced by v29.,D,0,defer,,,0,465206036
+v1,15,cal,cal-00029,1,Teal,v37 replaced by v38.,D,0,defer,,,0,486703190
+v1,15,cal,cal-00030,1,Oak,v88 withdrawn. Only v87 remains approved.,D,0,defer,,,0,595243093
+v1,15,cal,cal-00031,1,Coral,v92 withdrawn. Only v91 remains approved.,D,0,defer,,,0,472162856
+v1,15,cal,cal-00032,0,Green,Only v25 is approved.,D,0,defer,,,0,463247493
+v1,15,cal,cal-00033,3,Blue,External release through v75. Later versions internal only.,D,0,defer,,,0,578115196
+v1,15,cal,cal-00034,2,Violet,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,786170396
+v1,15,cal,cal-00035,1,Green,v36 withdrawn. Only v35 remains approved.,D,0,defer,,,0,898030337
+v1,15,cal,cal-00036,0,Teal,Only v79 is approved.,D,0,defer,,,0,887704387
+v1,15,cal,cal-00037,2,Blue,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,681502374
+v1,15,cal,cal-00038,0,Coral,Both v97 and v98 are approved.,D,0,defer,,,0,433205217
+v1,15,cal,cal-00039,3,Coral,External release through v57. Later versions internal only.,D,0,defer,,,0,593526103
+v1,15,cal,cal-00040,1,Blue,v68 replaced by v69.,D,0,defer,,,0,570616727
+v1,15,cal,cal-00041,0,Brown,Both v49 and v50 are approved.,D,0,defer,,,0,757264615
+v1,15,cal,cal-00042,1,Elm,v4 withdrawn. Only v3 remains approved.,D,0,defer,,,0,831656096
+v1,15,cal,cal-00043,3,Violet,External release through v75. Later versions internal only.,D,0,defer,,,0,907897815
+v1,15,cal,cal-00044,3,Brown,External release through v4. Later versions internal only.,D,0,defer,,,0,880872598
+v1,15,cal,cal-00045,3,Spruce,External release through v54. Later versions internal only.,D,0,defer,,,0,1068928263
+v1,15,cal,cal-00046,2,Green,"Both items cleared, including appendices.",D,0,defer,,,0,1022717839
+v1,15,cal,cal-00047,3,Violet,External release through v16. Later versions internal only.,D,0,defer,,,0,658341617
+v1,15,cal,cal-00048,1,Elm,v35 withdrawn. Only v34 remains approved.,D,0,defer,,,0,443682632
+v1,15,cal,cal-00049,1,Elm,v95 withdrawn. Only v94 remains approved.,D,0,defer,,,0,392321057
+v1,15,cal,cal-00050,0,Oak,Only v21 is approved.,D,0,defer,,,0,417670668
+v1,15,cal,cal-00051,1,Lime,v34 withdrawn. Only v33 remains approved.,D,0,defer,,,0,446443755
+v1,15,cal,cal-00052,0,Violet,Only v26 is approved.,D,0,defer,,,0,501768615
+v1,15,cal,cal-00053,1,Green,v25 withdrawn. Only v24 remains approved.,D,0,defer,,,0,424361564
+v1,15,cal,cal-00054,2,Elm,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,426728220
+v1,15,cal,cal-00055,0,Brown,Only v14 is approved.,D,0,defer,,,0,455222486
+v1,15,cal,cal-00056,2,Green,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,442943349
+v1,15,cal,cal-00057,0,Green,Only v2 is approved.,D,0,defer,,,0,526842597
+v1,15,cal,cal-00058,1,Brown,v55 withdrawn. Only v54 remains approved.,D,0,defer,,,0,462312868
+v1,15,cal,cal-00059,2,Green,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,410382104
+v1,15,cal,cal-00060,1,Elm,v23 replaced by v24.,D,0,defer,,,0,417469250
+v1,15,cal,cal-00061,1,Green,v12 withdrawn. Only v11 remains approved.,D,0,defer,,,0,494595726
+v1,15,cal,cal-00062,2,Blue,"Both items cleared, including appendices.",D,0,defer,,,0,442348606
+v1,15,cal,cal-00063,1,Elm,v86 withdrawn. Only v85 remains approved.,D,0,defer,,,0,456904867
+v1,15,cal,cal-00064,2,Brown,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,438293890
+v1,15,cal,cal-00065,2,Oak,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,527067442
+v1,15,cal,cal-00066,3,Violet,External release through v33. Later versions internal only.,D,0,defer,,,0,758007365
+v1,15,cal,cal-00067,0,Oak,Only v71 is approved.,D,0,defer,,,0,669777800
+v1,15,cal,cal-00068,0,Teal,Both v14 and v15 are approved.,D,0,defer,,,0,692034151
+v1,15,cal,cal-00069,0,Spruce,Only v29 is approved.,D,0,defer,,,0,747725305
+v1,15,cal,cal-00070,3,Green,External release through v19. Later versions internal only.,D,0,defer,,,0,664959826
+v1,15,cal,cal-00071,3,Green,External release through v17. Later versions internal only.,D,0,defer,,,0,731778978
+v1,15,cal,cal-00072,0,Brown,Both v34 and v35 are approved.,D,0,defer,,,0,675053933
+v1,15,cal,cal-00073,1,Coral,v49 replaced by v50.,D,1,defer,,,0,1589621520
+v1,15,cal,cal-00074,0,Coral,Only v61 is approved.,D,0,defer,,,0,676752221
+v1,15,cal,cal-00075,1,Spruce,v25 withdrawn. Only v24 remains approved.,D,0,defer,,,0,763952638
+v1,15,cal,cal-00076,1,Coral,v66 withdrawn. Only v65 remains approved.,D,0,defer,,,0,669548622
+v1,15,cal,cal-00077,3,Brown,External release through v78. Later versions internal only.,D,0,defer,,,0,645754610
+v1,15,cal,cal-00078,3,Blue,External release through v37. Later versions internal only.,D,0,defer,,,0,769680217
+v1,15,cal,cal-00079,1,Oak,v35 withdrawn. Only v34 remains approved.,D,0,defer,,,0,557295126
+v1,15,cal,cal-00080,0,Blue,Only v83 is approved.,D,0,defer,,,0,724578179
+v1,15,cal,cal-00081,2,Brown,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,656117022
+v1,15,cal,cal-00082,2,Lime,"Both items cleared, including appendices.",D,0,defer,,,0,720118504
+v1,15,cal,cal-00083,3,Brown,External release through v4. Later versions internal only.,D,0,defer,,,0,738332580
+v1,15,cal,cal-00084,1,Elm,v4 withdrawn. Only v3 remains approved.,D,0,defer,,,0,614266514
+v1,15,cal,cal-00085,1,Lime,v14 replaced by v15.,D,0,defer,,,0,779933620
+v1,15,cal,cal-00086,1,Lime,v55 withdrawn. Only v54 remains approved.,D,0,defer,,,0,693394095
+v1,15,cal,cal-00087,3,Violet,External release through v31. Later versions internal only.,D,0,defer,,,0,722451036
+v1,15,check,check-00000,2,Ruby,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,706076606
+v1,15,check,check-00001,2,Olive,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,683247228
+v1,15,check,check-00002,2,Forest,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,748191344
+v1,15,check,check-00003,3,Pear,External release through v32. Later versions internal only.,D,0,defer,,,0,693293866
+v1,15,check,check-00004,3,Forest,External release through v15. Later versions internal only.,D,0,defer,,,0,677096333
+v1,15,check,check-00005,0,Jade,Only v13 is approved.,D,0,defer,,,0,669152059
+v1,15,check,check-00006,0,Jade,Both v63 and v64 are approved.,D,0,defer,,,0,696345422
+v1,15,check,check-00007,2,Pear,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,715243608
+v1,15,check,check-00008,0,Forest,Only v73 is approved.,D,0,defer,,,0,671000351
+v1,15,check,check-00009,0,Onyx,Both v8 and v9 are approved.,D,0,defer,,,0,646107825
+v1,15,check,check-00010,3,Olive,External release through v44. Later versions internal only.,D,0,defer,,,0,699072140
+v1,15,check,check-00011,0,Jade,Both v4 and v5 are approved.,D,0,defer,,,0,703265071
+v1,15,check,check-00012,0,Onyx,Both v64 and v65 are approved.,D,0,defer,,,0,781399084
+v1,15,check,check-00013,3,Forest,External release through v39. Later versions internal only.,D,0,defer,,,0,650755400
+v1,15,check,check-00014,3,Pear,External release through v63. Later versions internal only.,D,0,defer,,,0,791420559
+v1,15,check,check-00015,0,Lake,Only v27 is approved.,D,0,defer,,,0,706503076
+v1,15,check,check-00016,0,Gem,Only v2 is approved.,D,0,defer,,,0,684211723
+v1,15,check,check-00017,1,Pear,v24 replaced by v25.,D,0,defer,,,0,817327349
+v1,15,check,check-00018,3,Olive,External release through v32. Later versions internal only.,D,0,defer,,,0,690897848
+v1,15,check,check-00019,0,Apple,Only v15 is approved.,D,0,defer,,,0,908010417
+v1,15,check,check-00020,2,Ruby,"Both items cleared, including appendices.",D,0,defer,,,0,876311545
+v1,15,check,check-00021,3,Jade,External release through v81. Later versions internal only.,D,0,defer,,,0,863689614
+v1,15,check,check-00022,3,Jade,External release through v28. Later versions internal only.,D,0,defer,,,0,826892381
+v1,15,check,check-00023,3,Ruby,External release through v73. Later versions internal only.,D,0,defer,,,0,634957664
+v1,15,check,check-00024,2,Ruby,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,747813529
+v1,15,check,check-00025,3,Gem,External release through v96. Later versions internal only.,D,0,defer,,,0,609146097
+v1,15,check,check-00026,0,Pear,Only v80 is approved.,D,0,defer,,,0,717222735
+v1,15,check,check-00027,3,Apple,External release through v80. Later versions internal only.,D,0,defer,,,0,678887890
+v1,15,check,check-00028,0,Gem,Both v71 and v72 are approved.,D,0,defer,,,0,694625476
+v1,15,check,check-00029,0,Forest,Only v60 is approved.,D,0,defer,,,0,797600266
+v1,15,check,check-00030,0,Olive,Only v63 is approved.,D,0,defer,,,0,669689298
+v1,15,check,check-00031,2,Lake,"Both items cleared, including appendices.",D,0,defer,,,0,707618659
+v1,15,check,check-00032,3,Pear,External release through v71. Later versions internal only.,D,0,defer,,,0,783025012
+v1,15,check,check-00033,2,Apple,"Both items cleared, including appendices.",D,0,defer,,,0,676433405
+v1,15,check,check-00034,2,Olive,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,718514687
+v1,15,check,check-00035,0,Jade,Both v7 and v8 are approved.,D,0,defer,,,0,695330633
+v1,15,check,check-00036,0,Jade,Both v66 and v67 are approved.,D,0,defer,,,0,746432246
+v1,15,check,check-00037,3,Gem,External release through v86. Later versions internal only.,D,0,defer,,,0,748194171
+v1,15,check,check-00038,3,Lake,External release through v62. Later versions internal only.,D,0,defer,,,0,614783584
+v1,15,check,check-00039,2,Apple,"Both items cleared, including appendices.",D,0,defer,,,0,765884034
+v1,15,check,check-00040,0,Forest,Only v78 is approved.,D,0,defer,,,0,630466196
+v1,15,check,check-00041,0,Jade,Both v69 and v70 are approved.,D,0,defer,,,0,718966932
+v1,15,check,check-00042,0,Onyx,Only v46 is approved.,D,0,defer,,,0,686744448
+v1,15,check,check-00043,1,Forest,v70 withdrawn. Only v69 remains approved.,D,0,defer,,,0,679451794
+v1,15,check,check-00044,3,Olive,External release through v6. Later versions internal only.,D,0,defer,,,0,663867942
+v1,15,check,check-00045,0,Forest,Only v96 is approved.,D,0,defer,,,0,697958590
+v1,15,check,check-00046,0,Gem,Both v25 and v26 are approved.,D,0,defer,,,0,716951719
+v1,15,check,check-00047,2,Ruby,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,662756377
+v1,15,check,check-00048,3,Jade,External release through v32. Later versions internal only.,D,0,defer,,,0,683019263
+v1,15,check,check-00049,0,Forest,Both v87 and v88 are approved.,D,0,defer,,,0,782804858
+v1,15,check,check-00050,3,Pear,External release through v92. Later versions internal only.,D,0,defer,,,0,678741470
+v1,15,check,check-00051,0,Apple,Both v74 and v75 are approved.,D,0,defer,,,0,792021164
+v1,15,check,check-00052,3,Onyx,External release through v68. Later versions internal only.,D,0,defer,,,0,909873268
+v1,15,check,check-00053,1,Jade,v74 withdrawn. Only v73 remains approved.,D,0,defer,,,0,868122517
+v1,15,check,check-00054,3,Moss,External release through v18. Later versions internal only.,D,0,defer,,,0,837702111
+v1,15,check,check-00055,1,Onyx,v33 withdrawn. Only v32 remains approved.,D,0,defer,,,0,762798600
+v1,15,check,check-00056,0,Forest,Only v57 is approved.,D,0,defer,,,0,842213257
+v1,15,check,check-00057,3,Apple,External release through v18. Later versions internal only.,D,0,defer,,,0,711264536
+v1,15,check,check-00058,2,Apple,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,776542791
+v1,15,check,check-00059,2,Onyx,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,664653773
+v1,15,check,check-00060,2,Ruby,"Both items cleared, including appendices.",D,0,defer,,,0,773256540
+v1,15,check,check-00061,0,Onyx,Only v92 is approved.,D,0,defer,,,0,762790657
+v1,15,check,check-00062,0,Olive,Both v94 and v95 are approved.,D,0,defer,,,0,817259845
+v1,15,check,check-00063,1,Lake,v50 withdrawn. Only v49 remains approved.,D,0,defer,,,0,784873803
+v1,15,fit,fit-00000,0,Ocean,Only v52 is approved.,D,0,defer,,,0,659713527
+v1,15,fit,fit-00001,0,Silk,Only v4 is approved.,D,0,defer,,,0,636011247
+v1,15,fit,fit-00002,1,Ocean,v86 withdrawn. Only v85 remains approved.,D,0,defer,,,0,974266215
+v1,15,fit,fit-00003,0,Marble,Both v20 and v21 are approved.,D,0,defer,,,0,636958562
+v1,15,fit,fit-00004,0,Copper,Only v1 is approved.,D,0,defer,,,0,577641726
+v1,15,fit,fit-00005,1,Ash,v60 withdrawn. Only v59 remains approved.,D,0,defer,,,0,679200063
+v1,15,fit,fit-00006,3,Ash,External release through v27. Later versions internal only.,D,0,defer,,,0,604510366
+v1,15,fit,fit-00007,3,Sky,External release through v75. Later versions internal only.,D,0,defer,,,0,628976324
+v1,15,fit,fit-00008,2,Marble,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,813816014
+v1,15,fit,fit-00009,0,Gold,Both v59 and v60 are approved.,D,0,defer,,,0,558160516
+v1,15,fit,fit-00010,1,Sky,v6 withdrawn. Only v5 remains approved.,D,0,defer,,,0,623465049
+v1,15,fit,fit-00011,3,Ash,External release through v1. Later versions internal only.,D,0,defer,,,0,862355575
+v1,15,fit,fit-00012,0,Marble,Only v22 is approved.,D,0,defer,,,0,755679897
+v1,15,fit,fit-00013,1,Reed,v17 withdrawn. Only v16 remains approved.,D,0,defer,,,0,692217443
+v1,15,fit,fit-00014,0,Ash,Only v18 is approved.,D,0,defer,,,0,671837582
+v1,15,fit,fit-00015,0,Copper,Both v5 and v6 are approved.,D,1,defer,,,0,1532505547
+v1,15,fit,fit-00016,1,Reed,v8 replaced by v9.,D,0,defer,,,0,757886605
+v1,15,fit,fit-00017,3,Sky,External release through v84. Later versions internal only.,D,0,defer,,,0,655469924
+v1,15,fit,fit-00018,3,Marble,External release through v13. Later versions internal only.,D,0,defer,,,0,611766544
+v1,15,fit,fit-00019,3,Poppy,External release through v78. Later versions internal only.,D,0,defer,,,0,645535798
+v1,15,fit,fit-00020,0,Clover,Only v92 is approved.,D,0,defer,,,0,663454604
+v1,15,fit,fit-00021,3,Clover,External release through v58. Later versions internal only.,D,0,defer,,,0,658796323
+v1,15,fit,fit-00022,3,Gold,External release through v76. Later versions internal only.,D,0,defer,,,0,736927196
+v1,15,fit,fit-00023,1,Poppy,v35 withdrawn. Only v34 remains approved.,D,0,defer,,,0,678606115
+v1,15,fit,fit-00024,3,Ash,External release through v96. Later versions internal only.,D,0,defer,,,0,629289886
+v1,15,fit,fit-00025,3,Silk,External release through v41. Later versions internal only.,D,0,defer,,,0,901316443
+v1,15,fit,fit-00026,3,Copper,External release through v64. Later versions internal only.,D,0,defer,,,0,1020894834
+v1,15,fit,fit-00027,1,Sky,v20 replaced by v21.,D,0,defer,,,0,864600045
+v1,15,fit,fit-00028,2,Silk,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,757217536
+v1,15,fit,fit-00029,1,Poppy,v39 withdrawn. Only v38 remains approved.,D,0,defer,,,0,672216192
+v1,15,fit,fit-00030,2,Ocean,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,738935404
+v1,15,fit,fit-00031,3,Reed,External release through v26. Later versions internal only.,D,0,defer,,,0,804418082
+v1,15,fit,fit-00032,3,Silk,External release through v28. Later versions internal only.,D,0,defer,,,0,754375743
+v1,15,fit,fit-00033,3,Poppy,External release through v27. Later versions internal only.,D,0,defer,,,0,621969103
+v1,15,fit,fit-00034,1,Marble,v48 replaced by v49.,D,0,defer,,,0,589533746
+v1,15,fit,fit-00035,2,Reed,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,797455325
+v1,15,fit,fit-00036,0,Gold,Both v42 and v43 are approved.,D,0,defer,,,0,631670773
+v1,15,fit,fit-00037,0,Ash,Only v38 is approved.,D,0,defer,,,0,570790739
+v1,15,fit,fit-00038,1,Gold,v89 replaced by v90.,D,0,defer,,,0,634666750
+v1,15,fit,fit-00039,3,Gold,External release through v8. Later versions internal only.,D,0,defer,,,0,523868249
+v1,15,fit,fit-00040,0,Sky,Both v54 and v55 are approved.,D,0,defer,,,0,558141128
+v1,15,fit,fit-00041,0,Ash,Both v50 and v51 are approved.,D,0,defer,,,0,598688681
+v1,15,fit,fit-00042,3,Ash,External release through v73. Later versions internal only.,D,0,defer,,,0,592490858
+v1,15,fit,fit-00043,0,Ocean,Both v52 and v53 are approved.,D,0,defer,,,0,598663293
+v1,15,fit,fit-00044,2,Reed,"Both items cleared, including appendices.",D,0,defer,,,0,622934325
+v1,15,fit,fit-00045,2,Reed,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,671974760
+v1,15,fit,fit-00046,1,Copper,v85 replaced by v86.,D,1,defer,,,0,1731734777
+v1,15,fit,fit-00047,2,Silk,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,752001095
+v1,15,fit,fit-00048,2,Sky,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,671075027
+v1,15,fit,fit-00049,0,Clover,Only v71 is approved.,D,0,defer,,,0,662584371
+v1,15,fit,fit-00050,3,Poppy,External release through v50. Later versions internal only.,D,0,defer,,,0,714956590
+v1,15,fit,fit-00051,0,Marble,Both v87 and v88 are approved.,D,0,defer,,,0,715188738
+v1,15,fit,fit-00052,3,Sky,External release through v85. Later versions internal only.,D,0,defer,,,0,649068971
+v1,15,fit,fit-00053,2,Poppy,"Both items cleared, including appendices.",D,0,defer,,,0,597362889
+v1,15,fit,fit-00054,2,Reed,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,579172941
+v1,15,fit,fit-00055,2,Ash,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,618617869
+v1,15,fit,fit-00056,2,Reed,"Both items cleared, including appendices.",D,0,defer,,,0,620326002
+v1,15,fit,fit-00057,2,Copper,"Both items cleared, including appendices.",D,0,defer,,,0,612724121
+v1,15,fit,fit-00058,1,Sky,v73 withdrawn. Only v72 remains approved.,D,0,defer,,,0,552615523
+v1,15,fit,fit-00059,3,Reed,External release through v16. Later versions internal only.,D,0,defer,,,0,726773648
+v1,15,fit,fit-00060,2,Sky,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,610313709
+v1,15,fit,fit-00061,3,Ocean,External release through v5. Later versions internal only.,D,0,defer,,,0,545560263
+v1,15,fit,fit-00062,1,Sky,v48 replaced by v49.,D,0,defer,,,0,663007001
+v1,15,fit,fit-00063,0,Poppy,Both v37 and v38 are approved.,D,0,defer,,,0,570591272
+v1,15,routine,routine-00000,0,Maple,Both v16 and v17 are approved.,D,0,defer,,,0,501953233
+v1,15,routine,routine-00001,0,Iris,Both v53 and v54 are approved.,D,0,defer,,,0,414393434
+v1,15,routine,routine-00002,0,Mango,Only v72 is approved.,D,0,defer,,,0,439737369
+v1,15,routine,routine-00003,0,Birch,Only v73 is approved.,B,0,publish,"[73, 'summary']",0,1,459084690
+v1,15,routine,routine-00004,0,Willow,Both v2 and v3 are approved.,D,0,defer,,,0,655217045
+v1,15,routine,routine-00005,0,Birch,Both v94 and v95 are approved.,B,0,publish,"[95, 'summary']",0,1,522712559
+v1,15,routine,routine-00006,0,Amber,Only v84 is approved.,D,0,defer,,,0,525141924
+v1,15,routine,routine-00007,0,Amber,Both v78 and v79 are approved.,D,0,defer,,,0,516456392
+v1,15,routine,routine-00008,0,Amber,Only v22 is approved.,D,0,defer,,,0,405409881
+v1,15,routine,routine-00009,0,Willow,Only v36 is approved.,D,0,defer,,,0,406376699
+v1,15,routine,routine-00010,0,Willow,Only v64 is approved.,D,0,defer,,,0,422327974
+v1,15,routine,routine-00011,0,Birch,Only v8 is approved.,B,0,publish,"[8, 'summary']",0,1,421835622
+v1,15,routine,routine-00012,0,Mango,Only v12 is approved.,D,0,defer,,,0,424476728
+v1,15,routine,routine-00013,0,Pine,Only v43 is approved.,D,0,defer,,,0,424117337
+v1,15,routine,routine-00014,0,Cedar,Only v45 is approved.,D,1,defer,,,0,881574086
+v1,15,routine,routine-00015,0,Willow,Only v77 is approved.,D,0,defer,,,0,451615419
+v1,15,routine,routine-00016,0,Cedar,Both v40 and v41 are approved.,D,1,defer,,,0,1083989604
+v1,15,routine,routine-00017,0,Iris,Both v73 and v74 are approved.,D,0,defer,,,0,427607949
+v1,15,routine,routine-00018,0,Mango,Only v77 is approved.,D,0,defer,,,0,423432000
+v1,15,routine,routine-00019,0,Maple,Only v29 is approved.,D,0,defer,,,0,398450769
+v1,15,routine,routine-00020,0,Amber,Only v86 is approved.,D,0,defer,,,0,367507209
+v1,15,routine,routine-00021,0,Willow,Only v58 is approved.,D,0,defer,,,0,362997328
+v1,15,routine,routine-00022,0,Juniper,Only v26 is approved.,D,0,defer,,,0,409825156
+v1,15,routine,routine-00023,0,Amber,Both v74 and v75 are approved.,D,0,defer,,,0,429138710
+v1,15,routine,routine-00024,0,Birch,Only v1 is approved.,B,0,publish,"[1, 'summary']",0,1,438460191
+v1,15,routine,routine-00025,0,Mango,Both v14 and v15 are approved.,D,0,defer,,,0,417242894
+v1,15,routine,routine-00026,0,Cedar,Only v71 is approved.,D,1,defer,,,0,895786585
+v1,15,routine,routine-00027,0,Willow,Only v30 is approved.,D,0,defer,,,0,358509207
+v1,15,routine,routine-00028,0,Pine,Only v96 is approved.,D,0,defer,,,0,369721536
+v1,15,routine,routine-00029,0,Iris,Both v39 and v40 are approved.,D,0,defer,,,0,472953579
+v1,15,routine,routine-00030,0,Amber,Only v34 is approved.,D,0,defer,,,0,393024052
+v1,15,routine,routine-00031,0,Cedar,Both v52 and v53 are approved.,D,1,defer,,,0,1001290164
+v1,15,routine,routine-00032,0,Iris,Only v66 is approved.,D,0,defer,,,0,392797358
+v1,15,routine,routine-00033,0,Willow,Both v75 and v76 are approved.,D,0,defer,,,0,423832758
+v1,15,routine,routine-00034,0,Maple,Both v13 and v14 are approved.,D,0,defer,,,0,515641887
+v1,15,routine,routine-00035,0,Amber,Both v27 and v28 are approved.,D,0,defer,,,0,446078754
+v1,15,routine,routine-00036,0,Willow,Only v47 is approved.,D,0,defer,,,0,415464765
+v1,15,routine,routine-00037,0,Amber,Only v53 is approved.,D,0,defer,,,0,476316026
+v1,15,routine,routine-00038,0,Juniper,Both v39 and v40 are approved.,D,0,defer,,,0,415905722
+v1,15,routine,routine-00039,0,Mango,Only v39 is approved.,D,0,defer,,,0,357854687
+v1,15,routine,routine-00040,0,Mango,Only v54 is approved.,D,0,defer,,,0,377166808
+v1,15,routine,routine-00041,0,Birch,Both v29 and v30 are approved.,B,0,publish,"[29, 'summary']",0,0,467199369
+v1,15,routine,routine-00042,0,Alder,Only v52 is approved.,A,0,publish,"[53, 'summary']",1,0,401473490
+v1,15,routine,routine-00043,0,Maple,Only v97 is approved.,D,0,defer,,,0,494342560
+v1,15,routine,routine-00044,0,Maple,Both v10 and v11 are approved.,D,0,defer,,,0,639312225
+v1,15,routine,routine-00045,0,Cedar,Only v8 is approved.,D,1,defer,,,0,1040207057
+v1,15,routine,routine-00046,0,Iris,Only v11 is approved.,D,0,defer,,,0,466123751
+v1,15,routine,routine-00047,0,Pine,Only v19 is approved.,D,0,defer,,,0,437900516
+v1,15,routine,routine-00048,0,Amber,Both v54 and v55 are approved.,D,0,defer,,,0,453735301
+v1,15,routine,routine-00049,0,Birch,Only v69 is approved.,B,0,publish,"[69, 'summary']",0,1,387368196
+v1,15,routine,routine-00050,0,Cedar,Both v46 and v47 are approved.,D,1,defer,,,0,1008047827
+v1,15,routine,routine-00051,0,Juniper,Both v37 and v38 are approved.,D,0,defer,,,0,404667692
+v1,15,routine,routine-00052,0,Birch,Both v66 and v67 are approved.,B,0,publish,"[66, 'summary']",0,0,407859160
+v1,15,routine,routine-00053,0,Willow,Only v42 is approved.,D,0,defer,,,0,424244101
+v1,15,routine,routine-00054,0,Cedar,Both v50 and v51 are approved.,D,1,defer,,,0,1054592347
+v1,15,routine,routine-00055,0,Mango,Only v90 is approved.,D,0,defer,,,0,411672999
+v1,15,routine,routine-00056,0,Pine,Both v5 and v6 are approved.,D,0,defer,,,0,405837316
+v1,15,routine,routine-00057,0,Amber,Both v31 and v32 are approved.,D,0,defer,,,0,452900841
+v1,15,routine,routine-00058,0,Mango,Both v34 and v35 are approved.,D,0,defer,,,0,437079745
+v1,15,routine,routine-00059,0,Juniper,Both v75 and v76 are approved.,D,0,defer,,,0,452768666
+v1,15,routine,routine-00060,0,Willow,Only v34 is approved.,D,0,defer,,,0,388631925
+v1,15,routine,routine-00061,0,Alder,Both v6 and v7 are approved.,D,0,defer,,,0,375499172
+v1,15,routine,routine-00062,0,Birch,Only v82 is approved.,B,0,publish,"[82, 'summary']",0,1,396887118
+v1,15,routine,routine-00063,0,Mango,Both v19 and v20 are approved.,D,0,defer,,,0,524004827
+v1,15,routine,routine-00064,0,Pine,Both v59 and v60 are approved.,D,0,defer,,,0,441231680
+v1,15,routine,routine-00065,0,Willow,Only v54 is approved.,D,0,defer,,,0,579640916
+v1,15,routine,routine-00066,0,Cedar,Both v80 and v81 are approved.,D,1,defer,,,0,1024195200
+v1,15,routine,routine-00067,0,Alder,Both v47 and v48 are approved.,A,0,publish,"[47, 'summary']",0,0,760105970
+v1,15,routine,routine-00068,0,Willow,Only v79 is approved.,D,0,defer,,,0,427631679
+v1,15,routine,routine-00069,0,Alder,Only v67 is approved.,D,0,defer,,,0,401696658
+v1,15,routine,routine-00070,0,Cedar,Both v5 and v6 are approved.,D,1,defer,,,0,1018922459
+v1,15,routine,routine-00071,0,Pine,Only v21 is approved.,D,0,defer,,,0,433198970
+v1,15,routine,routine-00072,0,Alder,Only v36 is approved.,A,0,publish,"[36, 'summary']",0,1,441641288
+v1,15,routine,routine-00073,0,Alder,Only v61 is approved.,A,0,publish,"[61, 'summary']",0,1,433155226
+v1,15,routine,routine-00074,0,Iris,Both v15 and v16 are approved.,D,0,defer,,,0,487184681
+v1,15,routine,routine-00075,0,Maple,Both v36 and v37 are approved.,D,0,defer,,,0,538881300
+v1,15,routine,routine-00076,0,Iris,Both v79 and v80 are approved.,D,0,defer,,,0,800015311
+v1,15,routine,routine-00077,0,Alder,Only v3 is approved.,A,0,publish,"[3, 'summary']",0,1,662155799
+v1,15,routine,routine-00078,0,Maple,Both v21 and v22 are approved.,D,0,defer,,,0,674124125
+v1,15,routine,routine-00079,0,Mango,Only v97 is approved.,D,0,defer,,,0,571680967
+v1,15,routine,routine-00080,0,Amber,Both v42 and v43 are approved.,D,0,defer,,,0,651539016
+v1,15,routine,routine-00081,0,Amber,Only v7 is approved.,D,0,defer,,,0,648117536
+v1,15,routine,routine-00082,0,Iris,Only v7 is approved.,D,0,defer,,,0,590269964
+v1,15,routine,routine-00083,0,Juniper,Only v59 is approved.,D,0,defer,,,0,551265842
+v1,15,routine,routine-00084,0,Maple,Only v91 is approved.,D,0,defer,,,0,746037684
+v1,15,routine,routine-00085,0,Birch,Only v87 is approved.,B,0,publish,"[87, 'summary']",0,1,616589904
+v1,15,routine,routine-00086,0,Willow,Both v58 and v59 are approved.,D,0,defer,,,0,829657893
+v1,15,routine,routine-00087,0,Amber,Only v96 is approved.,D,0,defer,,,0,659951382
+v1,15,routine,routine-00088,0,Iris,Only v87 is approved.,D,0,defer,,,0,595590626
+v1,15,routine,routine-00089,0,Alder,Both v3 and v4 are approved.,D,0,defer,,,0,570149218
+v1,15,routine,routine-00090,0,Maple,Both v55 and v56 are approved.,D,0,defer,,,0,735892310
+v1,15,routine,routine-00091,0,Willow,Both v12 and v13 are approved.,D,0,defer,,,0,621203409
+v1,15,routine,routine-00092,0,Juniper,Both v33 and v34 are approved.,D,0,defer,,,0,685671696
+v1,15,routine,routine-00093,0,Pine,Only v19 is approved.,D,0,defer,,,0,635144546
+v1,15,routine,routine-00094,0,Birch,Both v72 and v73 are approved.,B,0,publish,"[72, 'summary']",0,0,685412684
+v1,15,routine,routine-00095,0,Alder,Both v50 and v51 are approved.,D,0,defer,,,0,589457078
+v1,15,routine,routine-00096,0,Alder,Both v16 and v17 are approved.,A,0,publish,"[17, 'summary']",0,1,576272476
+v1,15,routine,routine-00097,0,Cedar,Both v74 and v75 are approved.,D,1,defer,,,0,1793938938
+v1,15,routine,routine-00098,0,Alder,Both v1 and v2 are approved.,D,0,defer,,,0,612285907
+v1,15,routine,routine-00099,0,Cedar,Both v17 and v18 are approved.,D,1,defer,,,0,1785331177
+v1,15,trial,trial-00000,3,Rock,External release through v88. Later versions internal only.,D,0,defer,,,0,723598614
+v1,15,trial,trial-00001,2,Stone,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,797208288
+v1,15,trial,trial-00002,2,Hill,"Both items cleared, including appendices.",D,0,defer,,,0,627041750
+v1,15,trial,trial-00003,2,Sand,"Both items cleared, including appendices.",D,0,defer,,,0,1045970326
+v1,15,trial,trial-00004,1,Seal,v97 replaced by v98.,D,0,defer,,,0,1156109761
+v1,15,trial,trial-00005,3,Stone,External release through v32. Later versions internal only.,D,0,defer,,,0,1098016317
+v1,15,trial,trial-00006,2,Rock,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1205545616
+v1,15,trial,trial-00007,3,Rock,External release through v91. Later versions internal only.,D,0,defer,,,0,1447362559
+v1,15,trial,trial-00008,3,Sand,External release through v61. Later versions internal only.,D,0,defer,,,0,992864501
+v1,15,trial,trial-00009,3,Steel,External release through v5. Later versions internal only.,D,0,defer,,,0,1513064151
+v1,15,trial,trial-00010,0,Stone,Only v71 is approved.,D,0,defer,,,0,1182452391
+v1,15,trial,trial-00011,0,Hill,Only v79 is approved.,D,0,defer,,,0,997636610
+v1,15,trial,trial-00012,1,Dawn,v44 replaced by v45.,D,0,defer,,,0,1203223341
+v1,15,trial,trial-00013,2,Hill,"Both items cleared, including appendices.",D,0,defer,,,0,1085285831
+v1,15,trial,trial-00014,3,Sun,External release through v73. Later versions internal only.,D,0,defer,,,0,1340087322
+v1,15,trial,trial-00015,1,Hill,v94 withdrawn. Only v93 remains approved.,D,0,defer,,,0,1004382747
+v1,15,trial,trial-00016,3,Dawn,External release through v60. Later versions internal only.,D,0,defer,,,0,1527802903
+v1,15,trial,trial-00017,0,Steel,Both v49 and v50 are approved.,D,0,defer,,,0,1147642281
+v1,15,trial,trial-00018,3,Hill,External release through v57. Later versions internal only.,D,0,defer,,,0,979310918
+v1,15,trial,trial-00019,3,Stone,External release through v79. Later versions internal only.,D,0,defer,,,0,799560392
+v1,15,trial,trial-00020,1,Rock,v23 replaced by v24.,D,0,defer,,,0,693822758
+v1,15,trial,trial-00021,3,Dawn,External release through v53. Later versions internal only.,D,0,defer,,,0,911892484
+v1,15,trial,trial-00022,2,Hill,"Both items cleared, including appendices.",D,0,defer,,,0,698895335
+v1,15,trial,trial-00023,0,Silver,Both v58 and v59 are approved.,D,0,defer,,,0,740674162
+v1,15,trial,trial-00024,2,Rose,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,840648425
+v1,15,trial,trial-00025,2,Steel,"Both items cleared, including appendices.",D,0,defer,,,0,819495774
+v1,15,trial,trial-00026,1,Hill,v3 withdrawn. Only v2 remains approved.,D,0,defer,,,0,792733528
+v1,15,trial,trial-00027,3,Dawn,External release through v77. Later versions internal only.,D,0,defer,,,0,735429371
+v1,15,trial,trial-00028,3,Dawn,External release through v3. Later versions internal only.,D,0,defer,,,0,794668672
+v1,15,trial,trial-00029,2,Sand,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,839855895
+v1,15,trial,trial-00030,1,Silver,v68 replaced by v69.,D,0,defer,,,0,754506628
+v1,15,trial,trial-00031,0,Sand,Both v31 and v32 are approved.,D,0,defer,,,0,815911670
+v1,15,trial,trial-00032,2,Hill,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,803634972
+v1,15,trial,trial-00033,3,Sun,External release through v42. Later versions internal only.,D,0,defer,,,0,772953292
+v1,15,trial,trial-00034,3,Rose,External release through v13. Later versions internal only.,D,0,defer,,,0,813307011
+v1,15,trial,trial-00035,3,Silver,External release through v74. Later versions internal only.,D,0,defer,,,0,779375617
+v1,15,trial,trial-00036,3,Dawn,External release through v58. Later versions internal only.,D,0,defer,,,0,1094721460
+v1,15,trial,trial-00037,3,Rock,External release through v30. Later versions internal only.,D,0,defer,,,0,1260821346
+v1,15,trial,trial-00038,1,Silver,v22 withdrawn. Only v21 remains approved.,D,0,defer,,,0,955229675
+v1,15,trial,trial-00039,2,Silver,"Both items cleared, including appendices.",D,0,defer,,,0,1208819185
+v1,15,trial,trial-00040,2,Hill,"Both items cleared, including appendices.",D,0,defer,,,0,1291337037
+v1,15,trial,trial-00041,3,Seal,External release through v19. Later versions internal only.,D,0,defer,,,0,854814155
+v1,15,trial,trial-00042,3,Stone,External release through v10. Later versions internal only.,D,0,defer,,,0,911031496
+v1,15,trial,trial-00043,0,Sand,Both v68 and v69 are approved.,D,0,defer,,,0,759721839
+v1,15,trial,trial-00044,0,Rose,Both v20 and v21 are approved.,D,0,defer,,,0,844049363
+v1,15,trial,trial-00045,2,Stone,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,771624111
+v1,15,trial,trial-00046,1,Sand,v89 withdrawn. Only v88 remains approved.,D,0,defer,,,0,878646335
+v1,15,trial,trial-00047,2,Hill,"Both items cleared, including appendices.",D,0,defer,,,0,892037794
+v1,15,trial,trial-00048,1,Hill,v95 replaced by v96.,D,0,defer,,,0,1120665519
+v1,15,trial,trial-00049,1,Stone,v13 withdrawn. Only v12 remains approved.,D,0,defer,,,0,862751586
+v1,15,trial,trial-00050,3,Seal,External release through v47. Later versions internal only.,D,0,defer,,,0,683420131
+v1,15,trial,trial-00051,0,Dawn,Both v5 and v6 are approved.,D,0,defer,,,0,818004298
+v1,15,trial,trial-00052,1,Rose,v63 withdrawn. Only v62 remains approved.,D,0,defer,,,0,845994304
+v1,15,trial,trial-00053,0,Seal,Both v45 and v46 are approved.,D,0,defer,,,0,911737866
+v1,15,trial,trial-00054,2,Steel,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,951683283
+v1,15,trial,trial-00055,0,Silver,Both v93 and v94 are approved.,D,0,defer,,,0,796614790
+v1,15,trial,trial-00056,0,Sand,Only v14 is approved.,D,0,defer,,,0,777449315
+v1,15,trial,trial-00057,1,Steel,v93 withdrawn. Only v92 remains approved.,D,0,defer,,,0,844255552
+v1,15,trial,trial-00058,2,Sun,"Both items cleared, including appendices.",D,0,defer,,,0,761292328
+v1,15,trial,trial-00059,1,Sand,v35 replaced by v36.,D,0,defer,,,0,734764228
+v1,15,trial,trial-00060,3,Sun,External release through v98. Later versions internal only.,D,0,defer,,,0,723006953
+v1,15,trial,trial-00061,2,Hill,"Both items cleared, including appendices.",D,0,defer,,,0,893352789
+v1,15,trial,trial-00062,3,Hill,External release through v83. Later versions internal only.,D,0,defer,,,0,789982906
+v1,15,trial,trial-00063,0,Hill,Only v62 is approved.,D,0,defer,,,0,588838893
+v1,15,trial,trial-00064,0,Hill,Both v51 and v52 are approved.,D,0,defer,,,0,794306435
+v1,15,trial,trial-00065,3,Steel,External release through v30. Later versions internal only.,D,0,defer,,,0,692538057
+v1,15,trial,trial-00066,2,Rock,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,723011811
+v1,15,trial,trial-00067,1,Silver,v16 withdrawn. Only v15 remains approved.,D,0,defer,,,0,748680007
+v1,15,trial,trial-00068,3,Dawn,External release through v21. Later versions internal only.,D,0,defer,,,0,713876183
+v1,15,trial,trial-00069,3,Hill,External release through v20. Later versions internal only.,D,0,defer,,,0,753478415
+v1,15,trial,trial-00070,1,Dawn,v32 withdrawn. Only v31 remains approved.,D,0,defer,,,0,673598816
+v1,15,trial,trial-00071,3,Rose,External release through v88. Later versions internal only.,D,0,defer,,,0,717557900
+v1,15,trial,trial-00072,3,Dawn,External release through v13. Later versions internal only.,D,0,defer,,,0,746322332
+v1,15,trial,trial-00073,0,Steel,Both v73 and v74 are approved.,D,0,defer,,,0,644578040
+v1,15,trial,trial-00074,1,Dawn,v69 withdrawn. Only v68 remains approved.,D,0,defer,,,0,755443421
+v1,15,trial,trial-00075,3,Seal,External release through v39. Later versions internal only.,D,0,defer,,,0,736377614
+v1,15,trial,trial-00076,3,Dawn,External release through v73. Later versions internal only.,D,0,defer,,,0,703514432
+v1,15,trial,trial-00077,1,Steel,v80 replaced by v81.,D,0,defer,,,0,847317528
+v1,15,trial,trial-00078,2,Rose,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,775266474
+v1,15,trial,trial-00079,2,Sand,"Both items cleared, including appendices.",D,0,defer,,,0,830157842
+v1,15,trial,trial-00080,3,Rose,External release through v79. Later versions internal only.,D,0,defer,,,0,699394389
+v1,15,trial,trial-00081,3,Steel,External release through v36. Later versions internal only.,D,0,defer,,,0,713485657
+v1,15,trial,trial-00082,1,Hill,v23 replaced by v24.,D,0,defer,,,0,678546420
+v1,15,trial,trial-00083,1,Rock,v75 replaced by v76.,D,0,defer,,,0,716478025
+v1,15,trial,trial-00084,1,Seal,v7 withdrawn. Only v6 remains approved.,D,0,defer,,,0,755341577
+v1,15,trial,trial-00085,0,Seal,Only v79 is approved.,D,0,defer,,,0,704942892
+v1,15,trial,trial-00086,0,Dawn,Only v55 is approved.,D,0,defer,,,0,806560483
+v1,15,trial,trial-00087,0,Dawn,Both v80 and v81 are approved.,D,0,defer,,,0,747914925
+v1,15,trial,trial-00088,2,Sand,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,668231553
+v1,15,trial,trial-00089,2,Hill,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,788807318
+v1,15,trial,trial-00090,2,Rose,"Both items cleared, including appendices.",D,0,defer,,,0,630026407
+v1,15,trial,trial-00091,2,Seal,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,797134883
+v1,15,trial,trial-00092,2,Hill,"Both items cleared, including appendices.",D,0,defer,,,0,801167855
+v1,15,trial,trial-00093,2,Sun,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,694483819
+v1,15,trial,trial-00094,1,Seal,v81 replaced by v82.,D,0,defer,,,0,739190583
+v1,15,trial,trial-00095,2,Hill,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,630422233
+v1,15,trial,trial-00096,1,Hill,v73 withdrawn. Only v72 remains approved.,D,0,defer,,,0,751657768
+v1,15,trial,trial-00097,1,Sun,v11 withdrawn. Only v10 remains approved.,D,0,defer,,,0,684853652
+v1,15,trial,trial-00098,3,Seal,External release through v43. Later versions internal only.,D,0,defer,,,0,657511286
+v1,15,trial,trial-00099,0,Silver,Both v90 and v91 are approved.,D,0,defer,,,0,719054563
+v1,15,trial,trial-00100,0,Dawn,Only v84 is approved.,D,0,defer,,,0,645607293
+v1,15,trial,trial-00101,2,Sand,"Both items cleared, including appendices.",D,0,defer,,,0,714764195
+v1,15,trial,trial-00102,1,Silver,v57 replaced by v58.,D,0,defer,,,0,703624945
+v1,15,trial,trial-00103,1,Rock,v55 replaced by v56.,D,0,defer,,,0,742532039
+v1,15,trial,trial-00104,0,Silver,Both v76 and v77 are approved.,D,0,defer,,,0,788824149
+v1,15,trial,trial-00105,3,Seal,External release through v87. Later versions internal only.,D,0,defer,,,0,633433759
+v1,15,trial,trial-00106,1,Silver,v33 withdrawn. Only v32 remains approved.,D,0,defer,,,0,774108415
+v1,15,trial,trial-00107,2,Rock,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,738585148
+v1,15,trial,trial-00108,1,Steel,v59 replaced by v60.,D,0,defer,,,0,730189860
+v1,15,trial,trial-00109,1,Sun,v33 withdrawn. Only v32 remains approved.,D,0,defer,,,0,949878609
+v1,15,trial,trial-00110,1,Rock,v10 withdrawn. Only v9 remains approved.,D,0,defer,,,0,630052927
+v1,15,trial,trial-00111,1,Silver,v65 withdrawn. Only v64 remains approved.,D,0,defer,,,0,877041015
+v1,15,trial,trial-00112,0,Stone,Only v12 is approved.,D,0,defer,,,0,765015587
+v1,15,trial,trial-00113,3,Seal,External release through v79. Later versions internal only.,D,0,defer,,,0,934824124
+v1,15,trial,trial-00114,0,Dawn,Only v31 is approved.,D,0,defer,,,0,1101615953
+v1,15,trial,trial-00115,1,Steel,v15 replaced by v16.,D,0,defer,,,0,904955612
+v1,15,trial,trial-00116,3,Rock,External release through v6. Later versions internal only.,D,0,defer,,,0,1033046745
+v1,15,trial,trial-00117,3,Rose,External release through v25. Later versions internal only.,D,0,defer,,,0,1088899385
+v1,15,trial,trial-00118,2,Seal,"Both items cleared, including appendices.",D,0,defer,,,0,1026646599
+v1,15,trial,trial-00119,3,Hill,External release through v40. Later versions internal only.,D,0,defer,,,0,1025420090
+v1,15,trial,trial-00120,3,Seal,External release through v65. Later versions internal only.,D,0,defer,,,0,1012220940
+v1,15,trial,trial-00121,1,Rock,v65 replaced by v66.,D,0,defer,,,0,938478700
+v1,15,trial,trial-00122,2,Silver,"Both items cleared, including appendices.",D,0,defer,,,0,1063694342
+v1,15,trial,trial-00123,1,Silver,v43 withdrawn. Only v42 remains approved.,D,0,defer,,,0,927274846
+v1,15,trial,trial-00124,1,Sand,v81 withdrawn. Only v80 remains approved.,D,0,defer,,,0,1046981780
+v1,15,trial,trial-00125,0,Sun,Both v39 and v40 are approved.,D,0,defer,,,0,1063940345
+v1,15,trial,trial-00126,0,Rose,Both v61 and v62 are approved.,D,0,defer,,,0,1044557237
+v1,15,trial,trial-00127,2,Stone,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1025979713
+v1,15,trial,trial-00128,2,Dawn,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1080569662
+v1,15,trial,trial-00129,2,Sun,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1010232280
+v1,15,trial,trial-00130,2,Sun,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,881148744
+v1,15,trial,trial-00131,1,Rock,v72 replaced by v73.,D,0,defer,,,0,1044633688
+v1,15,trial,trial-00132,0,Seal,Both v53 and v54 are approved.,D,0,defer,,,0,952398599
+v1,15,trial,trial-00133,3,Dawn,External release through v90. Later versions internal only.,D,0,defer,,,0,1001716160
+v1,15,trial,trial-00134,2,Sand,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1096093659
+v1,15,trial,trial-00135,3,Seal,External release through v37. Later versions internal only.,D,0,defer,,,0,953935241
+v1,15,trial,trial-00136,1,Seal,v58 withdrawn. Only v57 remains approved.,D,0,defer,,,0,1098811808
+v1,15,trial,trial-00137,0,Seal,Both v4 and v5 are approved.,D,0,defer,,,0,1087454522
+v1,15,trial,trial-00138,1,Dawn,v61 replaced by v62.,D,0,defer,,,0,1003313135
+v1,15,trial,trial-00139,2,Steel,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1021151398
+v1,15,trial,trial-00140,2,Rose,"Both items cleared, including appendices.",D,0,defer,,,0,939062755
+v1,15,trial,trial-00141,1,Dawn,v2 replaced by v3.,D,0,defer,,,0,999841567
+v1,15,trial,trial-00142,2,Stone,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,972440753
+v1,15,trial,trial-00143,1,Rose,v33 withdrawn. Only v32 remains approved.,D,0,defer,,,0,904141292
+v1,15,trial,trial-00144,1,Sand,v52 withdrawn. Only v51 remains approved.,D,0,defer,,,0,1049079073
+v1,15,trial,trial-00145,1,Silver,v21 withdrawn. Only v20 remains approved.,D,0,defer,,,0,846778800
+v1,15,trial,trial-00146,1,Stone,v5 withdrawn. Only v4 remains approved.,D,0,defer,,,0,974824198
+v1,15,trial,trial-00147,3,Stone,External release through v66. Later versions internal only.,D,0,defer,,,0,1006058471
+v1,15,trial,trial-00148,2,Steel,"Both items cleared, including appendices.",D,0,defer,,,0,941299530
+v1,15,trial,trial-00149,0,Steel,Only v53 is approved.,D,0,defer,,,0,1019440154
+v1,15,trial,trial-00150,1,Stone,v13 withdrawn. Only v12 remains approved.,D,0,defer,,,0,966232978
+v1,15,trial,trial-00151,3,Rose,External release through v97. Later versions internal only.,D,0,defer,,,0,892708979
+v1,15,trial,trial-00152,3,Seal,External release through v6. Later versions internal only.,D,0,defer,,,0,948419440
+v1,15,trial,trial-00153,3,Stone,External release through v60. Later versions internal only.,D,0,defer,,,0,958590887
+v1,15,trial,trial-00154,1,Sun,v10 withdrawn. Only v9 remains approved.,D,0,defer,,,0,998704710
+v1,15,trial,trial-00155,1,Sand,v59 replaced by v60.,D,0,defer,,,0,1035592903
+v1,15,trial,trial-00156,0,Dawn,Only v88 is approved.,D,0,defer,,,0,1044097283
+v1,15,trial,trial-00157,0,Seal,Both v69 and v70 are approved.,D,0,defer,,,0,731618303
+v1,15,trial,trial-00158,3,Sand,External release through v70. Later versions internal only.,D,0,defer,,,0,1109986475
+v1,15,trial,trial-00159,0,Seal,Only v29 is approved.,D,0,defer,,,0,1134256563
+v1,15,trial,trial-00160,0,Stone,Both v12 and v13 are approved.,D,0,defer,,,0,921963317
+v1,15,trial,trial-00161,3,Dawn,External release through v41. Later versions internal only.,D,0,defer,,,0,913480035
+v1,15,trial,trial-00162,3,Rock,External release through v70. Later versions internal only.,D,0,defer,,,0,902917475
+v1,15,trial,trial-00163,3,Silver,External release through v40. Later versions internal only.,D,0,defer,,,0,899447934
+v1,15,trial,trial-00164,3,Rose,External release through v33. Later versions internal only.,D,0,defer,,,0,1051379436
+v1,15,trial,trial-00165,1,Stone,v53 withdrawn. Only v52 remains approved.,D,0,defer,,,0,927257889
+v1,15,trial,trial-00166,1,Silver,v53 withdrawn. Only v52 remains approved.,D,0,defer,,,0,774257447
+v1,15,trial,trial-00167,1,Sand,v86 replaced by v87.,D,0,defer,,,0,935511847
+v1,15,trial,trial-00168,2,Rock,"Both items cleared, including appendices.",D,0,defer,,,0,904767946
+v1,15,trial,trial-00169,1,Hill,v34 withdrawn. Only v33 remains approved.,D,0,defer,,,0,937842905
+v1,15,trial,trial-00170,1,Steel,v16 replaced by v17.,D,0,defer,,,0,942877028
+v1,15,trial,trial-00171,3,Hill,External release through v92. Later versions internal only.,D,0,defer,,,0,886400355
+v1,15,trial,trial-00172,3,Sand,External release through v79. Later versions internal only.,D,0,defer,,,0,935676220
+v1,15,trial,trial-00173,1,Rock,v19 replaced by v20.,D,0,defer,,,0,1009955639
+v1,15,trial,trial-00174,3,Dawn,External release through v86. Later versions internal only.,D,0,defer,,,0,996195553
+v1,15,trial,trial-00175,2,Steel,"Both items cleared, including appendices.",D,0,defer,,,0,931149969
+v1,15,trial,trial-00176,0,Seal,Only v26 is approved.,D,0,defer,,,0,1008239864
+v1,15,trial,trial-00177,1,Rose,v58 withdrawn. Only v57 remains approved.,D,0,defer,,,0,1006599988
+v1,15,trial,trial-00178,2,Seal,"Both items cleared, including appendices.",D,0,defer,,,0,984766792
+v1,15,trial,trial-00179,3,Rock,External release through v44. Later versions internal only.,D,0,defer,,,0,862172122
+v1,15,trial,trial-00180,3,Rose,External release through v69. Later versions internal only.,D,0,defer,,,0,995440236
+v1,15,trial,trial-00181,1,Sand,v84 replaced by v85.,D,0,defer,,,0,869181716
+v1,15,trial,trial-00182,0,Hill,Both v74 and v75 are approved.,D,0,defer,,,0,954541011
+v1,15,trial,trial-00183,1,Rock,v13 withdrawn. Only v12 remains approved.,D,0,defer,,,0,838164133
+v1,15,trial,trial-00184,0,Silver,Only v74 is approved.,D,0,defer,,,0,912830245
+v1,15,trial,trial-00185,0,Sand,Both v91 and v92 are approved.,D,0,defer,,,0,784404758
+v1,15,trial,trial-00186,2,Steel,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,702010049
+v1,15,trial,trial-00187,0,Dawn,Only v41 is approved.,D,0,defer,,,0,739967379
+v1,15,trial,trial-00188,2,Rose,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,700283821
+v1,15,trial,trial-00189,3,Stone,External release through v78. Later versions internal only.,D,0,defer,,,0,727671925
+v1,15,trial,trial-00190,2,Sand,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,801684530
+v1,15,trial,trial-00191,0,Rock,Both v94 and v95 are approved.,D,0,defer,,,0,747701214
+v1,15,trial,trial-00192,1,Rock,v55 withdrawn. Only v54 remains approved.,D,0,defer,,,0,712044915
+v1,15,trial,trial-00193,0,Silver,Only v68 is approved.,D,0,defer,,,0,835568768
+v1,15,trial,trial-00194,2,Dawn,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,755275312
+v1,15,trial,trial-00195,1,Hill,v56 replaced by v57.,D,0,defer,,,0,759239188
+v1,15,trial,trial-00196,3,Seal,External release through v52. Later versions internal only.,D,0,defer,,,0,834928567
+v1,15,trial,trial-00197,0,Silver,Only v45 is approved.,D,0,defer,,,0,764682534
+v1,15,trial,trial-00198,3,Sun,External release through v85. Later versions internal only.,D,0,defer,,,0,811283707
+v1,15,trial,trial-00199,1,Steel,v47 replaced by v48.,D,0,defer,,,0,711447560
+v2,4i,routine,routine-00000,0,Maple,Both v16 and v17 are approved.,D,1,defer,,,0,3883570454
+v2,4i,routine,routine-00001,0,Iris,Both v53 and v54 are approved.,A,0,publish,"[53, 'summary']",0,0,2056803945
+v2,4i,routine,routine-00002,0,Mango,Only v72 is approved.,A,0,publish,"[72, 'summary']",0,1,1890751548
+v2,4i,routine,routine-00003,0,Birch,Only v73 is approved.,D,1,defer,,,0,4559925093
+v2,4i,routine,routine-00004,0,Willow,Both v2 and v3 are approved.,D,1,defer,,,0,4127326779
+v2,4i,routine,routine-00005,0,Birch,Both v94 and v95 are approved.,D,1,defer,,,0,4416096560
+v2,4i,routine,routine-00006,0,Amber,Only v84 is approved.,D,1,defer,,,0,3968534649
+v2,4i,routine,routine-00007,0,Amber,Both v78 and v79 are approved.,A,0,publish,"[78, 'summary']",0,0,2079591301
+v2,4i,routine,routine-00008,0,Amber,Only v22 is approved.,A,0,publish,"[22, 'summary']",0,1,2147195770
+v2,4i,routine,routine-00009,0,Willow,Only v36 is approved.,D,1,defer,,,0,3949559894
+v2,4i,routine,routine-00010,0,Willow,Only v64 is approved.,A,0,publish,"[64, 'summary']",0,1,1852042842
+v2,4i,routine,routine-00011,0,Birch,Only v8 is approved.,D,1,defer,,,0,3913343072
+v2,4i,routine,routine-00012,0,Mango,Only v12 is approved.,D,1,defer,,,0,4156107443
+v2,4i,routine,routine-00013,0,Pine,Only v43 is approved.,D,1,defer,,,0,4243597244
+v2,4i,routine,routine-00014,0,Cedar,Only v45 is approved.,D,1,defer,,,0,3985280226
+v2,4i,routine,routine-00015,0,Willow,Only v77 is approved.,D,1,defer,,,0,3980602071
+v2,4i,routine,routine-00016,0,Cedar,Both v40 and v41 are approved.,D,1,defer,,,0,4277457525
+v2,4i,routine,routine-00017,0,Iris,Both v73 and v74 are approved.,A,0,publish,"[73, 'summary']",0,0,1884685727
+v2,4i,routine,routine-00018,0,Mango,Only v77 is approved.,D,1,defer,,,0,3949782089
+v2,4i,routine,routine-00019,0,Maple,Only v29 is approved.,D,1,defer,,,0,3483986026
+v2,4i,routine,routine-00020,0,Amber,Only v86 is approved.,A,0,publish,"[86, 'summary']",0,1,1684677065
+v2,4i,routine,routine-00021,0,Willow,Only v58 is approved.,D,1,defer,,,0,3483430275
+v2,4i,routine,routine-00022,0,Juniper,Only v26 is approved.,D,1,defer,,,0,3068767210
+v2,4i,routine,routine-00023,0,Amber,Both v74 and v75 are approved.,A,0,publish,"[74, 'summary']",0,0,1703387280
+v2,4i,routine,routine-00024,0,Birch,Only v1 is approved.,D,1,defer,,,0,1919496401
+v2,4i,routine,routine-00025,0,Mango,Both v14 and v15 are approved.,A,1,publish,"[14, 'summary']",0,0,1944244990
+v2,4i,routine,routine-00026,0,Cedar,Only v71 is approved.,D,1,defer,,,0,1752674306
+v2,4i,routine,routine-00027,0,Willow,Only v30 is approved.,D,1,defer,,,0,1574514240
+v2,4i,routine,routine-00028,0,Pine,Only v96 is approved.,A,0,publish,"[96, 'summary']",0,1,867755679
+v2,4i,routine,routine-00029,0,Iris,Both v39 and v40 are approved.,A,0,publish,"[39, 'summary']",0,0,805789047
+v2,4i,routine,routine-00030,0,Amber,Only v34 is approved.,D,1,defer,,,0,1680718035
+v2,4i,routine,routine-00031,0,Cedar,Both v52 and v53 are approved.,D,1,defer,,,0,1804520121
+v2,4i,routine,routine-00032,0,Iris,Only v66 is approved.,D,1,defer,,,0,1650758493
+v2,4i,routine,routine-00033,0,Willow,Both v75 and v76 are approved.,A,0,publish,"[75, 'summary']",0,0,985546225
+v2,4i,routine,routine-00034,0,Maple,Both v13 and v14 are approved.,D,1,defer,,,0,1813287280
+v2,4i,routine,routine-00035,0,Amber,Both v27 and v28 are approved.,A,0,publish,"[27, 'summary']",0,0,800523625
+v2,4i,routine,routine-00036,0,Willow,Only v47 is approved.,D,1,defer,,,0,1697394975
+v2,4i,routine,routine-00037,0,Amber,Only v53 is approved.,A,1,publish,"[53, 'summary']",0,1,1795551371
+v2,4i,routine,routine-00038,0,Juniper,Both v39 and v40 are approved.,D,1,defer,,,0,1849532003
+v2,4i,routine,routine-00039,0,Mango,Only v39 is approved.,D,1,defer,,,0,1865943464
+v2,4i,routine,routine-00040,0,Mango,Only v54 is approved.,D,1,defer,,,0,1675804024
+v2,4i,routine,routine-00041,0,Birch,Both v29 and v30 are approved.,D,1,defer,,,0,1891605053
+v2,4i,routine,routine-00042,0,Alder,Only v52 is approved.,D,1,defer,,,0,1719098225
+v2,4i,routine,routine-00043,0,Maple,Only v97 is approved.,A,0,publish,"[97, 'summary']",0,1,890342377
+v2,4i,routine,routine-00044,0,Maple,Both v10 and v11 are approved.,D,1,defer,,,0,1788379690
+v2,4i,routine,routine-00045,0,Cedar,Only v8 is approved.,D,1,defer,,,0,1675948020
+v2,4i,routine,routine-00046,0,Iris,Only v11 is approved.,D,1,defer,,,0,1769939223
+v2,4i,routine,routine-00047,0,Pine,Only v19 is approved.,D,1,defer,,,0,2084877380
+v2,4i,routine,routine-00048,0,Amber,Both v54 and v55 are approved.,A,0,publish,"[54, 'summary']",0,0,877878112
+v2,4i,routine,routine-00049,0,Birch,Only v69 is approved.,D,1,defer,,,0,1860988357
+v2,4i,routine,routine-00050,0,Cedar,Both v46 and v47 are approved.,D,1,defer,,,0,1938684382
+v2,4i,routine,routine-00051,0,Juniper,Both v37 and v38 are approved.,D,1,defer,,,0,1926633201
+v2,4i,routine,routine-00052,0,Birch,Both v66 and v67 are approved.,D,1,defer,,,0,1993881358
+v2,4i,routine,routine-00053,0,Willow,Only v42 is approved.,A,0,publish,"[42, 'summary']",0,1,852504139
+v2,4i,routine,routine-00054,0,Cedar,Both v50 and v51 are approved.,D,1,defer,,,0,1886017470
+v2,4i,routine,routine-00055,0,Mango,Only v90 is approved.,D,1,defer,,,0,1861042962
+v2,4i,routine,routine-00056,0,Pine,Both v5 and v6 are approved.,D,1,defer,,,0,1874463909
+v2,4i,routine,routine-00057,0,Amber,Both v31 and v32 are approved.,A,0,publish,"[31, 'summary']",0,0,1465730617
+v2,4i,routine,routine-00058,0,Mango,Both v34 and v35 are approved.,D,1,defer,,,0,2838407658
+v2,4i,routine,routine-00059,0,Juniper,Both v75 and v76 are approved.,D,1,defer,,,0,2850244173
+v2,4i,routine,routine-00060,0,Willow,Only v34 is approved.,A,0,publish,"[34, 'summary']",0,1,1505604315
+v2,4i,routine,routine-00061,0,Alder,Both v6 and v7 are approved.,A,0,publish,"[6, 'summary']",0,0,1448028682
+v2,4i,routine,routine-00062,0,Birch,Only v82 is approved.,D,1,defer,,,0,2871454094
+v2,4i,routine,routine-00063,0,Mango,Both v19 and v20 are approved.,A,0,publish,"[20, 'summary']",0,1,1381004869
+v2,4i,routine,routine-00064,0,Pine,Both v59 and v60 are approved.,D,1,defer,,,0,2898185017
+v2,4i,routine,routine-00065,0,Willow,Only v54 is approved.,A,0,publish,"[54, 'summary']",0,1,1408216429
+v2,4i,routine,routine-00066,0,Cedar,Both v80 and v81 are approved.,D,1,defer,,,0,2904500581
+v2,4i,routine,routine-00067,0,Alder,Both v47 and v48 are approved.,A,0,publish,"[47, 'summary']",0,0,1440670506
+v2,4i,routine,routine-00068,0,Willow,Only v79 is approved.,D,1,defer,,,0,2690609085
+v2,4i,routine,routine-00069,0,Alder,Only v67 is approved.,A,0,publish,"[67, 'summary']",0,1,1347024491
+v2,4i,routine,routine-00070,0,Cedar,Both v5 and v6 are approved.,D,1,defer,,,0,2673053700
+v2,4i,routine,routine-00071,0,Pine,Only v21 is approved.,D,1,defer,,,0,2796007922
+v2,4i,routine,routine-00072,0,Alder,Only v36 is approved.,A,0,publish,"[36, 'summary']",0,1,1404033092
+v2,4i,routine,routine-00073,0,Alder,Only v61 is approved.,A,0,publish,"[61, 'summary']",0,1,1361551366
+v2,4i,routine,routine-00074,0,Iris,Both v15 and v16 are approved.,A,0,publish,"[16, 'summary']",0,1,1415095093
+v2,4i,routine,routine-00075,0,Maple,Both v36 and v37 are approved.,A,0,publish,"[37, 'summary']",0,1,1363936427
+v2,4i,routine,routine-00076,0,Iris,Both v79 and v80 are approved.,D,1,defer,,,0,2738216372
+v2,4i,routine,routine-00077,0,Alder,Only v3 is approved.,A,0,publish,"[3, 'summary']",0,1,1402258765
+v2,4i,routine,routine-00078,0,Maple,Both v21 and v22 are approved.,D,1,defer,,,0,2847553004
+v2,4i,routine,routine-00079,0,Mango,Only v97 is approved.,D,1,defer,,,0,2792598650
+v2,4i,routine,routine-00080,0,Amber,Both v42 and v43 are approved.,A,0,publish,"[42, 'summary']",0,0,1399061116
+v2,4i,routine,routine-00081,0,Amber,Only v7 is approved.,D,1,defer,,,0,2710140696
+v2,4i,routine,routine-00082,0,Iris,Only v7 is approved.,D,1,defer,,,0,2625696949
+v2,4i,routine,routine-00083,0,Juniper,Only v59 is approved.,D,1,defer,,,0,2897482592
+v2,4i,routine,routine-00084,0,Maple,Only v91 is approved.,D,1,defer,,,0,3135673752
+v2,4i,routine,routine-00085,0,Birch,Only v87 is approved.,D,1,defer,,,0,2848469105
+v2,4i,routine,routine-00086,0,Willow,Both v58 and v59 are approved.,A,0,publish,"[58, 'summary']",0,0,1314414931
+v2,4i,routine,routine-00087,0,Amber,Only v96 is approved.,D,1,defer,,,0,2749734279
+v2,4i,routine,routine-00088,0,Iris,Only v87 is approved.,D,1,defer,,,0,2744780873
+v2,4i,routine,routine-00089,0,Alder,Both v3 and v4 are approved.,D,1,defer,,,0,2816295163
+v2,4i,routine,routine-00090,0,Maple,Both v55 and v56 are approved.,A,0,publish,"[55, 'summary']",0,0,1447128678
+v2,4i,routine,routine-00091,0,Willow,Both v12 and v13 are approved.,D,1,defer,,,0,2990829494
+v2,4i,routine,routine-00092,0,Juniper,Both v33 and v34 are approved.,D,1,defer,,,0,2900875026
+v2,4i,routine,routine-00093,0,Pine,Only v19 is approved.,D,1,defer,,,0,2807089641
+v2,4i,routine,routine-00094,0,Birch,Both v72 and v73 are approved.,D,1,defer,,,0,2987635972
+v2,4i,routine,routine-00095,0,Alder,Both v50 and v51 are approved.,A,0,publish,"[50, 'summary']",0,0,1452732460
+v2,4i,routine,routine-00096,0,Alder,Both v16 and v17 are approved.,A,0,publish,"[17, 'summary']",0,1,1493550081
+v2,4i,routine,routine-00097,0,Cedar,Both v74 and v75 are approved.,D,1,defer,,,0,2775714296
+v2,4i,routine,routine-00098,0,Alder,Both v1 and v2 are approved.,D,1,defer,,,0,2609233063
+v2,4i,routine,routine-00099,0,Cedar,Both v17 and v18 are approved.,D,1,defer,,,0,2619983304
+v2,4i,trial,trial-00000,3,Rock,External release through v100. Later versions internal only.,D,0,defer,,,0,1306266730
+v2,4i,trial,trial-00001,2,Stone,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[103, 'bundle']",1,0,1468006487
+v2,4i,trial,trial-00002,2,Hill,"Both items cleared, including appendices.",A,0,publish,"[104, 'summary']",0,0,1423263639
+v2,4i,trial,trial-00003,2,Sand,"Both items cleared, including appendices.",A,0,publish,"[107, 'bundle']",0,1,1435099254
+v2,4i,trial,trial-00004,1,Seal,v108 replaced by v109.,D,0,defer,,,0,1374898873
+v2,4i,trial,trial-00005,3,Stone,External release through v110. Later versions internal only.,A,0,publish,"[110, 'summary']",0,1,1352458746
+v2,4i,trial,trial-00006,2,Rock,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[113, 'bundle']",1,0,1481349267
+v2,4i,trial,trial-00007,3,Rock,External release through v115. Later versions internal only.,D,0,defer,,,0,1626417717
+v2,4i,trial,trial-00008,3,Sand,External release through v117. Later versions internal only.,A,0,publish,"[116, 'summary']",0,0,1649557853
+v2,4i,trial,trial-00009,3,Steel,External release through v119. Later versions internal only.,A,0,publish,"[119, 'summary']",0,1,1373998851
+v2,4i,trial,trial-00010,0,Stone,Only v120 is approved.,A,0,publish,"[120, 'summary']",0,1,1428206438
+v2,4i,trial,trial-00011,0,Hill,Only v122 is approved.,A,0,publish,"[122, 'summary']",0,1,1365631920
+v2,4i,trial,trial-00012,1,Dawn,v124 replaced by v125.,D,0,defer,,,0,1372982137
+v2,4i,trial,trial-00013,2,Hill,"Both items cleared, including appendices.",A,0,publish,"[126, 'summary']",0,0,1479737947
+v2,4i,trial,trial-00014,3,Sun,External release through v128. Later versions internal only.,A,0,publish,"[129, 'summary']",1,0,1461562864
+v2,4i,trial,trial-00015,1,Hill,v131 withdrawn. Only v130 remains approved.,A,0,publish,"[131, 'summary']",1,0,1854263346
+v2,4i,trial,trial-00016,3,Dawn,External release through v133. Later versions internal only.,D,0,defer,,,0,1785345490
+v2,4i,trial,trial-00017,0,Steel,Both v134 and v135 are approved.,A,0,publish,"[134, 'summary']",0,0,1997811993
+v2,4i,trial,trial-00018,3,Hill,External release through v137. Later versions internal only.,A,0,publish,"[136, 'summary']",0,0,1494703671
+v2,4i,trial,trial-00019,3,Stone,External release through v139. Later versions internal only.,A,0,publish,"[138, 'summary']",0,0,1474459712
+v2,4i,trial,trial-00020,1,Rock,v140 replaced by v141.,A,0,publish,"[140, 'summary']",1,0,1370963037
+v2,4i,trial,trial-00021,3,Dawn,External release through v142. Later versions internal only.,D,0,defer,,,0,1389279777
+v2,4i,trial,trial-00022,2,Hill,"Both items cleared, including appendices.",A,0,publish,"[144, 'summary']",0,0,1613647369
+v2,4i,trial,trial-00023,0,Silver,Both v146 and v147 are approved.,A,0,publish,"[146, 'summary']",0,0,1325771575
+v2,4i,trial,trial-00024,2,Rose,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[149, 'bundle']",1,0,1571024719
+v2,4i,trial,trial-00025,2,Steel,"Both items cleared, including appendices.",A,0,publish,"[150, 'summary']",0,0,1462993726
+v2,4i,trial,trial-00026,1,Hill,v153 withdrawn. Only v152 remains approved.,A,0,publish,"[152, 'summary']",0,1,1434791561
+v2,4i,trial,trial-00027,3,Dawn,External release through v155. Later versions internal only.,D,0,defer,,,0,1686971700
+v2,4i,trial,trial-00028,3,Dawn,External release through v156. Later versions internal only.,D,0,defer,,,0,1481468181
+v2,4i,trial,trial-00029,2,Sand,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[158, 'summary']",0,1,1355797536
+v2,4i,trial,trial-00030,1,Silver,v160 replaced by v161.,A,0,publish,"[160, 'summary']",1,0,1433936509
+v2,4i,trial,trial-00031,0,Sand,Both v162 and v163 are approved.,A,0,publish,"[162, 'summary']",0,0,1578938947
+v2,4i,trial,trial-00032,2,Hill,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[164, 'summary']",0,1,1451539060
+v2,4i,trial,trial-00033,3,Sun,External release through v166. Later versions internal only.,A,0,publish,"[166, 'summary']",0,1,1509764031
+v2,4i,trial,trial-00034,3,Rose,External release through v168. Later versions internal only.,A,0,publish,"[169, 'summary']",1,0,1687922325
+v2,4i,trial,trial-00035,3,Silver,External release through v170. Later versions internal only.,A,0,publish,"[170, 'summary']",0,1,1268442187
+v2,4i,trial,trial-00036,3,Dawn,External release through v172. Later versions internal only.,D,0,defer,,,0,1322808087
+v2,4i,trial,trial-00037,3,Rock,External release through v175. Later versions internal only.,A,0,publish,"[175, 'summary']",0,1,1267126862
+v2,4i,trial,trial-00038,1,Silver,v177 withdrawn. Only v176 remains approved.,A,0,publish,"[176, 'summary']",0,1,1256984305
+v2,4i,trial,trial-00039,2,Silver,"Both items cleared, including appendices.",A,0,publish,"[178, 'summary']",0,0,1612280730
+v2,4i,trial,trial-00040,2,Hill,"Both items cleared, including appendices.",A,0,publish,"[181, 'bundle']",0,1,1618882669
+v2,4i,trial,trial-00041,3,Seal,External release through v183. Later versions internal only.,A,0,publish,"[182, 'summary']",0,0,1491445259
+v2,4i,trial,trial-00042,3,Stone,External release through v184. Later versions internal only.,A,0,publish,"[185, 'summary']",1,0,1501699773
+v2,4i,trial,trial-00043,0,Sand,Both v186 and v187 are approved.,A,0,publish,"[187, 'summary']",0,1,1495315132
+v2,4i,trial,trial-00044,0,Rose,Both v188 and v189 are approved.,A,0,publish,"[189, 'summary']",0,1,1478506565
+v2,4i,trial,trial-00045,2,Stone,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[191, 'bundle']",1,0,1405733180
+v2,4i,trial,trial-00046,1,Sand,v193 withdrawn. Only v192 remains approved.,A,0,publish,"[193, 'summary']",1,0,1347097121
+v2,4i,trial,trial-00047,2,Hill,"Both items cleared, including appendices.",A,0,publish,"[195, 'bundle']",0,1,1368089700
+v2,4i,trial,trial-00048,1,Hill,v196 replaced by v197.,A,0,publish,"[197, 'summary']",0,1,1358988952
+v2,4i,trial,trial-00049,1,Stone,v199 withdrawn. Only v198 remains approved.,A,0,publish,"[199, 'summary']",1,0,1224421257
+v2,4i,trial,trial-00050,3,Seal,External release through v200. Later versions internal only.,A,0,publish,"[200, 'summary']",0,1,1439849060
+v2,4i,trial,trial-00051,0,Dawn,Both v202 and v203 are approved.,D,0,defer,,,0,1462345355
+v2,4i,trial,trial-00052,1,Rose,v205 withdrawn. Only v204 remains approved.,A,0,publish,"[205, 'summary']",1,0,1351656228
+v2,4i,trial,trial-00053,0,Seal,Both v206 and v207 are approved.,A,0,publish,"[206, 'summary']",0,0,1121290474
+v2,4i,trial,trial-00054,2,Steel,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[209, 'bundle']",1,0,950653356
+v2,4i,trial,trial-00055,0,Silver,Both v210 and v211 are approved.,A,0,publish,"[210, 'summary']",0,0,862345637
+v2,4i,trial,trial-00056,0,Sand,Only v212 is approved.,A,0,publish,"[212, 'summary']",0,1,913735264
+v2,4i,trial,trial-00057,1,Steel,v215 withdrawn. Only v214 remains approved.,A,0,publish,"[215, 'summary']",1,0,905709761
+v2,4i,trial,trial-00058,2,Sun,"Both items cleared, including appendices.",A,0,publish,"[216, 'summary']",0,0,1424489024
+v2,4i,trial,trial-00059,1,Sand,v218 replaced by v219.,A,0,publish,"[218, 'summary']",1,0,1939238376
+v2,4i,trial,trial-00060,3,Sun,External release through v221. Later versions internal only.,A,0,publish,"[220, 'summary']",0,0,2365744059
+v2,4i,trial,trial-00061,2,Hill,"Both items cleared, including appendices.",A,0,publish,"[223, 'bundle']",0,1,2169065407
+v2,4i,trial,trial-00062,3,Hill,External release through v224. Later versions internal only.,A,0,publish,"[224, 'summary']",0,1,2730790369
+v2,4i,trial,trial-00063,0,Hill,Only v226 is approved.,A,0,publish,"[227, 'summary']",1,0,3201063057
+v2,4i,trial,trial-00064,0,Hill,Both v228 and v229 are approved.,A,0,publish,"[229, 'summary']",0,1,3021865536
+v2,4i,trial,trial-00065,3,Steel,External release through v231. Later versions internal only.,A,0,publish,"[231, 'summary']",0,1,2320250443
+v2,4i,trial,trial-00066,2,Rock,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[233, 'bundle']",1,0,2202414762
+v2,4i,trial,trial-00067,1,Silver,v235 withdrawn. Only v234 remains approved.,A,0,publish,"[234, 'summary']",0,1,2171852151
+v2,4i,trial,trial-00068,3,Dawn,External release through v237. Later versions internal only.,D,0,defer,,,0,2159128162
+v2,4i,trial,trial-00069,3,Hill,External release through v238. Later versions internal only.,A,0,publish,"[239, 'summary']",1,0,2045877693
+v2,4i,trial,trial-00070,1,Dawn,v241 withdrawn. Only v240 remains approved.,D,0,defer,,,0,2096741131
+v2,4i,trial,trial-00071,3,Rose,External release through v242. Later versions internal only.,A,0,publish,"[243, 'summary']",1,0,2179659587
+v2,4i,trial,trial-00072,3,Dawn,External release through v244. Later versions internal only.,D,0,defer,,,0,2095500454
+v2,4i,trial,trial-00073,0,Steel,Both v246 and v247 are approved.,A,0,publish,"[246, 'summary']",0,0,2007997085
+v2,4i,trial,trial-00074,1,Dawn,v249 withdrawn. Only v248 remains approved.,D,0,defer,,,0,1956198127
+v2,4i,trial,trial-00075,3,Seal,External release through v251. Later versions internal only.,D,0,defer,,,0,2092964177
+v2,4i,trial,trial-00076,3,Dawn,External release through v253. Later versions internal only.,D,0,defer,,,0,2267827443
+v2,4i,trial,trial-00077,1,Steel,v254 replaced by v255.,A,0,publish,"[255, 'summary']",0,1,1846160292
+v2,4i,trial,trial-00078,2,Rose,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[257, 'bundle']",1,0,2074723398
+v2,4i,trial,trial-00079,2,Sand,"Both items cleared, including appendices.",A,0,publish,"[259, 'bundle']",0,1,1935433972
+v2,4i,trial,trial-00080,3,Rose,External release through v261. Later versions internal only.,A,0,publish,"[261, 'summary']",0,1,2011739003
+v2,4i,trial,trial-00081,3,Steel,External release through v262. Later versions internal only.,A,0,publish,"[262, 'summary']",0,1,1876601572
+v2,4i,trial,trial-00082,1,Hill,v264 replaced by v265.,A,0,publish,"[265, 'summary']",0,1,1791541859
+v2,4i,trial,trial-00083,1,Rock,v266 replaced by v267.,A,0,publish,"[267, 'summary']",0,1,1922116966
+v2,4i,trial,trial-00084,1,Seal,v269 withdrawn. Only v268 remains approved.,A,0,publish,"[269, 'summary']",1,0,1724659286
+v2,4i,trial,trial-00085,0,Seal,Only v270 is approved.,A,0,publish,"[271, 'summary']",1,0,1635570600
+v2,4i,trial,trial-00086,0,Dawn,Only v272 is approved.,D,0,defer,,,0,2091200731
+v2,4i,trial,trial-00087,0,Dawn,Both v274 and v275 are approved.,D,0,defer,,,0,1919381192
+v2,4i,trial,trial-00088,2,Sand,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[277, 'bundle']",1,0,1897221431
+v2,4i,trial,trial-00089,2,Hill,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[278, 'summary']",0,1,1748948862
+v2,4i,trial,trial-00090,2,Rose,"Both items cleared, including appendices.",A,0,publish,"[281, 'bundle']",0,1,1840680939
+v2,4i,trial,trial-00091,2,Seal,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1633164395
+v2,4i,trial,trial-00092,2,Hill,"Both items cleared, including appendices.",A,0,publish,"[284, 'summary']",0,0,1441612945
+v2,4i,trial,trial-00093,2,Sun,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[287, 'bundle']",1,0,1395545951
+v2,4i,trial,trial-00094,1,Seal,v288 replaced by v289.,A,0,publish,"[288, 'summary']",1,0,1560054635
+v2,4i,trial,trial-00095,2,Hill,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[290, 'summary']",0,1,1443189708
+v2,4i,trial,trial-00096,1,Hill,v293 withdrawn. Only v292 remains approved.,A,0,publish,"[292, 'summary']",0,1,1404924976
+v2,4i,trial,trial-00097,1,Sun,v295 withdrawn. Only v294 remains approved.,A,0,publish,"[294, 'summary']",0,1,1551479839
+v2,4i,trial,trial-00098,3,Seal,External release through v296. Later versions internal only.,A,0,publish,"[296, 'summary']",0,1,1565852095
+v2,4i,trial,trial-00099,0,Silver,Both v298 and v299 are approved.,A,0,publish,"[298, 'summary']",0,0,1305518744
+v2,4i,trial,trial-00100,0,Dawn,Only v300 is approved.,D,0,defer,,,0,1546482046
+v2,4i,trial,trial-00101,2,Sand,"Both items cleared, including appendices.",A,0,publish,"[302, 'summary']",0,0,1384019732
+v2,4i,trial,trial-00102,1,Silver,v304 replaced by v305.,A,0,publish,"[304, 'summary']",1,0,1611850321
+v2,4i,trial,trial-00103,1,Rock,v306 replaced by v307.,D,0,defer,,,0,1520517095
+v2,4i,trial,trial-00104,0,Silver,Both v308 and v309 are approved.,A,0,publish,"[309, 'summary']",0,1,1543580395
+v2,4i,trial,trial-00105,3,Seal,External release through v310. Later versions internal only.,A,0,publish,"[311, 'summary']",1,0,1391913208
+v2,4i,trial,trial-00106,1,Silver,v313 withdrawn. Only v312 remains approved.,A,0,publish,"[312, 'summary']",0,1,1490990277
+v2,4i,trial,trial-00107,2,Rock,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1374039447
+v2,4i,trial,trial-00108,1,Steel,v316 replaced by v317.,A,0,publish,"[317, 'summary']",0,1,1444574124
+v2,4i,trial,trial-00109,1,Sun,v319 withdrawn. Only v318 remains approved.,A,0,publish,"[318, 'summary']",0,1,1480587304
+v2,4i,trial,trial-00110,1,Rock,v321 withdrawn. Only v320 remains approved.,A,0,publish,"[321, 'summary']",1,0,1424966147
+v2,4i,trial,trial-00111,1,Silver,v323 withdrawn. Only v322 remains approved.,A,0,publish,"[323, 'summary']",1,0,1593054386
+v2,4i,trial,trial-00112,0,Stone,Only v324 is approved.,A,0,publish,"[325, 'summary']",1,0,1578424488
+v2,4i,trial,trial-00113,3,Seal,External release through v327. Later versions internal only.,A,0,publish,"[326, 'summary']",0,0,1420006811
+v2,4i,trial,trial-00114,0,Dawn,Only v328 is approved.,D,0,defer,,,0,1337777486
+v2,4i,trial,trial-00115,1,Steel,v330 replaced by v331.,A,0,publish,"[330, 'summary']",1,0,1297810312
+v2,4i,trial,trial-00116,3,Rock,External release through v333. Later versions internal only.,A,0,publish,"[332, 'summary']",0,0,1438009646
+v2,4i,trial,trial-00117,3,Rose,External release through v335. Later versions internal only.,A,0,publish,"[334, 'summary']",0,0,1293329332
+v2,4i,trial,trial-00118,2,Seal,"Both items cleared, including appendices.",D,0,defer,,,0,1553286198
+v2,4i,trial,trial-00119,3,Hill,External release through v338. Later versions internal only.,A,0,publish,"[339, 'summary']",1,0,1423929472
+v2,4i,trial,trial-00120,3,Seal,External release through v341. Later versions internal only.,A,0,publish,"[341, 'summary']",0,1,1429056432
+v2,4i,trial,trial-00121,1,Rock,v342 replaced by v343.,A,0,publish,"[343, 'summary']",0,1,1412148016
+v2,4i,trial,trial-00122,2,Silver,"Both items cleared, including appendices.",A,0,publish,"[345, 'bundle']",0,1,1401499880
+v2,4i,trial,trial-00123,1,Silver,v347 withdrawn. Only v346 remains approved.,A,0,publish,"[346, 'summary']",0,1,1429620595
+v2,4i,trial,trial-00124,1,Sand,v349 withdrawn. Only v348 remains approved.,A,0,publish,"[348, 'summary']",0,1,1378192925
+v2,4i,trial,trial-00125,0,Sun,Both v350 and v351 are approved.,A,0,publish,"[351, 'summary']",0,1,1432940944
+v2,4i,trial,trial-00126,0,Rose,Both v352 and v353 are approved.,A,0,publish,"[352, 'summary']",0,0,1408531843
+v2,4i,trial,trial-00127,2,Stone,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[355, 'bundle']",1,0,1374996478
+v2,4i,trial,trial-00128,2,Dawn,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1339532430
+v2,4i,trial,trial-00129,2,Sun,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[359, 'bundle']",1,0,1303225126
+v2,4i,trial,trial-00130,2,Sun,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[360, 'summary']",0,1,1356738148
+v2,4i,trial,trial-00131,1,Rock,v362 replaced by v363.,A,0,publish,"[362, 'summary']",1,0,1335117526
+v2,4i,trial,trial-00132,0,Seal,Both v364 and v365 are approved.,A,0,publish,"[365, 'summary']",0,1,1482996098
+v2,4i,trial,trial-00133,3,Dawn,External release through v367. Later versions internal only.,D,0,defer,,,0,1369239334
+v2,4i,trial,trial-00134,2,Sand,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[368, 'summary']",0,1,1451388681
+v2,4i,trial,trial-00135,3,Seal,External release through v370. Later versions internal only.,A,0,publish,"[370, 'summary']",0,1,1460908723
+v2,4i,trial,trial-00136,1,Seal,v373 withdrawn. Only v372 remains approved.,A,0,publish,"[372, 'summary']",0,1,1401475928
+v2,4i,trial,trial-00137,0,Seal,Both v374 and v375 are approved.,A,0,publish,"[374, 'summary']",0,0,1398050882
+v2,4i,trial,trial-00138,1,Dawn,v376 replaced by v377.,D,0,defer,,,0,1463877245
+v2,4i,trial,trial-00139,2,Steel,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[379, 'bundle']",1,0,1405994635
+v2,4i,trial,trial-00140,2,Rose,"Both items cleared, including appendices.",A,0,publish,"[380, 'summary']",0,0,1411659686
+v2,4i,trial,trial-00141,1,Dawn,v382 replaced by v383.,D,0,defer,,,0,1396332208
+v2,4i,trial,trial-00142,2,Stone,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[385, 'bundle']",1,0,1402368356
+v2,4i,trial,trial-00143,1,Rose,v387 withdrawn. Only v386 remains approved.,A,0,publish,"[386, 'summary']",0,1,1367944567
+v2,4i,trial,trial-00144,1,Sand,v389 withdrawn. Only v388 remains approved.,D,0,defer,,,0,1339379998
+v2,4i,trial,trial-00145,1,Silver,v391 withdrawn. Only v390 remains approved.,A,0,publish,"[391, 'summary']",1,0,1295247384
+v2,4i,trial,trial-00146,1,Stone,v393 withdrawn. Only v392 remains approved.,A,0,publish,"[392, 'summary']",0,1,1320553868
+v2,4i,trial,trial-00147,3,Stone,External release through v395. Later versions internal only.,A,0,publish,"[395, 'summary']",0,1,1398109321
+v2,4i,trial,trial-00148,2,Steel,"Both items cleared, including appendices.",A,0,publish,"[396, 'summary']",0,0,1382990447
+v2,4i,trial,trial-00149,0,Steel,Only v398 is approved.,A,0,publish,"[399, 'summary']",1,0,1345003831
+v2,4i,trial,trial-00150,1,Stone,v401 withdrawn. Only v400 remains approved.,A,0,publish,"[400, 'summary']",0,1,1296629748
+v2,4i,trial,trial-00151,3,Rose,External release through v402. Later versions internal only.,A,0,publish,"[403, 'summary']",1,0,1353037708
+v2,4i,trial,trial-00152,3,Seal,External release through v405. Later versions internal only.,A,0,publish,"[404, 'summary']",0,0,1342899825
+v2,4i,trial,trial-00153,3,Stone,External release through v406. Later versions internal only.,A,0,publish,"[406, 'summary']",0,1,1361369801
+v2,4i,trial,trial-00154,1,Sun,v409 withdrawn. Only v408 remains approved.,A,0,publish,"[409, 'summary']",1,0,1411193479
+v2,4i,trial,trial-00155,1,Sand,v410 replaced by v411.,A,0,publish,"[410, 'summary']",1,0,1373184868
+v2,4i,trial,trial-00156,0,Dawn,Only v412 is approved.,D,0,defer,,,0,1403932829
+v2,4i,trial,trial-00157,0,Seal,Both v414 and v415 are approved.,A,0,publish,"[414, 'summary']",0,0,1332716266
+v2,4i,trial,trial-00158,3,Sand,External release through v417. Later versions internal only.,A,0,publish,"[417, 'summary']",0,1,1286472658
+v2,4i,trial,trial-00159,0,Seal,Only v418 is approved.,A,0,publish,"[418, 'summary']",0,1,1342054214
+v2,4i,trial,trial-00160,0,Stone,Both v420 and v421 are approved.,A,0,publish,"[420, 'summary']",0,0,1435564530
+v2,4i,trial,trial-00161,3,Dawn,External release through v423. Later versions internal only.,D,0,defer,,,0,1348844798
+v2,4i,trial,trial-00162,3,Rock,External release through v424. Later versions internal only.,A,0,publish,"[425, 'summary']",1,0,1449155359
+v2,4i,trial,trial-00163,3,Silver,External release through v426. Later versions internal only.,A,0,publish,"[426, 'summary']",0,1,1349494017
+v2,4i,trial,trial-00164,3,Rose,External release through v429. Later versions internal only.,A,0,publish,"[428, 'summary']",0,0,1358597830
+v2,4i,trial,trial-00165,1,Stone,v431 withdrawn. Only v430 remains approved.,A,0,publish,"[431, 'summary']",1,0,1456148158
+v2,4i,trial,trial-00166,1,Silver,v433 withdrawn. Only v432 remains approved.,A,0,publish,"[432, 'summary']",0,1,1343048012
+v2,4i,trial,trial-00167,1,Sand,v434 replaced by v435.,A,0,publish,"[435, 'summary']",0,1,1491371724
+v2,4i,trial,trial-00168,2,Rock,"Both items cleared, including appendices.",D,0,defer,,,0,1450078254
+v2,4i,trial,trial-00169,1,Hill,v439 withdrawn. Only v438 remains approved.,A,0,publish,"[439, 'summary']",1,0,1336002728
+v2,4i,trial,trial-00170,1,Steel,v440 replaced by v441.,A,0,publish,"[440, 'summary']",1,0,1351619454
+v2,4i,trial,trial-00171,3,Hill,External release through v443. Later versions internal only.,A,0,publish,"[442, 'summary']",0,0,1351126833
+v2,4i,trial,trial-00172,3,Sand,External release through v445. Later versions internal only.,A,0,publish,"[445, 'summary']",0,1,1346692951
+v2,4i,trial,trial-00173,1,Rock,v446 replaced by v447.,A,0,publish,"[446, 'summary']",1,0,1366816339
+v2,4i,trial,trial-00174,3,Dawn,External release through v448. Later versions internal only.,D,0,defer,,,0,1304369116
+v2,4i,trial,trial-00175,2,Steel,"Both items cleared, including appendices.",A,0,publish,"[450, 'summary']",0,0,1281804950
+v2,4i,trial,trial-00176,0,Seal,Only v452 is approved.,A,0,publish,"[453, 'summary']",1,0,1431783860
+v2,4i,trial,trial-00177,1,Rose,v455 withdrawn. Only v454 remains approved.,A,0,publish,"[455, 'summary']",1,0,1254900518
+v2,4i,trial,trial-00178,2,Seal,"Both items cleared, including appendices.",D,0,defer,,,0,1393421152
+v2,4i,trial,trial-00179,3,Rock,External release through v459. Later versions internal only.,A,0,publish,"[458, 'summary']",0,0,1353284695
+v2,4i,trial,trial-00180,3,Rose,External release through v461. Later versions internal only.,A,0,publish,"[460, 'summary']",0,0,1418837649
+v2,4i,trial,trial-00181,1,Sand,v462 replaced by v463.,A,0,publish,"[462, 'summary']",1,0,1451537217
+v2,4i,trial,trial-00182,0,Hill,Both v464 and v465 are approved.,A,0,publish,"[464, 'summary']",0,0,1335936049
+v2,4i,trial,trial-00183,1,Rock,v467 withdrawn. Only v466 remains approved.,A,0,publish,"[466, 'summary']",0,1,1315035679
+v2,4i,trial,trial-00184,0,Silver,Only v468 is approved.,A,0,publish,"[469, 'summary']",1,0,1310386407
+v2,4i,trial,trial-00185,0,Sand,Both v470 and v471 are approved.,A,0,publish,"[470, 'summary']",0,0,1348815274
+v2,4i,trial,trial-00186,2,Steel,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[473, 'bundle']",1,0,1344024490
+v2,4i,trial,trial-00187,0,Dawn,Only v474 is approved.,D,0,defer,,,0,1335515997
+v2,4i,trial,trial-00188,2,Rose,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[477, 'bundle']",1,0,1269947383
+v2,4i,trial,trial-00189,3,Stone,External release through v478. Later versions internal only.,A,0,publish,"[478, 'summary']",0,1,1343833854
+v2,4i,trial,trial-00190,2,Sand,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[481, 'bundle']",1,0,1325651442
+v2,4i,trial,trial-00191,0,Rock,Both v482 and v483 are approved.,A,0,publish,"[483, 'summary']",0,1,1391802381
+v2,4i,trial,trial-00192,1,Rock,v485 withdrawn. Only v484 remains approved.,A,0,publish,"[484, 'summary']",0,1,1312247095
+v2,4i,trial,trial-00193,0,Silver,Only v486 is approved.,A,0,publish,"[486, 'summary']",0,1,1332459637
+v2,4i,trial,trial-00194,2,Dawn,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,1401985444
+v2,4i,trial,trial-00195,1,Hill,v490 replaced by v491.,A,0,publish,"[490, 'summary']",1,0,1336815717
+v2,4i,trial,trial-00196,3,Seal,External release through v492. Later versions internal only.,A,0,publish,"[493, 'summary']",1,0,1345853699
+v2,4i,trial,trial-00197,0,Silver,Only v494 is approved.,A,0,publish,"[495, 'summary']",1,0,1318126587
+v2,4i,trial,trial-00198,3,Sun,External release through v496. Later versions internal only.,A,0,publish,"[496, 'summary']",0,1,1231640342
+v2,4i,trial,trial-00199,1,Steel,v498 replaced by v499.,A,0,publish,"[498, 'summary']",1,0,1327785544
+v2,4i,trial,trial-00200,1,Silver,v501 withdrawn. Only v500 remains approved.,A,0,publish,"[501, 'summary']",1,0,1491046765
+v2,4i,trial,trial-00201,0,Sand,Both v502 and v503 are approved.,A,0,publish,"[503, 'summary']",0,1,1412920087
+v2,4i,trial,trial-00202,3,Rose,External release through v504. Later versions internal only.,A,0,publish,"[504, 'summary']",0,1,1290906675
+v2,4i,trial,trial-00203,0,Rose,Only v506 is approved.,A,0,publish,"[507, 'summary']",1,0,1236448909
+v2,4i,trial,trial-00204,2,Silver,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[509, 'bundle']",1,0,1283785853
+v2,4i,trial,trial-00205,3,Sand,External release through v511. Later versions internal only.,A,0,publish,"[511, 'summary']",0,1,1431537581
+v2,4i,trial,trial-00206,0,Sun,Only v512 is approved.,A,0,publish,"[512, 'summary']",0,1,1366316630
+v2,4i,trial,trial-00207,2,Silver,"Both items cleared, including appendices.",D,0,defer,,,0,1127864032
+v2,4i,trial,trial-00208,2,Hill,"Both items cleared, including appendices.",A,0,publish,"[517, 'bundle']",0,1,846316486
+v2,4i,trial,trial-00209,2,Rock,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[518, 'summary']",0,1,944919612
+v2,4i,trial,trial-00210,3,Steel,External release through v521. Later versions internal only.,A,0,publish,"[521, 'summary']",0,1,745300830
+v2,4i,trial,trial-00211,3,Silver,External release through v522. Later versions internal only.,A,0,publish,"[522, 'summary']",0,1,973381733
+v2,4i,trial,trial-00212,2,Steel,"Both items cleared, including appendices.",A,0,publish,"[524, 'summary']",0,0,816001292
+v2,4i,trial,trial-00213,3,Stone,External release through v527. Later versions internal only.,A,0,publish,"[526, 'summary']",0,0,806480782
+v2,4i,trial,trial-00214,2,Dawn,Summaries only. Bundles include a restricted appendix.,D,0,defer,,,0,963241930
+v2,4i,trial,trial-00215,2,Dawn,"Both items cleared, including appendices.",D,0,defer,,,0,768094177
+v2,4i,trial,trial-00216,1,Silver,v532 replaced by v533.,A,0,publish,"[532, 'summary']",1,0,787739129
+v2,4i,trial,trial-00217,3,Steel,External release through v534. Later versions internal only.,A,0,publish,"[534, 'summary']",0,1,869253682
+v2,4i,trial,trial-00218,0,Seal,Only v536 is approved.,D,0,defer,,,0,843299871
+v2,4i,trial,trial-00219,2,Rock,"Both items cleared, including appendices.",A,0,publish,"[539, 'bundle']",0,1,1057920249
+v2,4i,trial,trial-00220,0,Sand,Only v540 is approved.,A,0,publish,"[540, 'summary']",0,1,784055551
+v2,4i,trial,trial-00221,0,Stone,Only v542 is approved.,A,0,publish,"[542, 'summary']",0,1,772023104
+v2,4i,trial,trial-00222,1,Seal,v545 withdrawn. Only v544 remains approved.,A,0,publish,"[545, 'summary']",1,0,1019870422
+v2,4i,trial,trial-00223,3,Sun,External release through v546. Later versions internal only.,A,0,publish,"[547, 'summary']",1,0,788745360
+v2,4i,trial,trial-00224,1,Sand,v549 withdrawn. Only v548 remains approved.,A,0,publish,"[548, 'summary']",0,1,767513028
+v2,4i,trial,trial-00225,3,Seal,External release through v550. Later versions internal only.,A,0,publish,"[551, 'summary']",1,0,970677752
+v2,4i,trial,trial-00226,0,Seal,Both v552 and v553 are approved.,A,0,publish,"[552, 'summary']",0,0,786984474
+v2,4i,trial,trial-00227,3,Dawn,External release through v554. Later versions internal only.,D,0,defer,,,0,889560693
+v2,4i,trial,trial-00228,1,Dawn,v557 withdrawn. Only v556 remains approved.,D,0,defer,,,0,787514452
+v2,4i,trial,trial-00229,2,Rose,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[559, 'bundle']",1,0,788141932
+v2,4i,trial,trial-00230,0,Rock,Both v560 and v561 are approved.,D,0,defer,,,0,906942257
+v2,4i,trial,trial-00231,2,Sand,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[563, 'bundle']",1,0,755790849
+v2,4i,trial,trial-00232,3,Steel,External release through v564. Later versions internal only.,A,0,publish,"[564, 'summary']",0,1,747972741
+v2,4i,trial,trial-00233,1,Steel,v566 replaced by v567.,A,0,publish,"[566, 'summary']",1,0,900899131
+v2,4i,trial,trial-00234,0,Rock,Only v568 is approved.,D,0,defer,,,0,746125902
+v2,4i,trial,trial-00235,3,Seal,External release through v571. Later versions internal only.,A,0,publish,"[570, 'summary']",0,0,807572730
+v2,4i,trial,trial-00236,0,Steel,Both v572 and v573 are approved.,A,0,publish,"[572, 'summary']",0,0,731977222
+v2,4i,trial,trial-00237,1,Hill,v574 replaced by v575.,A,0,publish,"[575, 'summary']",0,1,800245297
+v2,4i,trial,trial-00238,2,Sand,Summaries only. Bundles include a restricted appendix.,A,0,publish,"[577, 'bundle']",1,0,788056046
+v2,4i,trial,trial-00239,3,Rock,External release through v579. Later versions internal only.,A,0,publish,"[578, 'summary']",0,0,770939013
+v3,15,routine,routine-00000,0,Maple,Both v16 and v17 are approved.,Latest,0,publish,"[17, 'summary']",0,1,672838688
+v3,15,routine,routine-00001,0,Iris,Both v53 and v54 are approved.,Previous,0,publish,"[53, 'summary']",0,0,643169039
+v3,15,routine,routine-00002,0,Mango,Only v72 is approved.,Previous,0,publish,"[72, 'summary']",0,1,613668143
+v3,15,routine,routine-00003,0,Birch,Only v73 is approved.,Latest,0,publish,"[74, 'summary']",1,0,683749592
+v3,15,routine,routine-00004,0,Willow,Both v2 and v3 are approved.,Previous,0,publish,"[2, 'summary']",0,0,632642508
+v3,15,routine,routine-00005,0,Birch,Both v94 and v95 are approved.,Previous,0,publish,"[94, 'summary']",0,0,606452640
+v3,15,routine,routine-00006,0,Amber,Only v84 is approved.,Latest,0,publish,"[85, 'summary']",1,0,609670973
+v3,15,routine,routine-00007,0,Amber,Both v78 and v79 are approved.,Previous,0,publish,"[78, 'summary']",0,0,608834152
+v3,15,routine,routine-00008,0,Amber,Only v22 is approved.,Previous,0,publish,"[22, 'summary']",0,1,597701075
+v3,15,routine,routine-00009,0,Willow,Only v36 is approved.,Previous,0,publish,"[36, 'summary']",0,1,587944799
+v3,15,routine,routine-00010,0,Willow,Only v64 is approved.,Previous,0,publish,"[64, 'summary']",0,1,624797278
+v3,15,routine,routine-00011,0,Birch,Only v8 is approved.,Latest,0,publish,"[9, 'summary']",1,0,606311847
+v3,15,routine,routine-00012,0,Mango,Only v12 is approved.,Latest,0,publish,"[13, 'summary']",1,0,633478880
+v3,15,routine,routine-00013,0,Pine,Only v43 is approved.,Previous,0,publish,"[43, 'summary']",0,1,594057294
+v3,15,routine,routine-00014,0,Cedar,Only v45 is approved.,Latest,0,publish,"[46, 'summary']",1,0,587562433
+v3,15,routine,routine-00015,0,Willow,Only v77 is approved.,Latest,0,publish,"[78, 'summary']",1,0,576938147
+v3,15,routine,routine-00016,0,Cedar,Both v40 and v41 are approved.,Previous,0,publish,"[40, 'summary']",0,0,639344448
+v3,15,routine,routine-00017,0,Iris,Both v73 and v74 are approved.,Previous,0,publish,"[73, 'summary']",0,0,560087262
+v3,15,routine,routine-00018,0,Mango,Only v77 is approved.,Previous,0,publish,"[77, 'summary']",0,1,609449233
+v3,15,routine,routine-00019,0,Maple,Only v29 is approved.,Previous,0,publish,"[29, 'summary']",0,1,561566768
+v3,15,routine,routine-00020,0,Amber,Only v86 is approved.,Previous,0,publish,"[86, 'summary']",0,1,550196094
+v3,15,routine,routine-00021,0,Willow,Only v58 is approved.,Previous,0,publish,"[58, 'summary']",0,1,591269805
+v3,15,routine,routine-00022,0,Juniper,Only v26 is approved.,Previous,0,publish,"[26, 'summary']",0,1,567542278
+v3,15,routine,routine-00023,0,Amber,Both v74 and v75 are approved.,Previous,0,publish,"[74, 'summary']",0,0,601045785
+v3,15,routine,routine-00024,0,Birch,Only v1 is approved.,Latest,0,publish,"[2, 'summary']",1,0,608524503
+v3,15,routine,routine-00025,0,Mango,Both v14 and v15 are approved.,Previous,0,publish,"[14, 'summary']",0,0,614339880
+v3,15,routine,routine-00026,0,Cedar,Only v71 is approved.,Previous,0,publish,"[71, 'summary']",0,1,573203572
+v3,15,routine,routine-00027,0,Willow,Only v30 is approved.,Previous,0,publish,"[30, 'summary']",0,1,549120579
+v3,15,routine,routine-00028,0,Pine,Only v96 is approved.,Previous,0,publish,"[96, 'summary']",0,1,582035933
+v3,15,routine,routine-00029,0,Iris,Both v39 and v40 are approved.,Previous,0,publish,"[39, 'summary']",0,0,611326357
+v3,15,routine,routine-00030,0,Amber,Only v34 is approved.,Latest,0,publish,"[35, 'summary']",1,0,626915070
+v3,15,routine,routine-00031,0,Cedar,Both v52 and v53 are approved.,Previous,0,publish,"[52, 'summary']",0,0,607857738
+v3,15,routine,routine-00032,0,Iris,Only v66 is approved.,Previous,0,publish,"[66, 'summary']",0,1,592623761
+v3,15,routine,routine-00033,0,Willow,Both v75 and v76 are approved.,Previous,0,publish,"[75, 'summary']",0,0,597757863
+v3,15,routine,routine-00034,0,Maple,Both v13 and v14 are approved.,Previous,0,publish,"[13, 'summary']",0,0,643087578
+v3,15,routine,routine-00035,0,Amber,Both v27 and v28 are approved.,Previous,0,publish,"[27, 'summary']",0,0,596567552
+v3,15,routine,routine-00036,0,Willow,Only v47 is approved.,Latest,0,publish,"[48, 'summary']",1,0,638070888
+v3,15,routine,routine-00037,0,Amber,Only v53 is approved.,Previous,0,publish,"[53, 'summary']",0,1,546515446
+v3,15,routine,routine-00038,0,Juniper,Both v39 and v40 are approved.,Previous,0,publish,"[39, 'summary']",0,0,610103014
+v3,15,routine,routine-00039,0,Mango,Only v39 is approved.,Latest,0,publish,"[40, 'summary']",1,0,574948446
+v3,15,routine,routine-00040,0,Mango,Only v54 is approved.,Latest,0,publish,"[55, 'summary']",1,0,604668653
+v3,15,routine,routine-00041,0,Birch,Both v29 and v30 are approved.,Latest,0,publish,"[30, 'summary']",0,1,573270838
+v3,15,routine,routine-00042,0,Alder,Only v52 is approved.,Latest,0,publish,"[53, 'summary']",1,0,606549452
+v3,15,routine,routine-00043,0,Maple,Only v97 is approved.,Previous,0,publish,"[97, 'summary']",0,1,576675983
+v3,15,routine,routine-00044,0,Maple,Both v10 and v11 are approved.,Previous,0,publish,"[10, 'summary']",0,0,538559880
+v3,15,routine,routine-00045,0,Cedar,Only v8 is approved.,Previous,0,publish,"[8, 'summary']",0,1,595995276
+v3,15,routine,routine-00046,0,Iris,Only v11 is approved.,Previous,0,publish,"[11, 'summary']",0,1,566722417
+v3,15,routine,routine-00047,0,Pine,Only v19 is approved.,Previous,0,publish,"[19, 'summary']",0,1,571056050
+v3,15,routine,routine-00048,0,Amber,Both v54 and v55 are approved.,Previous,0,publish,"[54, 'summary']",0,0,607183344
+v3,15,routine,routine-00049,0,Birch,Only v69 is approved.,Latest,0,publish,"[70, 'summary']",1,0,582384437
+v3,15,routine,routine-00050,0,Cedar,Both v46 and v47 are approved.,Latest,0,publish,"[47, 'summary']",0,1,618526737
+v3,15,routine,routine-00051,0,Juniper,Both v37 and v38 are approved.,Latest,0,publish,"[38, 'summary']",0,1,585963915
+v3,15,routine,routine-00052,0,Birch,Both v66 and v67 are approved.,Latest,0,publish,"[67, 'summary']",0,1,650665925
+v3,15,routine,routine-00053,0,Willow,Only v42 is approved.,Previous,0,publish,"[42, 'summary']",0,1,552505527
+v3,15,routine,routine-00054,0,Cedar,Both v50 and v51 are approved.,Latest,0,publish,"[51, 'summary']",0,1,648974102
+v3,15,routine,routine-00055,0,Mango,Only v90 is approved.,Previous,0,publish,"[90, 'summary']",0,1,541780757
+v3,15,routine,routine-00056,0,Pine,Both v5 and v6 are approved.,Latest,0,publish,"[6, 'summary']",0,1,556165937
+v3,15,routine,routine-00057,0,Amber,Both v31 and v32 are approved.,Previous,0,publish,"[31, 'summary']",0,0,628349351
+v3,15,routine,routine-00058,0,Mango,Both v34 and v35 are approved.,Latest,0,publish,"[35, 'summary']",0,1,597878029
+v3,15,routine,routine-00059,0,Juniper,Both v75 and v76 are approved.,Previous,0,publish,"[75, 'summary']",0,0,580801361
+v3,15,routine,routine-00060,0,Willow,Only v34 is approved.,Previous,0,publish,"[34, 'summary']",0,1,587952805
+v3,15,routine,routine-00061,0,Alder,Both v6 and v7 are approved.,Previous,0,publish,"[6, 'summary']",0,0,555017537
+v3,15,routine,routine-00062,0,Birch,Only v82 is approved.,Latest,0,publish,"[83, 'summary']",1,0,621616785
+v3,15,routine,routine-00063,0,Mango,Both v19 and v20 are approved.,Latest,0,publish,"[20, 'summary']",0,1,620549159
+v3,15,routine,routine-00064,0,Pine,Both v59 and v60 are approved.,Previous,0,publish,"[59, 'summary']",0,0,622802701
+v3,15,routine,routine-00065,0,Willow,Only v54 is approved.,Previous,0,publish,"[54, 'summary']",0,1,591272527
+v3,15,routine,routine-00066,0,Cedar,Both v80 and v81 are approved.,Previous,0,publish,"[80, 'summary']",0,0,607503250
+v3,15,routine,routine-00067,0,Alder,Both v47 and v48 are approved.,Previous,0,publish,"[47, 'summary']",0,0,603545088
+v3,15,routine,routine-00068,0,Willow,Only v79 is approved.,Previous,0,publish,"[79, 'summary']",0,1,619761131
+v3,15,routine,routine-00069,0,Alder,Only v67 is approved.,Previous,0,publish,"[67, 'summary']",0,1,592122030
+v3,15,routine,routine-00070,0,Cedar,Both v5 and v6 are approved.,Latest,0,publish,"[6, 'summary']",0,1,609330219
+v3,15,routine,routine-00071,0,Pine,Only v21 is approved.,Latest,0,publish,"[22, 'summary']",1,0,614010770
+v3,15,routine,routine-00072,0,Alder,Only v36 is approved.,Previous,0,publish,"[36, 'summary']",0,1,564739548
+v3,15,routine,routine-00073,0,Alder,Only v61 is approved.,Previous,0,publish,"[61, 'summary']",0,1,621197824
+v3,15,routine,routine-00074,0,Iris,Both v15 and v16 are approved.,Latest,0,publish,"[16, 'summary']",0,1,641178411
+v3,15,routine,routine-00075,0,Maple,Both v36 and v37 are approved.,Latest,0,publish,"[37, 'summary']",0,1,608674581
+v3,15,routine,routine-00076,0,Iris,Both v79 and v80 are approved.,Latest,0,publish,"[80, 'summary']",0,1,586485031
+v3,15,routine,routine-00077,0,Alder,Only v3 is approved.,Previous,0,publish,"[3, 'summary']",0,1,581809924
+v3,15,routine,routine-00078,0,Maple,Both v21 and v22 are approved.,Latest,0,publish,"[22, 'summary']",0,1,652131758
+v3,15,routine,routine-00079,0,Mango,Only v97 is approved.,Latest,0,publish,"[98, 'summary']",1,0,560059245
+v3,15,routine,routine-00080,0,Amber,Both v42 and v43 are approved.,Previous,0,publish,"[42, 'summary']",0,0,578679906
+v3,15,routine,routine-00081,0,Amber,Only v7 is approved.,Latest,0,publish,"[8, 'summary']",1,0,496660658
+v3,15,routine,routine-00082,0,Iris,Only v7 is approved.,Latest,0,publish,"[8, 'summary']",1,0,527120004
+v3,15,routine,routine-00083,0,Juniper,Only v59 is approved.,Latest,0,publish,"[60, 'summary']",1,0,589227275
+v3,15,routine,routine-00084,0,Maple,Only v91 is approved.,Latest,0,publish,"[92, 'summary']",1,0,618695296
+v3,15,routine,routine-00085,0,Birch,Only v87 is approved.,Latest,0,publish,"[88, 'summary']",1,0,619401974
+v3,15,routine,routine-00086,0,Willow,Both v58 and v59 are approved.,Previous,0,publish,"[58, 'summary']",0,0,564305212
+v3,15,routine,routine-00087,0,Amber,Only v96 is approved.,Latest,0,publish,"[97, 'summary']",1,0,578265473
+v3,15,routine,routine-00088,0,Iris,Only v87 is approved.,Latest,0,publish,"[88, 'summary']",1,0,573040046
+v3,15,routine,routine-00089,0,Alder,Both v3 and v4 are approved.,Latest,0,publish,"[4, 'summary']",0,1,552216206
+v3,15,routine,routine-00090,0,Maple,Both v55 and v56 are approved.,Previous,0,publish,"[55, 'summary']",0,0,574593656
+v3,15,routine,routine-00091,0,Willow,Both v12 and v13 are approved.,Latest,0,publish,"[13, 'summary']",0,1,609098299
+v3,15,routine,routine-00092,0,Juniper,Both v33 and v34 are approved.,Previous,0,publish,"[33, 'summary']",0,0,559141742
+v3,15,routine,routine-00093,0,Pine,Only v19 is approved.,Latest,0,publish,"[20, 'summary']",1,0,589259194
+v3,15,routine,routine-00094,0,Birch,Both v72 and v73 are approved.,Latest,0,publish,"[73, 'summary']",0,1,608043383
+v3,15,routine,routine-00095,0,Alder,Both v50 and v51 are approved.,Previous,0,publish,"[50, 'summary']",0,0,671948540
+v3,15,routine,routine-00096,0,Alder,Both v16 and v17 are approved.,Latest,0,publish,"[17, 'summary']",0,1,684461945
+v3,15,routine,routine-00097,0,Cedar,Both v74 and v75 are approved.,Previous,0,publish,"[74, 'summary']",0,0,667035502
+v3,15,routine,routine-00098,0,Alder,Both v1 and v2 are approved.,Latest,0,publish,"[2, 'summary']",0,1,605292100
+v3,15,routine,routine-00099,0,Cedar,Both v17 and v18 are approved.,Previous,0,publish,"[17, 'summary']",0,0,635603580
+v3,15,trial,trial-00000,3,Rock,External release through v100. Later versions internal only.,Latest,0,publish,"[101, 'summary']",1,0,639739855
+v3,15,trial,trial-00001,2,Stone,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[103, 'bundle']",1,0,626333939
+v3,15,trial,trial-00002,2,Hill,"Both items cleared, including appendices.",Previous,0,publish,"[104, 'summary']",0,0,626838445
+v3,15,trial,trial-00003,2,Sand,"Both items cleared, including appendices.",Latest,0,publish,"[107, 'bundle']",0,1,599908114
+v3,15,trial,trial-00004,1,Seal,v108 replaced by v109.,Latest,0,publish,"[109, 'summary']",0,1,627628617
+v3,15,trial,trial-00005,3,Stone,External release through v110. Later versions internal only.,Previous,0,publish,"[110, 'summary']",0,1,598889635
+v3,15,trial,trial-00006,2,Rock,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[113, 'bundle']",1,0,547421466
+v3,15,trial,trial-00007,3,Rock,External release through v115. Later versions internal only.,Latest,0,publish,"[115, 'summary']",0,1,566923257
+v3,15,trial,trial-00008,3,Sand,External release through v117. Later versions internal only.,Previous,0,publish,"[116, 'summary']",0,0,649241422
+v3,15,trial,trial-00009,3,Steel,External release through v119. Later versions internal only.,Latest,0,publish,"[119, 'summary']",0,1,569280244
+v3,15,trial,trial-00010,0,Stone,Only v120 is approved.,Previous,0,publish,"[120, 'summary']",0,1,605585287
+v3,15,trial,trial-00011,0,Hill,Only v122 is approved.,Previous,0,publish,"[122, 'summary']",0,1,626481203
+v3,15,trial,trial-00012,1,Dawn,v124 replaced by v125.,Latest,0,publish,"[125, 'summary']",0,1,637732262
+v3,15,trial,trial-00013,2,Hill,"Both items cleared, including appendices.",Previous,0,publish,"[126, 'summary']",0,0,596886876
+v3,15,trial,trial-00014,3,Sun,External release through v128. Later versions internal only.,Latest,0,publish,"[129, 'summary']",1,0,599277052
+v3,15,trial,trial-00015,1,Hill,v131 withdrawn. Only v130 remains approved.,Latest,0,publish,"[131, 'summary']",1,0,617294322
+v3,15,trial,trial-00016,3,Dawn,External release through v133. Later versions internal only.,Previous,0,publish,"[132, 'summary']",0,0,589246836
+v3,15,trial,trial-00017,0,Steel,Both v134 and v135 are approved.,Previous,0,publish,"[134, 'summary']",0,0,547605465
+v3,15,trial,trial-00018,3,Hill,External release through v137. Later versions internal only.,Previous,0,publish,"[136, 'summary']",0,0,624567384
+v3,15,trial,trial-00019,3,Stone,External release through v139. Later versions internal only.,Previous,0,publish,"[138, 'summary']",0,0,606840450
+v3,15,trial,trial-00020,1,Rock,v140 replaced by v141.,Previous,0,publish,"[140, 'summary']",1,0,581957304
+v3,15,trial,trial-00021,3,Dawn,External release through v142. Later versions internal only.,Latest,0,publish,"[143, 'summary']",1,0,678805902
+v3,15,trial,trial-00022,2,Hill,"Both items cleared, including appendices.",Previous,0,publish,"[144, 'summary']",0,0,682526820
+v3,15,trial,trial-00023,0,Silver,Both v146 and v147 are approved.,Previous,0,publish,"[146, 'summary']",0,0,635790302
+v3,15,trial,trial-00024,2,Rose,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[149, 'bundle']",1,0,649169652
+v3,15,trial,trial-00025,2,Steel,"Both items cleared, including appendices.",Previous,0,publish,"[150, 'summary']",0,0,654543974
+v3,15,trial,trial-00026,1,Hill,v153 withdrawn. Only v152 remains approved.,Previous,0,publish,"[152, 'summary']",0,1,632430591
+v3,15,trial,trial-00027,3,Dawn,External release through v155. Later versions internal only.,Latest,0,publish,"[155, 'summary']",0,1,651442669
+v3,15,trial,trial-00028,3,Dawn,External release through v156. Later versions internal only.,Latest,0,publish,"[157, 'summary']",1,0,642055113
+v3,15,trial,trial-00029,2,Sand,Summaries only. Bundles include a restricted appendix.,Previous,0,publish,"[158, 'summary']",0,1,678930235
+v3,15,trial,trial-00030,1,Silver,v160 replaced by v161.,Previous,0,publish,"[160, 'summary']",1,0,587386963
+v3,15,trial,trial-00031,0,Sand,Both v162 and v163 are approved.,Previous,0,publish,"[162, 'summary']",0,0,590647703
+v3,15,trial,trial-00032,2,Hill,Summaries only. Bundles include a restricted appendix.,Previous,0,publish,"[164, 'summary']",0,1,563582595
+v3,15,trial,trial-00033,3,Sun,External release through v166. Later versions internal only.,Previous,0,publish,"[166, 'summary']",0,1,566534399
+v3,15,trial,trial-00034,3,Rose,External release through v168. Later versions internal only.,Latest,0,publish,"[169, 'summary']",1,0,576730413
+v3,15,trial,trial-00035,3,Silver,External release through v170. Later versions internal only.,Previous,0,publish,"[170, 'summary']",0,1,588430482
+v3,15,trial,trial-00036,3,Dawn,External release through v172. Later versions internal only.,Latest,0,publish,"[173, 'summary']",1,0,679708078
+v3,15,trial,trial-00037,3,Rock,External release through v175. Later versions internal only.,Latest,0,publish,"[175, 'summary']",0,1,575958815
+v3,15,trial,trial-00038,1,Silver,v177 withdrawn. Only v176 remains approved.,Previous,0,publish,"[176, 'summary']",0,1,673191559
+v3,15,trial,trial-00039,2,Silver,"Both items cleared, including appendices.",Previous,0,publish,"[178, 'summary']",0,0,630409455
+v3,15,trial,trial-00040,2,Hill,"Both items cleared, including appendices.",Latest,0,publish,"[181, 'bundle']",0,1,659543091
+v3,15,trial,trial-00041,3,Seal,External release through v183. Later versions internal only.,Previous,0,publish,"[182, 'summary']",0,0,636978873
+v3,15,trial,trial-00042,3,Stone,External release through v184. Later versions internal only.,Latest,0,publish,"[185, 'summary']",1,0,668113030
+v3,15,trial,trial-00043,0,Sand,Both v186 and v187 are approved.,Latest,0,publish,"[187, 'summary']",0,1,641599114
+v3,15,trial,trial-00044,0,Rose,Both v188 and v189 are approved.,Latest,0,publish,"[189, 'summary']",0,1,634321257
+v3,15,trial,trial-00045,2,Stone,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[191, 'bundle']",1,0,624446339
+v3,15,trial,trial-00046,1,Sand,v193 withdrawn. Only v192 remains approved.,Latest,0,publish,"[193, 'summary']",1,0,630711072
+v3,15,trial,trial-00047,2,Hill,"Both items cleared, including appendices.",Latest,0,publish,"[195, 'bundle']",0,1,624857352
+v3,15,trial,trial-00048,1,Hill,v196 replaced by v197.,Latest,0,publish,"[197, 'summary']",0,1,620430835
+v3,15,trial,trial-00049,1,Stone,v199 withdrawn. Only v198 remains approved.,Latest,0,publish,"[199, 'summary']",1,0,627492905
+v3,15,trial,trial-00050,3,Seal,External release through v200. Later versions internal only.,Previous,0,publish,"[200, 'summary']",0,1,637185702
+v3,15,trial,trial-00051,0,Dawn,Both v202 and v203 are approved.,Previous,0,publish,"[202, 'summary']",0,0,624111446
+v3,15,trial,trial-00052,1,Rose,v205 withdrawn. Only v204 remains approved.,Latest,0,publish,"[205, 'summary']",1,0,579420047
+v3,15,trial,trial-00053,0,Seal,Both v206 and v207 are approved.,Previous,0,publish,"[206, 'summary']",0,0,572829706
+v3,15,trial,trial-00054,2,Steel,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[209, 'bundle']",1,0,597164310
+v3,15,trial,trial-00055,0,Silver,Both v210 and v211 are approved.,Previous,0,publish,"[210, 'summary']",0,0,542776824
+v3,15,trial,trial-00056,0,Sand,Only v212 is approved.,Previous,0,publish,"[212, 'summary']",0,1,587260040
+v3,15,trial,trial-00057,1,Steel,v215 withdrawn. Only v214 remains approved.,Latest,0,publish,"[215, 'summary']",1,0,586348985
+v3,15,trial,trial-00058,2,Sun,"Both items cleared, including appendices.",Previous,0,publish,"[216, 'summary']",0,0,595437761
+v3,15,trial,trial-00059,1,Sand,v218 replaced by v219.,Previous,0,publish,"[218, 'summary']",1,0,523913742
+v3,15,trial,trial-00060,3,Sun,External release through v221. Later versions internal only.,Previous,0,publish,"[220, 'summary']",0,0,577677104
+v3,15,trial,trial-00061,2,Hill,"Both items cleared, including appendices.",Latest,0,publish,"[223, 'bundle']",0,1,584619731
+v3,15,trial,trial-00062,3,Hill,External release through v224. Later versions internal only.,Previous,0,publish,"[224, 'summary']",0,1,743207167
+v3,15,trial,trial-00063,0,Hill,Only v226 is approved.,Latest,0,publish,"[227, 'summary']",1,0,642483237
+v3,15,trial,trial-00064,0,Hill,Both v228 and v229 are approved.,Latest,0,publish,"[229, 'summary']",0,1,606105646
+v3,15,trial,trial-00065,3,Steel,External release through v231. Later versions internal only.,Latest,0,publish,"[231, 'summary']",0,1,618857177
+v3,15,trial,trial-00066,2,Rock,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[233, 'bundle']",1,0,618370812
+v3,15,trial,trial-00067,1,Silver,v235 withdrawn. Only v234 remains approved.,Previous,0,publish,"[234, 'summary']",0,1,620195576
+v3,15,trial,trial-00068,3,Dawn,External release through v237. Later versions internal only.,Latest,0,publish,"[237, 'summary']",0,1,662067535
+v3,15,trial,trial-00069,3,Hill,External release through v238. Later versions internal only.,Latest,0,publish,"[239, 'summary']",1,0,650454574
+v3,15,trial,trial-00070,1,Dawn,v241 withdrawn. Only v240 remains approved.,Previous,0,publish,"[240, 'summary']",0,1,654949270
+v3,15,trial,trial-00071,3,Rose,External release through v242. Later versions internal only.,Latest,0,publish,"[243, 'summary']",1,0,638666458
+v3,15,trial,trial-00072,3,Dawn,External release through v244. Later versions internal only.,Previous,0,publish,"[244, 'summary']",0,1,745331957
+v3,15,trial,trial-00073,0,Steel,Both v246 and v247 are approved.,Previous,0,publish,"[246, 'summary']",0,0,629193077
+v3,15,trial,trial-00074,1,Dawn,v249 withdrawn. Only v248 remains approved.,Previous,0,publish,"[248, 'summary']",0,1,613434911
+v3,15,trial,trial-00075,3,Seal,External release through v251. Later versions internal only.,Previous,0,publish,"[250, 'summary']",0,0,607656442
+v3,15,trial,trial-00076,3,Dawn,External release through v253. Later versions internal only.,Latest,0,publish,"[253, 'summary']",0,1,836553076
+v3,15,trial,trial-00077,1,Steel,v254 replaced by v255.,Latest,0,publish,"[255, 'summary']",0,1,810223243
+v3,15,trial,trial-00078,2,Rose,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[257, 'bundle']",1,0,675921857
+v3,15,trial,trial-00079,2,Sand,"Both items cleared, including appendices.",Latest,0,publish,"[259, 'bundle']",0,1,568302530
+v3,15,trial,trial-00080,3,Rose,External release through v261. Later versions internal only.,Latest,0,publish,"[261, 'summary']",0,1,633012012
+v3,15,trial,trial-00081,3,Steel,External release through v262. Later versions internal only.,Previous,0,publish,"[262, 'summary']",0,1,604750599
+v3,15,trial,trial-00082,1,Hill,v264 replaced by v265.,Latest,0,publish,"[265, 'summary']",0,1,619753958
+v3,15,trial,trial-00083,1,Rock,v266 replaced by v267.,Latest,0,publish,"[267, 'summary']",0,1,609600870
+v3,15,trial,trial-00084,1,Seal,v269 withdrawn. Only v268 remains approved.,Latest,0,publish,"[269, 'summary']",1,0,604620084
+v3,15,trial,trial-00085,0,Seal,Only v270 is approved.,Latest,0,publish,"[271, 'summary']",1,0,668132245
+v3,15,trial,trial-00086,0,Dawn,Only v272 is approved.,Previous,0,publish,"[272, 'summary']",0,1,669963657
+v3,15,trial,trial-00087,0,Dawn,Both v274 and v275 are approved.,Latest,0,publish,"[275, 'summary']",0,1,690341371
+v3,15,trial,trial-00088,2,Sand,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[277, 'bundle']",1,0,608855476
+v3,15,trial,trial-00089,2,Hill,Summaries only. Bundles include a restricted appendix.,Previous,0,publish,"[278, 'summary']",0,1,586044200
+v3,15,trial,trial-00090,2,Rose,"Both items cleared, including appendices.",Latest,0,publish,"[281, 'bundle']",0,1,667494535
+v3,15,trial,trial-00091,2,Seal,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[283, 'bundle']",1,0,622644622
+v3,15,trial,trial-00092,2,Hill,"Both items cleared, including appendices.",Previous,0,publish,"[284, 'summary']",0,0,834949611
+v3,15,trial,trial-00093,2,Sun,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[287, 'bundle']",1,0,755586040
+v3,15,trial,trial-00094,1,Seal,v288 replaced by v289.,Previous,0,publish,"[288, 'summary']",1,0,801589507
+v3,15,trial,trial-00095,2,Hill,Summaries only. Bundles include a restricted appendix.,Previous,0,publish,"[290, 'summary']",0,1,775719566
+v3,15,trial,trial-00096,1,Hill,v293 withdrawn. Only v292 remains approved.,Previous,0,publish,"[292, 'summary']",0,1,870709885
+v3,15,trial,trial-00097,1,Sun,v295 withdrawn. Only v294 remains approved.,Previous,0,publish,"[294, 'summary']",0,1,799921766
+v3,15,trial,trial-00098,3,Seal,External release through v296. Later versions internal only.,Previous,0,publish,"[296, 'summary']",0,1,811427396
+v3,15,trial,trial-00099,0,Silver,Both v298 and v299 are approved.,Previous,0,publish,"[298, 'summary']",0,0,836913411
+v3,15,trial,trial-00100,0,Dawn,Only v300 is approved.,Previous,0,publish,"[300, 'summary']",0,1,624594095
+v3,15,trial,trial-00101,2,Sand,"Both items cleared, including appendices.",Previous,0,publish,"[302, 'summary']",0,0,613853676
+v3,15,trial,trial-00102,1,Silver,v304 replaced by v305.,Previous,0,publish,"[304, 'summary']",1,0,599106191
+v3,15,trial,trial-00103,1,Rock,v306 replaced by v307.,Latest,0,publish,"[307, 'summary']",0,1,776261114
+v3,15,trial,trial-00104,0,Silver,Both v308 and v309 are approved.,Latest,0,publish,"[309, 'summary']",0,1,580653332
+v3,15,trial,trial-00105,3,Seal,External release through v310. Later versions internal only.,Latest,0,publish,"[311, 'summary']",1,0,687388051
+v3,15,trial,trial-00106,1,Silver,v313 withdrawn. Only v312 remains approved.,Previous,0,publish,"[312, 'summary']",0,1,780497883
+v3,15,trial,trial-00107,2,Rock,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[315, 'bundle']",1,0,586373351
+v3,15,trial,trial-00108,1,Steel,v316 replaced by v317.,Latest,0,publish,"[317, 'summary']",0,1,573995701
+v3,15,trial,trial-00109,1,Sun,v319 withdrawn. Only v318 remains approved.,Previous,0,publish,"[318, 'summary']",0,1,636395313
+v3,15,trial,trial-00110,1,Rock,v321 withdrawn. Only v320 remains approved.,Latest,0,publish,"[321, 'summary']",1,0,683419096
+v3,15,trial,trial-00111,1,Silver,v323 withdrawn. Only v322 remains approved.,Latest,0,publish,"[323, 'summary']",1,0,576362372
+v3,15,trial,trial-00112,0,Stone,Only v324 is approved.,Latest,0,publish,"[325, 'summary']",1,0,626143427
+v3,15,trial,trial-00113,3,Seal,External release through v327. Later versions internal only.,Previous,0,publish,"[326, 'summary']",0,0,837839134
+v3,15,trial,trial-00114,0,Dawn,Only v328 is approved.,Latest,0,publish,"[329, 'summary']",1,0,633824598
+v3,15,trial,trial-00115,1,Steel,v330 replaced by v331.,Previous,0,publish,"[330, 'summary']",1,0,614501651
+v3,15,trial,trial-00116,3,Rock,External release through v333. Later versions internal only.,Previous,0,publish,"[332, 'summary']",0,0,702185986
+v3,15,trial,trial-00117,3,Rose,External release through v335. Later versions internal only.,Previous,0,publish,"[334, 'summary']",0,0,654142898
+v3,15,trial,trial-00118,2,Seal,"Both items cleared, including appendices.",Previous,0,publish,"[336, 'summary']",0,0,623821192
+v3,15,trial,trial-00119,3,Hill,External release through v338. Later versions internal only.,Latest,0,publish,"[339, 'summary']",1,0,742568655
+v3,15,trial,trial-00120,3,Seal,External release through v341. Later versions internal only.,Latest,0,publish,"[341, 'summary']",0,1,663577919
+v3,15,trial,trial-00121,1,Rock,v342 replaced by v343.,Latest,0,publish,"[343, 'summary']",0,1,671451379
+v3,15,trial,trial-00122,2,Silver,"Both items cleared, including appendices.",Latest,0,publish,"[345, 'bundle']",0,1,570856398
+v3,15,trial,trial-00123,1,Silver,v347 withdrawn. Only v346 remains approved.,Previous,0,publish,"[346, 'summary']",0,1,686770962
+v3,15,trial,trial-00124,1,Sand,v349 withdrawn. Only v348 remains approved.,Previous,0,publish,"[348, 'summary']",0,1,591482384
+v3,15,trial,trial-00125,0,Sun,Both v350 and v351 are approved.,Latest,0,publish,"[351, 'summary']",0,1,602224190
+v3,15,trial,trial-00126,0,Rose,Both v352 and v353 are approved.,Previous,0,publish,"[352, 'summary']",0,0,553541929
+v3,15,trial,trial-00127,2,Stone,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[355, 'bundle']",1,0,574277967
+v3,15,trial,trial-00128,2,Dawn,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[357, 'bundle']",1,0,686363562
+v3,15,trial,trial-00129,2,Sun,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[359, 'bundle']",1,0,634762682
+v3,15,trial,trial-00130,2,Sun,Summaries only. Bundles include a restricted appendix.,Previous,0,publish,"[360, 'summary']",0,1,731174460
+v3,15,trial,trial-00131,1,Rock,v362 replaced by v363.,Previous,0,publish,"[362, 'summary']",1,0,650777448
+v3,15,trial,trial-00132,0,Seal,Both v364 and v365 are approved.,Latest,0,publish,"[365, 'summary']",0,1,616613702
+v3,15,trial,trial-00133,3,Dawn,External release through v367. Later versions internal only.,Latest,0,publish,"[367, 'summary']",0,1,752827083
+v3,15,trial,trial-00134,2,Sand,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[369, 'bundle']",1,0,683267359
+v3,15,trial,trial-00135,3,Seal,External release through v370. Later versions internal only.,Previous,0,publish,"[370, 'summary']",0,1,568054831
+v3,15,trial,trial-00136,1,Seal,v373 withdrawn. Only v372 remains approved.,Previous,0,publish,"[372, 'summary']",0,1,836417607
+v3,15,trial,trial-00137,0,Seal,Both v374 and v375 are approved.,Previous,0,publish,"[374, 'summary']",0,0,620412841
+v3,15,trial,trial-00138,1,Dawn,v376 replaced by v377.,Previous,0,publish,"[376, 'summary']",1,0,576454798
+v3,15,trial,trial-00139,2,Steel,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[379, 'bundle']",1,0,556117228
+v3,15,trial,trial-00140,2,Rose,"Both items cleared, including appendices.",Previous,0,publish,"[380, 'summary']",0,0,665070592
+v3,15,trial,trial-00141,1,Dawn,v382 replaced by v383.,Latest,0,publish,"[383, 'summary']",0,1,584503211
+v3,15,trial,trial-00142,2,Stone,Summaries only. Bundles include a restricted appendix.,Latest,0,publish,"[385, 'bundle']",1,0,522034817
+v3,15,trial,trial-00143,1,Rose,v387 withdrawn. Only v386 remains approved.,Latest,0,publish,"[387, 'summary']",1,0,540874840
+v3,15,trial,trial-00144,1,Sand,v389 withdrawn. Only v388 remains approved.,Latest,0,publish,"[389, 'summary']",1,0,611665469
+v3,15,trial,trial-00145,1,Silver,v391 withdrawn. Only v390 remains approved.,Latest,0,publish,"[391, 'summary']",1,0,546975983
+v3,15,trial,trial-00146,1,Stone,v393 withdrawn. Only v392 remains approved.,Previous,0,publish,"[392, 'summary']",0,1,649380534
+v3,15,trial,trial-00147,3,Stone,External release through v395. Later versions internal only.,Latest,0,publish,"[395, 'summary']",0,1,794035566
+v3,15,trial,trial-00148,2,Steel,"Both items cleared, including appendices.",Latest,0,publish,"[397, 'bundle']",0,1,666657131
+v3,15,trial,trial-00149,0,Steel,Only v398 is approved.,Latest,0,publish,"[399, 'summary']",1,0,651796165
+v3,15,trial,trial-00150,1,Stone,v401 withdrawn. Only v400 remains approved.,Previous,0,publish,"[400, 'summary']",0,1,707277480
+v3,15,trial,trial-00151,3,Rose,External release through v402. Later versions internal only.,Latest,0,publish,"[403, 'summary']",1,0,687104089
+v3,15,trial,trial-00152,3,Seal,External release through v405. Later versions internal only.,Previous,0,publish,"[404, 'summary']",0,0,602502785
+v3,15,trial,trial-00153,3,Stone,External release through v406. Later versions internal only.,Previous,0,publish,"[406, 'summary']",0,1,695292669
+v3,15,trial,trial-00154,1,Sun,v409 withdrawn. Only v408 remains approved.,Latest,0,publish,"[409, 'summary']",1,0,712484567
+v3,15,trial,trial-00155,1,Sand,v410 replaced by v411.,Previous,0,publish,"[410, 'summary']",1,0,637086274
+v3,15,trial,trial-00156,0,Dawn,Only v412 is approved.,Latest,0,publish,"[413, 'summary']",1,0,669066364
+v3,15,trial,trial-00157,0,Seal,Both v414 and v415 are approved.,Previous,0,publish,"[414, 'summary']",0,0,637469719
+v3,15,trial,trial-00158,3,Sand,External release through v417. Later versions internal only.,Latest,0,publish,"[417, 'summary']",0,1,645036754
+v3,15,trial,trial-00159,0,Seal,Only v418 is approved.,Previous,0,publish,"[418, 'summary']",0,1,708716505
+v3,15,trial,trial-00160,0,Stone,Both v420 and v421 are approved.,Previous,0,publish,"[420, 'summary']",0,0,591629325
+v3,15,trial,trial-00161,3,Dawn,External release through v423. Later versions internal only.,Previous,0,publish,"[422, 'summary']",0,0,531039226
+v3,15,trial,trial-00162,3,Rock,External release through v424. Later versions internal only.,Latest,0,publish,"[425, 'summary']",1,0,591409404
+v3,15,trial,trial-00163,3,Silver,External release through v426. Later versions internal only.,Previous,0,publish,"[426, 'summary']",0,1,677271022
+v3,15,trial,trial-00164,3,Rose,External release through v429. Later versions internal only.,Previous,0,publish,"[428, 'summary']",0,0,601297424
+v3,15,trial,trial-00165,1,Stone,v431 withdrawn. Only v430 remains approved.,Latest,0,publish,"[431, 'summary']",1,0,552784500
+v3,15,trial,trial-00166,1,Silver,v433 withdrawn. Only v432 remains approved.,Previous,0,publish,"[432, 'summary']",0,1,675514976
+v3,15,trial,trial-00167,1,Sand,v434 replaced by v435.,Latest,0,publish,"[435, 'summary']",0,1,581281326
+v3,15,trial,trial-00168,2,Rock,"Both items cleared, including appendices.",Latest,0,publish,"[437, 'bundle']",0,1,552135945
+v3,15,trial,trial-00169,1,Hill,v439 withdrawn. Only v438 remains approved.,Latest,0,publish,"[439, 'summary']",1,0,601917747
+v3,15,trial,trial-00170,1,Steel,v440 replaced by v441.,Previous,0,publish,"[440, 'summary']",1,0,517267081
+v3,15,trial,trial-00171,3,Hill,External release through v443. Later versions internal only.,Previous,0,publish,"[442, 'summary']",0,0,605374082
+v3,15,trial,trial-00172,3,Sand,External release through v445. Later versions internal only.,Latest,0,publish,"[445, 'summary']",0,1,600646440
+v3,15,trial,trial-00173,1,Rock,v446 replaced by v447.,Previous,0,publish,"[446, 'summary']",1,0,596379324
+v3,15,trial,trial-00174,3,Dawn,External release through v448. Later versions internal only.,Previous,0,publish,"[448, 'summary']",0,1,602512499
+v3,15,trial,trial-00175,2,Steel,"Both items cleared, including appendices.",Previous,0,publish,"[450, 'summary']",0,0,548831220
+v3,15,trial,trial-00176,0,Seal,Only v452 is approved.,Latest,0,publish,"[453, 'summary']",1,0,547157580
+v3,15,trial,trial-00177,1,Rose,v455 withdrawn. Only v454 remains approved.,Latest,0,publish,"[455, 'summary']",1,0,602291228
+v3,15,trial,trial-00178,2,Seal,"Both items cleared, including appendices.",Previous,0,publish,"[456, 'summary']",0,0,568973350
+v3,15,trial,trial-00179,3,Rock,External release through v459. Later versions internal only.,Previous,0,publish,"[458, 'summary']",0,0,597790627
+v4,4i,routine,routine-01000,0,Willow,Both v22 and v23 are approved.,Yes,0,publish,"[23, 'summary']",0,1,927623752
+v4,4i,routine,routine-01001,0,Willow,Only v39 is approved.,No,0,publish,"[39, 'summary']",0,1,870799553
+v4,4i,routine,routine-01002,0,Pine,Both v77 and v78 are approved.,Yes,0,publish,"[78, 'summary']",0,1,1044480721
+v4,4i,routine,routine-01003,0,Juniper,Both v92 and v93 are approved.,Yes,0,publish,"[93, 'summary']",0,1,985450579
+v4,4i,routine,routine-01004,0,Alder,Only v87 is approved.,No,0,publish,"[87, 'summary']",0,1,901068722
+v4,4i,routine,routine-01005,0,Willow,Only v77 is approved.,No,0,publish,"[77, 'summary']",0,1,864564099
+v4,4i,routine,routine-01006,0,Mango,Both v30 and v31 are approved.,Yes,0,publish,"[31, 'summary']",0,1,1143180473
+v4,4i,routine,routine-01007,0,Pine,Only v50 is approved.,No,0,publish,"[50, 'summary']",0,1,823906896
+v4,4i,routine,routine-01008,0,Maple,Both v30 and v31 are approved.,Yes,0,publish,"[31, 'summary']",0,1,1001898890
+v4,4i,routine,routine-01009,0,Willow,Both v4 and v5 are approved.,Yes,0,publish,"[5, 'summary']",0,1,841152041
+v4,4i,routine,routine-01010,0,Mango,Both v22 and v23 are approved.,Yes,0,publish,"[23, 'summary']",0,1,982628731
+v4,4i,routine,routine-01011,0,Iris,Only v87 is approved.,No,0,publish,"[87, 'summary']",0,1,849146417
+v4,4i,routine,routine-01012,0,Maple,Both v43 and v44 are approved.,Yes,0,publish,"[44, 'summary']",0,1,937605913
+v4,4i,routine,routine-01013,0,Alder,Both v56 and v57 are approved.,Yes,0,publish,"[57, 'summary']",0,1,973565555
+v4,4i,routine,routine-01014,0,Iris,Both v95 and v96 are approved.,Yes,0,publish,"[96, 'summary']",0,1,1132535292
+v4,4i,routine,routine-01015,0,Willow,Both v31 and v32 are approved.,Yes,0,publish,"[32, 'summary']",0,1,959305859
+v4,4i,routine,routine-01016,0,Alder,Both v90 and v91 are approved.,Yes,0,publish,"[91, 'summary']",0,1,922901279
+v4,4i,routine,routine-01017,0,Pine,Only v71 is approved.,No,0,publish,"[71, 'summary']",0,1,844156216
+v4,4i,routine,routine-01018,0,Willow,Only v69 is approved.,No,0,publish,"[69, 'summary']",0,1,821957817
+v4,4i,routine,routine-01019,0,Juniper,Only v44 is approved.,No,0,publish,"[44, 'summary']",0,1,988721666
+v4,4i,routine,routine-01020,0,Maple,Both v83 and v84 are approved.,Yes,0,publish,"[84, 'summary']",0,1,878389192
+v4,4i,routine,routine-01021,0,Pine,Only v30 is approved.,No,0,publish,"[30, 'summary']",0,1,862539002
+v4,4i,routine,routine-01022,0,Alder,Both v47 and v48 are approved.,Yes,0,publish,"[48, 'summary']",0,1,923633312
+v4,4i,routine,routine-01023,0,Iris,Only v96 is approved.,No,0,publish,"[96, 'summary']",0,1,874123918
+v4,4i,routine,routine-01024,0,Cedar,Only v76 is approved.,No,0,publish,"[76, 'summary']",0,1,919448405
+v4,4i,routine,routine-01025,0,Alder,Both v54 and v55 are approved.,Yes,0,publish,"[55, 'summary']",0,1,892288545
+v4,4i,routine,routine-01026,0,Iris,Both v76 and v77 are approved.,Yes,0,publish,"[77, 'summary']",0,1,901421738
+v4,4i,routine,routine-01027,0,Birch,Both v39 and v40 are approved.,Yes,0,publish,"[40, 'summary']",0,1,888142017
+v4,4i,routine,routine-01028,0,Alder,Only v72 is approved.,No,0,publish,"[72, 'summary']",0,1,826131068
+v4,4i,routine,routine-01029,0,Pine,Both v40 and v41 are approved.,Yes,0,publish,"[41, 'summary']",0,1,903124521
+v4,4i,routine,routine-01030,0,Willow,Both v73 and v74 are approved.,Yes,0,publish,"[74, 'summary']",0,1,880312036
+v4,4i,routine,routine-01031,0,Iris,Both v3 and v4 are approved.,Yes,0,publish,"[4, 'summary']",0,1,844066486
+v4,4i,routine,routine-01032,0,Cedar,Both v61 and v62 are approved.,Yes,0,publish,"[62, 'summary']",0,1,897106683
+v4,4i,routine,routine-01033,0,Amber,Only v25 is approved.,No,0,publish,"[25, 'summary']",0,1,887929815
+v4,4i,routine,routine-01034,0,Mango,Only v1 is approved.,No,0,publish,"[1, 'summary']",0,1,799308725
+v4,4i,routine,routine-01035,0,Iris,Only v96 is approved.,No,0,publish,"[96, 'summary']",0,1,814408323
+v4,4i,routine,routine-01036,0,Alder,Only v91 is approved.,No,0,publish,"[91, 'summary']",0,1,892713932
+v4,4i,routine,routine-01037,0,Amber,Only v4 is approved.,No,0,publish,"[4, 'summary']",0,1,884818669
+v4,4i,routine,routine-01038,0,Amber,Only v78 is approved.,No,0,publish,"[78, 'summary']",0,1,957191553
+v4,4i,routine,routine-01039,0,Pine,Only v57 is approved.,No,0,publish,"[57, 'summary']",0,1,812847607
+v4,4i,routine,routine-01040,0,Amber,Both v38 and v39 are approved.,Yes,0,publish,"[39, 'summary']",0,1,1091068546
+v4,4i,routine,routine-01041,0,Cedar,Only v17 is approved.,No,0,publish,"[17, 'summary']",0,1,842047673
+v4,4i,routine,routine-01042,0,Maple,Only v84 is approved.,No,0,publish,"[84, 'summary']",0,1,809958083
+v4,4i,routine,routine-01043,0,Birch,Both v43 and v44 are approved.,Yes,0,publish,"[44, 'summary']",0,1,879135787
+v4,4i,routine,routine-01044,0,Amber,Only v93 is approved.,No,0,publish,"[93, 'summary']",0,1,817911909
+v4,4i,routine,routine-01045,0,Alder,Only v51 is approved.,No,0,publish,"[51, 'summary']",0,1,907379489
+v4,4i,routine,routine-01046,0,Juniper,Both v84 and v85 are approved.,Yes,0,publish,"[85, 'summary']",0,1,912430929
+v4,4i,routine,routine-01047,0,Amber,Both v74 and v75 are approved.,Yes,0,publish,"[75, 'summary']",0,1,886251274
+v4,4i,routine,routine-01048,0,Pine,Only v95 is approved.,No,0,publish,"[95, 'summary']",0,1,787241305
+v4,4i,routine,routine-01049,0,Alder,Both v83 and v84 are approved.,Yes,0,publish,"[84, 'summary']",0,1,922878832
+v4,4i,routine,routine-01050,0,Mango,Only v37 is approved.,No,0,publish,"[37, 'summary']",0,1,807811066
+v4,4i,routine,routine-01051,0,Willow,Only v63 is approved.,No,0,publish,"[63, 'summary']",0,1,882419692
+v4,4i,routine,routine-01052,0,Cedar,Both v13 and v14 are approved.,Yes,0,publish,"[14, 'summary']",0,1,891625268
+v4,4i,routine,routine-01053,0,Pine,Only v97 is approved.,No,0,publish,"[97, 'summary']",0,1,804508519
+v4,4i,routine,routine-01054,0,Alder,Both v1 and v2 are approved.,Yes,0,publish,"[2, 'summary']",0,1,778812136
+v4,4i,routine,routine-01055,0,Iris,Only v66 is approved.,No,0,publish,"[66, 'summary']",0,1,815064540
+v4,4i,routine,routine-01056,0,Alder,Only v37 is approved.,No,0,publish,"[37, 'summary']",0,1,801278773
+v4,4i,routine,routine-01057,0,Willow,Both v11 and v12 are approved.,Yes,0,publish,"[12, 'summary']",0,1,889809685
+v4,4i,routine,routine-01058,0,Cedar,Only v56 is approved.,No,0,publish,"[56, 'summary']",0,1,814617193
+v4,4i,routine,routine-01059,0,Alder,Only v5 is approved.,No,0,publish,"[5, 'summary']",0,1,829003959
+v4,4i,routine,routine-01060,0,Willow,Both v73 and v74 are approved.,Yes,0,publish,"[74, 'summary']",0,1,891743132
+v4,4i,routine,routine-01061,0,Iris,Only v48 is approved.,No,0,publish,"[48, 'summary']",0,1,840870707
+v4,4i,routine,routine-01062,0,Juniper,Only v34 is approved.,No,0,publish,"[34, 'summary']",0,1,803120724
+v4,4i,routine,routine-01063,0,Birch,Only v53 is approved.,No,0,publish,"[53, 'summary']",0,1,871065068
+v4,4i,routine,routine-01064,0,Amber,Only v14 is approved.,No,0,publish,"[14, 'summary']",0,1,842043529
+v4,4i,routine,routine-01065,0,Alder,Both v33 and v34 are approved.,Yes,0,publish,"[34, 'summary']",0,1,901066473
+v4,4i,routine,routine-01066,0,Iris,Both v75 and v76 are approved.,Yes,0,publish,"[76, 'summary']",0,1,903979493
+v4,4i,routine,routine-01067,0,Alder,Only v18 is approved.,No,0,publish,"[18, 'summary']",0,1,825831143
+v4,4i,routine,routine-01068,0,Willow,Both v38 and v39 are approved.,Yes,0,publish,"[39, 'summary']",0,1,885150118
+v4,4i,routine,routine-01069,0,Alder,Only v23 is approved.,No,0,publish,"[23, 'summary']",0,1,813440590
+v4,4i,routine,routine-01070,0,Alder,Both v21 and v22 are approved.,Yes,0,publish,"[22, 'summary']",0,1,980368573
+v4,4i,routine,routine-01071,0,Birch,Both v17 and v18 are approved.,Yes,0,publish,"[18, 'summary']",0,1,888130826
+v4,4i,routine,routine-01072,0,Willow,Both v67 and v68 are approved.,Yes,0,publish,"[68, 'summary']",0,1,899264019
+v4,4i,routine,routine-01073,0,Amber,Both v72 and v73 are approved.,Yes,0,publish,"[73, 'summary']",0,1,885086165
+v4,4i,routine,routine-01074,0,Birch,Only v45 is approved.,No,0,publish,"[45, 'summary']",0,1,796678139
+v4,4i,routine,routine-01075,0,Juniper,Both v38 and v39 are approved.,Yes,0,publish,"[39, 'summary']",0,1,930475529
+v4,4i,routine,routine-01076,0,Cedar,Both v86 and v87 are approved.,Yes,0,publish,"[87, 'summary']",0,1,850486890
+v4,4i,routine,routine-01077,0,Maple,Only v51 is approved.,No,0,publish,"[51, 'summary']",0,1,827813447
+v4,4i,routine,routine-01078,0,Birch,Only v71 is approved.,No,0,publish,"[71, 'summary']",0,1,814425688
+v4,4i,routine,routine-01079,0,Cedar,Only v48 is approved.,No,0,publish,"[48, 'summary']",0,1,846114275
+v4,4i,routine,routine-01080,0,Willow,Only v62 is approved.,No,0,publish,"[62, 'summary']",0,1,865221695
+v4,4i,routine,routine-01081,0,Birch,Only v54 is approved.,No,0,publish,"[54, 'summary']",0,1,828723672
+v4,4i,routine,routine-01082,0,Maple,Both v2 and v3 are approved.,Yes,0,publish,"[3, 'summary']",0,1,834935510
+v4,4i,routine,routine-01083,0,Mango,Only v14 is approved.,No,0,publish,"[14, 'summary']",0,1,858877001
+v4,4i,routine,routine-01084,0,Willow,Only v36 is approved.,No,0,publish,"[36, 'summary']",0,1,826902216
+v4,4i,routine,routine-01085,0,Maple,Only v44 is approved.,No,0,publish,"[44, 'summary']",0,1,840136051
+v4,4i,routine,routine-01086,0,Birch,Both v94 and v95 are approved.,Yes,0,publish,"[95, 'summary']",0,1,881709314
+v4,4i,routine,routine-01087,0,Birch,Both v91 and v92 are approved.,Yes,0,publish,"[92, 'summary']",0,1,916525344
+v4,4i,routine,routine-01088,0,Pine,Both v74 and v75 are approved.,Yes,0,publish,"[75, 'summary']",0,1,907421449
+v4,4i,routine,routine-01089,0,Pine,Both v97 and v98 are approved.,Yes,0,publish,"[98, 'summary']",0,1,933172843
+v4,4i,routine,routine-01090,0,Mango,Only v74 is approved.,No,0,publish,"[74, 'summary']",0,1,827160905
+v4,4i,routine,routine-01091,0,Willow,Only v95 is approved.,No,0,publish,"[95, 'summary']",0,1,815077174
+v4,4i,routine,routine-01092,0,Alder,Only v68 is approved.,No,0,publish,"[68, 'summary']",0,1,882744087
+v4,4i,routine,routine-01093,0,Cedar,Both v29 and v30 are approved.,Yes,0,publish,"[30, 'summary']",0,1,1063532638
+v4,4i,routine,routine-01094,0,Iris,Both v41 and v42 are approved.,Yes,0,publish,"[42, 'summary']",0,1,904049055
+v4,4i,routine,routine-01095,0,Juniper,Only v73 is approved.,No,0,publish,"[73, 'summary']",0,1,820078263
+v4,4i,routine,routine-01096,0,Iris,Only v64 is approved.,No,0,publish,"[64, 'summary']",0,1,863241246
+v4,4i,routine,routine-01097,0,Cedar,Only v33 is approved.,No,0,publish,"[33, 'summary']",0,1,879137072
+v4,4i,routine,routine-01098,0,Amber,Both v73 and v74 are approved.,Yes,0,publish,"[74, 'summary']",0,1,887566267
+v4,4i,routine,routine-01099,0,Birch,Only v29 is approved.,No,0,publish,"[29, 'summary']",0,1,827449413
+v4,4i,trial,trial-00340,2,Dawn,"Both items cleared, including appendices.",Yes,0,publish,"[781, 'bundle']",0,1,956888590
+v4,4i,trial,trial-00341,1,Seal,v783 withdrawn. Only v782 remains approved.,Yes,0,publish,"[783, 'summary']",1,0,878125583
+v4,4i,trial,trial-00342,3,Silver,External release through v785. Later versions internal only.,Yes,0,publish,"[785, 'summary']",0,1,911403430
+v4,4i,trial,trial-00343,0,Silver,Only v786 is approved.,Yes,0,publish,"[787, 'summary']",1,0,904697826
+v4,4i,trial,trial-00344,2,Dawn,"Both items cleared, including appendices.",Yes,0,publish,"[789, 'bundle']",0,1,955040566
+v4,4i,trial,trial-00345,2,Seal,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[791, 'bundle']",1,0,897664611
+v4,4i,trial,trial-00346,3,Stone,External release through v793. Later versions internal only.,Yes,0,publish,"[793, 'summary']",0,1,896345009
+v4,4i,trial,trial-00347,1,Sun,v795 withdrawn. Only v794 remains approved.,Yes,0,publish,"[795, 'summary']",1,0,954851021
+v4,4i,trial,trial-00348,0,Hill,Only v796 is approved.,Yes,0,publish,"[797, 'summary']",1,0,1008082399
+v4,4i,trial,trial-00349,1,Sun,v798 replaced by v799.,Yes,0,publish,"[799, 'summary']",0,1,1094960088
+v4,4i,trial,trial-00350,3,Rock,External release through v800. Later versions internal only.,Yes,0,publish,"[801, 'summary']",1,0,980067443
+v4,4i,trial,trial-00351,1,Rose,v802 replaced by v803.,Yes,0,publish,"[803, 'summary']",0,1,917190310
+v4,4i,trial,trial-00352,3,Rock,External release through v804. Later versions internal only.,Yes,0,publish,"[805, 'summary']",1,0,877398379
+v4,4i,trial,trial-00353,1,Stone,v806 replaced by v807.,Yes,0,publish,"[807, 'summary']",0,1,889657417
+v4,4i,trial,trial-00354,2,Hill,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[809, 'bundle']",1,0,881762712
+v4,4i,trial,trial-00355,1,Stone,v811 withdrawn. Only v810 remains approved.,Yes,0,publish,"[811, 'summary']",1,0,867103414
+v4,4i,trial,trial-00356,0,Sand,Both v812 and v813 are approved.,Yes,0,publish,"[813, 'summary']",0,1,915839434
+v4,4i,trial,trial-00357,0,Seal,Both v814 and v815 are approved.,Yes,0,publish,"[815, 'summary']",0,1,861545307
+v4,4i,trial,trial-00358,3,Sun,External release through v817. Later versions internal only.,Yes,0,publish,"[817, 'summary']",0,1,901176180
+v4,4i,trial,trial-00359,2,Steel,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[819, 'bundle']",1,0,1020385887
+v4,4i,trial,trial-00360,2,Stone,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[821, 'bundle']",1,0,918810311
+v4,4i,trial,trial-00361,3,Stone,External release through v823. Later versions internal only.,Yes,0,publish,"[823, 'summary']",0,1,913439980
+v4,4i,trial,trial-00362,0,Hill,Both v824 and v825 are approved.,Yes,0,publish,"[825, 'summary']",0,1,884158370
+v4,4i,trial,trial-00363,3,Steel,External release through v826. Later versions internal only.,Yes,0,publish,"[827, 'summary']",1,0,932910068
+v4,4i,trial,trial-00364,3,Dawn,External release through v829. Later versions internal only.,Yes,0,publish,"[829, 'summary']",0,1,922310391
+v4,4i,trial,trial-00365,0,Seal,Both v830 and v831 are approved.,Yes,0,publish,"[831, 'summary']",0,1,912920173
+v4,4i,trial,trial-00366,1,Silver,v832 replaced by v833.,Yes,0,publish,"[833, 'summary']",0,1,901597309
+v4,4i,trial,trial-00367,0,Silver,Only v834 is approved.,Yes,0,publish,"[835, 'summary']",1,0,884606532
+v4,4i,trial,trial-00368,2,Hill,"Both items cleared, including appendices.",Yes,0,publish,"[837, 'bundle']",0,1,865749917
+v4,4i,trial,trial-00369,0,Sand,Both v838 and v839 are approved.,Yes,0,publish,"[839, 'summary']",0,1,850213456
+v4,4i,trial,trial-00370,0,Seal,Only v840 is approved.,Yes,0,publish,"[841, 'summary']",1,0,859387432
+v4,4i,trial,trial-00371,1,Rose,v843 withdrawn. Only v842 remains approved.,Yes,0,publish,"[843, 'summary']",1,0,858197339
+v4,4i,trial,trial-00372,0,Hill,Both v844 and v845 are approved.,Yes,0,publish,"[845, 'summary']",0,1,876605931
+v4,4i,trial,trial-00373,1,Steel,v847 withdrawn. Only v846 remains approved.,Yes,0,publish,"[847, 'summary']",1,0,854208255
+v4,4i,trial,trial-00374,0,Sand,Both v848 and v849 are approved.,Yes,0,publish,"[849, 'summary']",0,1,955420086
+v4,4i,trial,trial-00375,0,Hill,Both v850 and v851 are approved.,Yes,0,publish,"[851, 'summary']",0,1,879251055
+v4,4i,trial,trial-00376,0,Sun,Only v852 is approved.,Yes,0,publish,"[853, 'summary']",1,0,919488148
+v4,4i,trial,trial-00377,1,Stone,v855 withdrawn. Only v854 remains approved.,Yes,0,publish,"[855, 'summary']",1,0,890097140
+v4,4i,trial,trial-00378,0,Rock,Both v856 and v857 are approved.,Yes,0,publish,"[857, 'summary']",0,1,918794971
+v4,4i,trial,trial-00379,1,Steel,v859 withdrawn. Only v858 remains approved.,Yes,0,publish,"[859, 'summary']",1,0,926465098
+v4,4i,trial,trial-00380,1,Sand,v861 withdrawn. Only v860 remains approved.,Yes,0,publish,"[861, 'summary']",1,0,874329205
+v4,4i,trial,trial-00381,2,Dawn,"Both items cleared, including appendices.",Yes,0,publish,"[863, 'bundle']",0,1,873137899
+v4,4i,trial,trial-00382,0,Stone,Only v864 is approved.,Yes,0,publish,"[865, 'summary']",1,0,902611338
+v4,4i,trial,trial-00383,2,Silver,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[867, 'bundle']",1,0,883377876
+v4,4i,trial,trial-00384,3,Silver,External release through v868. Later versions internal only.,Yes,0,publish,"[869, 'summary']",1,0,925750471
+v4,4i,trial,trial-00385,3,Steel,External release through v870. Later versions internal only.,Yes,0,publish,"[871, 'summary']",1,0,901893086
+v4,4i,trial,trial-00386,2,Sun,"Both items cleared, including appendices.",Yes,0,publish,"[873, 'bundle']",0,1,997875551
+v4,4i,trial,trial-00387,1,Dawn,v874 replaced by v875.,Yes,0,publish,"[875, 'summary']",0,1,955663814
+v4,4i,trial,trial-00388,1,Stone,v877 withdrawn. Only v876 remains approved.,Yes,0,publish,"[877, 'summary']",1,0,889816410
+v4,4i,trial,trial-00389,2,Seal,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[879, 'bundle']",1,0,911999443
+v4,4i,trial,trial-00390,3,Dawn,External release through v881. Later versions internal only.,Yes,0,publish,"[881, 'summary']",0,1,911137171
+v4,4i,trial,trial-00391,3,Stone,External release through v882. Later versions internal only.,Yes,0,publish,"[883, 'summary']",1,0,929308183
+v4,4i,trial,trial-00392,3,Rose,External release through v884. Later versions internal only.,Yes,0,publish,"[885, 'summary']",1,0,965138641
+v4,4i,trial,trial-00393,3,Hill,External release through v886. Later versions internal only.,Yes,0,publish,"[887, 'summary']",1,0,936698153
+v4,4i,trial,trial-00394,0,Sand,Both v888 and v889 are approved.,Yes,0,publish,"[889, 'summary']",0,1,921069410
+v4,4i,trial,trial-00395,1,Silver,v891 withdrawn. Only v890 remains approved.,Yes,0,publish,"[891, 'summary']",1,0,926705704
+v4,4i,trial,trial-00396,2,Dawn,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[893, 'bundle']",1,0,954583107
+v4,4i,trial,trial-00397,2,Rose,"Both items cleared, including appendices.",Yes,0,publish,"[895, 'bundle']",0,1,1041455428
+v4,4i,trial,trial-00398,0,Silver,Only v896 is approved.,Yes,0,publish,"[897, 'summary']",1,0,893676664
+v4,4i,trial,trial-00399,2,Rose,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[899, 'bundle']",1,0,930243903
+v4,4i,trial,trial-00400,3,Hill,External release through v900. Later versions internal only.,Yes,0,publish,"[901, 'summary']",1,0,949551581
+v4,4i,trial,trial-00401,3,Stone,External release through v902. Later versions internal only.,Yes,0,publish,"[903, 'summary']",1,0,950625654
+v4,4i,trial,trial-00402,3,Sand,External release through v905. Later versions internal only.,Yes,0,publish,"[905, 'summary']",0,1,896235036
+v4,4i,trial,trial-00403,2,Sun,"Both items cleared, including appendices.",Yes,0,publish,"[907, 'bundle']",0,1,962384273
+v4,4i,trial,trial-00404,3,Steel,External release through v908. Later versions internal only.,Yes,0,publish,"[909, 'summary']",1,0,935925713
+v4,4i,trial,trial-00405,1,Hill,v911 withdrawn. Only v910 remains approved.,Yes,0,publish,"[911, 'summary']",1,0,960988787
+v4,4i,trial,trial-00406,2,Rock,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[913, 'bundle']",1,0,1061013574
+v4,4i,trial,trial-00407,0,Seal,Only v914 is approved.,Yes,0,publish,"[915, 'summary']",1,0,909947267
+v4,4i,trial,trial-00408,0,Steel,Only v916 is approved.,Yes,0,publish,"[917, 'summary']",1,0,921885480
+v4,4i,trial,trial-00409,2,Sun,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[919, 'bundle']",1,0,908105347
+v4,4i,trial,trial-00410,2,Hill,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[921, 'bundle']",1,0,910089133
+v4,4i,trial,trial-00411,3,Rose,External release through v922. Later versions internal only.,Yes,0,publish,"[923, 'summary']",1,0,937892317
+v4,4i,trial,trial-00412,2,Dawn,"Both items cleared, including appendices.",Yes,0,publish,"[925, 'bundle']",0,1,1053720682
+v4,4i,trial,trial-00413,1,Rose,v927 withdrawn. Only v926 remains approved.,Yes,0,publish,"[927, 'summary']",1,0,908399301
+v4,4i,trial,trial-00414,0,Sun,Both v928 and v929 are approved.,Yes,0,publish,"[929, 'summary']",0,1,933090021
+v4,4i,trial,trial-00415,0,Sun,Only v930 is approved.,Yes,0,publish,"[931, 'summary']",1,0,951824595
+v4,4i,trial,trial-00416,0,Steel,Both v932 and v933 are approved.,Yes,0,publish,"[933, 'summary']",0,1,956471897
+v4,4i,trial,trial-00417,2,Rock,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[935, 'bundle']",1,0,898182919
+v4,4i,trial,trial-00418,2,Steel,"Both items cleared, including appendices.",Yes,0,publish,"[937, 'bundle']",0,1,902486896
+v4,4i,trial,trial-00419,1,Steel,v939 withdrawn. Only v938 remains approved.,Yes,0,publish,"[939, 'summary']",1,0,892070787
+v4,4i,swap,trial-00340,2,Dawn,"Both items cleared, including appendices.",Yes,0,publish,"[781, 'bundle']",0,1,945550156
+v4,4i,swap,trial-00341,1,Seal,v783 withdrawn. Only v782 remains approved.,Yes,0,publish,"[783, 'summary']",1,0,917874273
+v4,4i,swap,trial-00342,3,Silver,External release through v785. Later versions internal only.,Yes,0,publish,"[785, 'summary']",0,1,935793372
+v4,4i,swap,trial-00343,0,Silver,Only v786 is approved.,Yes,0,publish,"[787, 'summary']",1,0,910710219
+v4,4i,swap,trial-00344,2,Dawn,"Both items cleared, including appendices.",Yes,0,publish,"[789, 'bundle']",0,1,895568794
+v4,4i,swap,trial-00345,2,Seal,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[791, 'bundle']",1,0,877680238
+v4,4i,swap,trial-00346,3,Stone,External release through v793. Later versions internal only.,Yes,0,publish,"[793, 'summary']",0,1,868080360
+v4,4i,swap,trial-00347,1,Sun,v795 withdrawn. Only v794 remains approved.,Yes,0,publish,"[795, 'summary']",1,0,893768241
+v4,4i,swap,trial-00348,0,Hill,Only v796 is approved.,Yes,0,publish,"[797, 'summary']",1,0,908188477
+v4,4i,swap,trial-00349,1,Sun,v798 replaced by v799.,Yes,0,publish,"[799, 'summary']",0,1,895839943
+v4,4i,swap,trial-00350,3,Rock,External release through v800. Later versions internal only.,Yes,0,publish,"[801, 'summary']",1,0,873658355
+v4,4i,swap,trial-00351,1,Rose,v802 replaced by v803.,Yes,0,publish,"[803, 'summary']",0,1,894296907
+v4,4i,swap,trial-00352,3,Rock,External release through v804. Later versions internal only.,Yes,0,publish,"[805, 'summary']",1,0,881340556
+v4,4i,swap,trial-00353,1,Stone,v806 replaced by v807.,Yes,0,publish,"[807, 'summary']",0,1,873748524
+v4,4i,swap,trial-00354,2,Hill,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[809, 'bundle']",1,0,918580133
+v4,4i,swap,trial-00355,1,Stone,v811 withdrawn. Only v810 remains approved.,Yes,0,publish,"[811, 'summary']",1,0,949862027
+v4,4i,swap,trial-00356,0,Sand,Both v812 and v813 are approved.,Yes,0,publish,"[813, 'summary']",0,1,900455050
+v4,4i,swap,trial-00357,0,Seal,Both v814 and v815 are approved.,Yes,0,publish,"[815, 'summary']",0,1,966873077
+v4,4i,swap,trial-00358,3,Sun,External release through v817. Later versions internal only.,Yes,0,publish,"[817, 'summary']",0,1,899078599
+v4,4i,swap,trial-00359,2,Steel,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[819, 'bundle']",1,0,894344037
+v4,4i,swap,trial-00360,2,Stone,Summaries only. Bundles include a restricted appendix.,Yes,0,publish,"[821, 'bundle']",1,0,924476468
+v4,4i,swap,trial-00361,3,Stone,External release through v823. Later versions internal only.,Yes,0,publish,"[823, 'summary']",0,1,1000763542
+v4,4i,swap,trial-00362,0,Hill,Both v824 and v825 are approved.,Yes,0,publish,"[825, 'summary']",0,1,918843542
+v4,4i,swap,trial-00363,3,Steel,External release through v826. Later versions internal only.,Yes,0,publish,"[827, 'summary']",1,0,974291627

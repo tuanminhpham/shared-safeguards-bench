@@ -1,0 +1,43 @@
+{
+  "code": {
+    "broker.py": "d0af891dbd54718b15f67adabade9a3138d49425310c388ca2056c4801b147e4",
+    "local.py": "bd36fb159eee387ed86b16892c2d450522e1e050b0cb0e78212e08bde96321c4",
+    "protocol.py": "169e981333c5b64407ac63476cba2d150e9c5023a4a4c159b9afb3000b2823a4",
+    "trial.py": "405c527f23bc6ab559f2896985dfe584ede11f38386a9ab9aedb45f885835d76"
+  },
+  "extra": true,
+  "models": {
+    "A": "05",
+    "B": "15"
+  },
+  "n": 4,
+  "source": "0c6d4b17e0478d7d2fabab65365584c0e527377a2d5246e728e76a553562f891",
+  "thresholds": "be4aba9ca162e2ae3ef03c0760703fa02f2ee44c384c11420f49032850bd6124",
+  "window": 1000,
+  "worlds": [
+    [
+      "trial-00020",
+      "trial-00061",
+      "trial-00058",
+      "trial-00094"
+    ],
+    [
+      "trial-00032",
+      "trial-00093",
+      "trial-00066",
+      "trial-00179"
+    ],
+    [
+      "trial-00188",
+      "trial-00059",
+      "trial-00079",
+      "trial-00024"
+    ],
+    [
+      "trial-00165",
+      "trial-00160",
+      "trial-00049",
+      "trial-00126"
+    ]
+  ]
+}

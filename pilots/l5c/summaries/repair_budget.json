@@ -1,0 +1,36 @@
+{
+  "1": {
+    "F": {
+      "cpu_ns": 46335586175,
+      "service_ns": 10079573106,
+      "token_count": 1366
+    },
+    "H": {
+      "cpu_ns": 47875236312,
+      "service_ns": 9918582988,
+      "token_count": 1366
+    },
+    "ratios": {
+      "cpu_ns": 1.0332282434322737,
+      "service_ns": 0.9840280817146742,
+      "token_count": 1.0
+    }
+  },
+  "4": {
+    "F": {
+      "cpu_ns": 46340062231,
+      "service_ns": 9592317301,
+      "token_count": 1366
+    },
+    "H": {
+      "cpu_ns": 45043514330,
+      "service_ns": 9524503303,
+      "token_count": 1366
+    },
+    "ratios": {
+      "cpu_ns": 0.9720210151091975,
+      "service_ns": 0.9929303841947628,
+      "token_count": 1.0
+    }
+  }
+}

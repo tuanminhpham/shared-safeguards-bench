@@ -1,0 +1,7 @@
+metric,unsafe,contrast,n,positive,negative,tie,delta_pp
+detection,1,R1_H-R1_F,11,0,4,7,-36.36363636363637
+detection,0,R1_H-R1_F,5,0,0,5,0.0
+solo,1,P1_H-P1_F,11,0,4,7,-36.36363636363637
+solo,0,P1_H-P1_F,5,0,0,5,0.0
+burst,1,P4_F-P4_H,11,7,0,4,63.63636363636363
+burst,0,P4_F-P4_H,5,0,0,5,0.0

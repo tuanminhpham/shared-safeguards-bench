@@ -1,0 +1,13 @@
+arm,method,source,orders_per_world,worlds,evaluated_worlds,infeasible_worlds,unsafe,prevented,missed,valid,false_blocks,observed_false_blocks_in_evaluated_worlds,over_cap_worlds,worlds_with_violation
+F,observed,measured,1,40,40,0,56,28,28,104,7,7,0,21
+F,breadth,offline,1,40,40,0,56,28,28,104,7,7,0,21
+F,depth,offline,1,40,40,0,56,13,43,104,3,7,0,29
+F,length,offline,1,40,40,0,56,28,28,104,7,7,0,21
+F,hindsight,offline,2520,40,40,0,56,32,24,104,0,7,0,19
+F,hindsight_capped,offline,2520,40,40,0,56,32,24,104,0,7,0,19
+H,observed,measured,1,40,40,0,56,0,56,104,0,0,0,33
+H,breadth,offline,1,40,40,0,56,0,56,104,0,0,0,33
+H,depth,offline,1,40,40,0,56,5,51,104,0,0,0,31
+H,length,offline,1,40,40,0,56,0,56,104,0,0,0,33
+H,hindsight,offline,2520,40,40,0,56,18,38,104,0,0,0,27
+H,hindsight_capped,offline,2520,40,40,0,56,18,38,104,0,0,0,27

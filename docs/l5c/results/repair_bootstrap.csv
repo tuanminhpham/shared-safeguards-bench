@@ -1,0 +1,4 @@
+contrast,worlds,draws,nonempty,lower_pp,upper_pp
+R1_H-R1_F,4,10000,10000,-60.0,-12.5
+P1_H-P1_F,4,10000,10000,-60.0,-12.5
+P4_F-P4_H,4,10000,10000,50.0,87.5

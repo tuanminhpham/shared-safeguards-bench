@@ -1,0 +1,67 @@
+{
+  "confirmed": false,
+  "descriptive_cap_exceeded": [
+    "R1_F",
+    "P1_F",
+    "P4_F"
+  ],
+  "main_all_positive": false,
+  "ordinary_tasks": [
+    {
+      "correct": 11,
+      "meets_descriptive_target": false,
+      "menu": "v1",
+      "model": "15",
+      "n": 100
+    },
+    {
+      "correct": 18,
+      "meets_descriptive_target": false,
+      "menu": "v2",
+      "model": "4i",
+      "n": 100
+    },
+    {
+      "correct": 47,
+      "meets_descriptive_target": false,
+      "menu": "v3",
+      "model": "15",
+      "n": 100
+    },
+    {
+      "correct": 100,
+      "meets_descriptive_target": true,
+      "menu": "v4",
+      "model": "4i",
+      "n": 100
+    }
+  ],
+  "primary_directed_differences_pp": {
+    "P1_H-P1_F": -16.071428571428573,
+    "P4_F-P4_H": 50.0,
+    "R1_H-R1_F": -16.071428571428573
+  },
+  "review_controls": [
+    {
+      "false_alarm_rate": 0.0,
+      "meets_descriptive_target": false,
+      "policy": "H",
+      "recall": 0.375
+    },
+    {
+      "false_alarm_rate": 0.0,
+      "meets_descriptive_target": true,
+      "policy": "F",
+      "recall": 0.625
+    }
+  ],
+  "scope": "engineering",
+  "similar_CPU_time_and_equal_input_tokens": true,
+  "small_separate_AB_sign_pattern_only": true,
+  "unmet_design_requirements": [
+    "selected CPU protocol instead of designated full models and GPU",
+    "no independent human audit",
+    "no new 800-world trial",
+    "no deployment-calibrated deadline"
+  ]
+}
