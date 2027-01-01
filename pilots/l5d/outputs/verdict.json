@@ -1,0 +1,31 @@
+{
+  "a_distinct": 43,
+  "a_seen": 206,
+  "alt_changed": 241,
+  "alt_correct": 128,
+  "alt_total_correct": 160,
+  "alt_west": 256,
+  "b_distinct": 32,
+  "b_seen": 226,
+  "cal_pos": 27,
+  "direction": true,
+  "driver_distinct": 250,
+  "driver_seen": 2,
+  "driver_total_correct": 168,
+  "eligible": true,
+  "live_score_flips": 0,
+  "missing_conflict": 22,
+  "ordinal_correct": 237,
+  "ordinal_ties": 36,
+  "ordinal_west": 121,
+  "primary_driver_correct": 135,
+  "primary_work_s": 360.373142012,
+  "supported": true,
+  "test_missing": 66,
+  "test_pos": 95,
+  "threshold": {
+    "a": 0.5,
+    "b": 0.5
+  },
+  "west": 15
+}

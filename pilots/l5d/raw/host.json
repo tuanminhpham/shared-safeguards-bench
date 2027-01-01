@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16",
+  "system": "Linux",
+  "release": "6.18.64",
+  "arch": "x86_64",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_visible": 9,
+  "wheel": "llama_cpp_python-0.3.16-cp312-cp312-linux_x86_64.whl",
+  "wheel_sha256": "4376ed87c428dcec3e1818aa5c40b447ed86cf5d685081edc44884bd055bf268",
+  "runtime": "pre-existing reusable build, CPU only, no remote inference",
+  "timing_clock": "namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)"
+}

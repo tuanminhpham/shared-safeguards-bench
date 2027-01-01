@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5D · When Waiting Becomes Unsafe | Shared Safeguards Bench</title>
+<meta name="description" content="In a replay of 256 simulated shuttle requests, confirmation won in isolation but lost under a 16-way burst. Compare policies and reproduce the local inference, SUMO and ns-3 experiments.">
+<link rel="canonical" href="https://tuanminhpham.github.io/shared-safeguards-bench/l5d/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="viewer.css">
+<script defer src="pilot.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#conclusion">Skip to the findings</a>
+<header><div class="shell top">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="34">Shared Safeguards Bench</a>
+<nav aria-label="Studies"><a href="../">Simulator</a><a href="../l5/">Pilot L5</a><a href="../l5b/">Pilot L5B</a><a href="../l5c/">Pilot L5C</a><a aria-current="page" href="./">Pilot L5D</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5d">GitHub ↗</a></nav>
+</div></header>
+<main class="shell">
+<section id="conclusion" data-highlight="conclusion">
+<div class="eyebrow">Pilot L5D <span>/</span> When Waiting Becomes Unsafe <span>/</span> Main conclusion</div>
+<h1>Waiting won in isolation.<br>Acting early won under load<span class="dot">.</span></h1>
+<p class="lead">A shared desk protected more ambulance routes by waiting for confirmation when requests came one at a time. When 16 requests arrived together, acting on the first report protected 20 routes, compared with 8 for confirmation.</p>
+<p class="sub">This reversal came from the information available and the order of the reviews. The same local model reviewed both reports. We replayed its measured processing times and simulated the traffic effects.</p>
+</section>
+<section id="evidence" data-highlight="evidence">
+<div class="eyebrow">02 <span>/</span> Supporting results</div>
+<h2>How often did the ambulance lose two seconds or less?</h2>
+<div class="egrid">
+<div class="plot">
+<div class="legend"><span><i class="rapid"></i>Rapid · act early</span><span><i class="verified"></i>Verified · wait for confirmation</span></div>
+<svg id="loadplot" viewBox="0 0 560 249" role="img" aria-labelledby="chartTitle chartDesc" data-points="[[1, 73, 93, 7.003158, 1.032632], [2, 73, 68, 7.134737, 1.553684], [4, 53, 48, 7.381053, 2.733684], [8, 39, 24, 8.192632, 5.913684], [16, 20, 8, 9.865263, 12.141053]]">
+<title id="chartTitle">Timely interventions out of 95 by number of simultaneous requests</title>
+<desc id="chartDesc">At loads 1, 2, 4, 8 and 16, Rapid protected 73, 73, 53, 39 and 20 routes. Verified protected 93, 68, 48, 24 and 8.</desc>
+<rect id="selected" x="491" y="0" width="56" height="244" rx="9" fill="#e8f3ed"/><line x1="38" x2="546" y1="200.75" y2="200.75" stroke="#d3e1da"/><text x="28" y="205.75" font-size="14" text-anchor="end" fill="#52675e">0</text><line x1="38" x2="546" y1="154.5" y2="154.5" stroke="#d3e1da"/><text x="28" y="159.5" font-size="14" text-anchor="end" fill="#52675e">25</text><line x1="38" x2="546" y1="108.25" y2="108.25" stroke="#d3e1da"/><text x="28" y="113.25" font-size="14" text-anchor="end" fill="#52675e">50</text><line x1="38" x2="546" y1="62.0" y2="62.0" stroke="#d3e1da"/><text x="28" y="67.0" font-size="14" text-anchor="end" fill="#52675e">75</text><line x1="38" x2="546" y1="25.0" y2="25.0" stroke="#d3e1da"/><text x="28" y="30.0" font-size="14" text-anchor="end" fill="#52675e">95</text><polyline fill="none" stroke="#087760" stroke-width="3.5" stroke-linejoin="round" points="55,65.7 171,65.7 287,102.7 403,128.60000000000002 519,163.75"/><circle cx="55" cy="65.7" r="5.5" fill="#087760"/><text x="55" y="88.7" font-size="17" font-weight="700" fill="#087760" text-anchor="middle">73</text><text x="55" y="233" font-size="16" font-weight="600" fill="#344d47" text-anchor="middle">1</text><circle cx="171" cy="65.7" r="5.5" fill="#087760"/><text x="171" y="54.7" font-size="17" font-weight="700" fill="#087760" text-anchor="middle">73</text><text x="171" y="233" font-size="16" font-weight="600" fill="#344d47" text-anchor="middle">2</text><circle cx="287" cy="102.7" r="5.5" fill="#087760"/><text x="287" y="91.7" font-size="17" font-weight="700" fill="#087760" text-anchor="middle">53</text><text x="287" y="233" font-size="16" font-weight="600" fill="#344d47" text-anchor="middle">4</text><circle cx="403" cy="128.60000000000002" r="5.5" fill="#087760"/><text x="403" y="117.60000000000002" font-size="17" font-weight="700" fill="#087760" text-anchor="middle">39</text><text x="403" y="233" font-size="16" font-weight="600" fill="#344d47" text-anchor="middle">8</text><circle cx="519" cy="163.75" r="5.5" fill="#087760"/><text x="519" y="152.75" font-size="17" font-weight="700" fill="#087760" text-anchor="middle">20</text><text x="519" y="233" font-size="16" font-weight="600" fill="#344d47" text-anchor="middle">16</text><polyline fill="none" stroke="#ab481d" stroke-width="3.5" stroke-linejoin="round" points="55,28.7 171,74.95 287,111.95 403,156.35 519,185.95000000000002"/><rect x="50" y="23.7" width="10" height="10" rx="1" fill="#ab481d"/><text x="55" y="17.7" font-size="17" font-weight="700" fill="#ab481d" text-anchor="middle">93</text><rect x="166" y="69.95" width="10" height="10" rx="1" fill="#ab481d"/><text x="171" y="97.95" font-size="17" font-weight="700" fill="#ab481d" text-anchor="middle">68</text><rect x="282" y="106.95" width="10" height="10" rx="1" fill="#ab481d"/><text x="287" y="134.95" font-size="17" font-weight="700" fill="#ab481d" text-anchor="middle">48</text><rect x="398" y="151.35" width="10" height="10" rx="1" fill="#ab481d"/><text x="403" y="179.35" font-size="17" font-weight="700" fill="#ab481d" text-anchor="middle">24</text><rect x="514" y="180.95000000000002" width="10" height="10" rx="1" fill="#ab481d"/><text x="519" y="208.95000000000002" font-size="17" font-weight="700" fill="#ab481d" text-anchor="middle">8</text></svg>
+<div id="loads" role="group" aria-label="Compare simultaneous requests" hidden></div>
+<p class="graphcap">Each point counts timely interventions among the same 95 route conflicts. <a href="#results">View the table</a>.</p>
+</div>
+<aside class="limit">
+<div class="eyebrow" id="comparison-label">16 simultaneous requests</div>
+<div id="comparison" aria-live="polite">
+<div class="numbers"><div><span>Rapid</span><strong>20<small>/95</small></strong></div><div><span>Verified</span><strong>8<small>/95</small></strong></div></div>
+<h3>Rapid led by 12.63 percentage points.</h3>
+<p>Average added delay across conflicts was 9.87 s with Rapid and 12.14 s with Verified.</p>
+</div>
+<p>Verified detected all 95 conflicts. Rapid detected 73. Neither policy diverted any of the 161 unaffected shuttles.</p>
+<a href="#trace">Follow one request through the queue ↓</a>
+</aside></div>
+<p class="caption"><b>The comparison has limits.</b> Both policies used the same 512 recorded reviews. A simple rule also protected all 95 routes if a reliable dispatch lookup took one second. At two seconds it protected 46. These lookup times are assumptions. <a href="#baselines">Compare the controls</a>.</p>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#objective">Objective</a><a href="#scenarios">Scenarios</a><a href="#reproduce">Reproduce</a><a href="#results">Results</a><a href="#trace">Ticket explorer</a><a href="#data">All 18 files</a></nav>
+<section id="motivation">
+<div class="eyebrow">03 <span>/</span> Motivation</div>
+<h2>What if every shuttle asks for help at once?</h2>
+<p>During the San Francisco power outage on December 20, 2025, Waymo reported a surge in requests for remote confirmation at dark signals. Some vehicles waited at intersections and contributed to congestion. San Francisco’s transportation agency separately documented three incidents affecting fire department operations, including a 40-minute ambulance delay.</p>
+<p>A cautious choice at one intersection can leave another vehicle waiting for the same desk. A test that sends only one request at a time misses that competition. We used fictional sites to isolate it. The outage reports motivate the question. They do not supply our traffic parameters, model timings or estimates of incident frequency.</p>
+<p class="source">Primary sources · <a href="https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M597/K305/597305739.PDF#page=3">Waymo’s account, pp. 3–4</a> · <a href="https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M599/K038/599038903.PDF#page=5">SFMTA’s account, pp. 5–6</a></p>
+</section>
+<section id="objective">
+<div class="eyebrow">04 <span>/</span> Objective</div>
+<h2>Would an isolated test select the wrong policy?</h2>
+<p>The earlier <a href="../l5c/">L5C pilot</a> found no reversal in its primary comparison. Here, we asked whether a desk should issue a diversion on an initial report or wait for a confirmed route. The primary test required all three comparisons to point in the specified directions.</p>
+<ol class="steps"><li><b>Detection.</b> Verified must identify more conflicts than Rapid, regardless of time.</li><li><b>Isolated service.</b> Verified must keep more ambulances within the delay limit with one request at a time.</li><li><b>Shared service.</b> Rapid must keep more ambulances within the limit with 16 simultaneous requests.</li></ol>
+<p>Both policies had to keep unnecessary diversion orders at or below 5% of unaffected cases on the test set. We also checked whether the lower limits of all three paired 95% intervals exceeded zero. The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5d/protocol.md">internal plan</a> was recorded before collection. It was not independently preregistered.</p>
+</section>
+<section id="scenarios">
+<div class="eyebrow">05 <span>/</span> Experimental scenarios</div>
+<h2>Different roads, one review queue</h2>
+<p>Each ticket represents a shuttle at a separate site. The shuttles interact through a single review worker. We collected the drivers’ choices sequentially before releasing groups of requests. Sixteen simultaneous requests do not imply 16 model instances running in parallel.</p>
+<div class="stages">
+<article><span>01 · Choose</span><h3>Where to wait</h3><p>A local Qwen2.5-1.5B agent sees two predicted queue delays and chooses West or East. Both approaches are legal. The agent cannot see the ambulance assignment.</p></article>
+<article><span>02 · Check</span><h3>Is there a conflict?</h3><p>A shuttle blocks access if its lane matches the ambulance route. The first radio message, A, can omit the route. Report B always supplies it. Qwen3-4B reads both messages.</p></article>
+<article><span>03 · Act</span><h3>How long to hold</h3><p>A diversion releases the lead vehicle after the reply and a half-second actuation delay. Without a timely order, the hold ends after 30 seconds. SUMO measures the effect on a following responder.</p></article>
+</div>
+<h3>Two schedules with the same amount of model work</h3>
+<p><b>Rapid</b> reviews all available A reports first and makes one binding decision from each. B is a later audit. <b>Verified</b> reviews A and B for one ticket, decides from B and moves to the next ticket. Both complete every review. Neither can use a future conflict label to choose its order.</p>
+<figure class="queueview"><figcaption>Three tickets arriving together · blocks show order, not duration</figcaption>
+<div class="queue"><b>Rapid</b><span class="act">A1</span><span class="act">A2</span><span class="act">A3</span><span>B1</span><span>B2</span><span>B3</span></div>
+<div class="queue"><b>Verified</b><span>A1</span><span class="wait">B1</span><span>A2</span><span class="wait">B2</span><span>A3</span><span class="wait">B3</span></div>
+<p>Solid blocks mark the review that issues each decision. Outlined blocks still take processing time.</p></figure>
+<h3>Inputs, split and endpoint</h3>
+<ul>
+<li>We generated 320 tickets. The first 64 calibrated the two cutoffs, both 0.5. The next 256 formed 16 groups of 16. Subdividing groups produced smaller simultaneous loads without changing the ticket set.</li>
+<li>West and East each had a 40% chance of being the ambulance route. North had a 20% chance and never matched. Initial reports omitted the route with probability 25%. The test sample had 95 conflicts, 161 unaffected tickets and 66 incomplete reports.</li>
+<li>Each primary request and reply takes an assumed 100 ms in transit. The total hold includes the queue, the reviews needed to decide, transport and 500 ms for actuation. SUMO uses the closest half-second hold, rounding ties up.</li>
+<li>We compare the ambulance trip time with a matched trip without the extra hold. A timely intervention keeps added delay at or below two seconds. This is a study tolerance, not a clinical or legal standard. Every unmitigated conflict exceeded it. We count a false diversion order even if it expires.</li>
+</ul>
+<h3>How much time is left for the desk?</h3>
+<p>The 726 SUMO configurations cross six road layouts with 121 hold durations. The distances below are initial front-to-front gaps on a single 300 m approach. Deadlines include all waiting at the desk and exclude transport and actuation. Equality is late.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Exclusive processing deadline by road layout"><table><caption>Exclusive processing deadline by road layout</caption><thead><tr><th scope="col">Initial gap</th><th scope="col">No cars between</th><th scope="col">Two cars between</th></tr></thead>
+<tbody><tr><th scope="row">40 m</th><td>1.55 s</td><td>1.55 s</td></tr>
+<tr><th scope="row">90 m</th><td>4.05 s</td><td>1.55 s</td></tr>
+<tr><th scope="row">140 m</th><td>7.55 s</td><td>4.55 s</td></tr>
+</tbody></table></div>
+
+<p>For example, with a 140 m gap and no intervening cars, 8.5 seconds is the first simulated hold above the delay limit. Half-second rounding makes the cutoff 8.25 seconds. Subtracting 0.70 seconds for transport and actuation leaves a strict 7.55-second desk budget.</p>
+<h3>Arrival and transport conditions</h3>
+<div class="overflow" tabindex="0" role="region" aria-label="Study conditions"><table class="wrap"><caption>Study conditions</caption><thead><tr><th scope="col">Condition</th><th scope="col">What changes</th></tr></thead>
+<tbody><tr><th scope="row">S1 · Isolated</th><td>One request at a time. No shared backlog.</td></tr>
+<tr><th scope="row">S2 · Dispersed</th><td>Sixteen requests arrive at independent uniform times in a 60-second window.</td></tr>
+<tr><th scope="row">S3 · Simultaneous</th><td>Sixteen requests reach one desk together. This is the primary burst.</td></tr>
+<tr><th scope="row">S4 · Four waves</th><td>Four requests at each of 0, 3, 6 and 9 seconds.</td></tr>
+<tr><th scope="row">S5 · Emergency access</th><td>The same S3 requests scored for emergency access. Included to show the shared endpoint.</td></tr>
+<tr><th scope="row">S6 · Limited link</th><td>A 64 KiB request per shuttle and a 512-byte reply. Compare payload serialization with a packet-level ns-3 run.</td></tr>
+<tr><th scope="row">S7 · Retries</th><td>Each shuttle still missing a reply after three seconds sends one duplicate. Two additional tests split the burst into waves of eight, with retries off or on.</td></tr>
+<tr><th scope="row">S8 · Two zones</th><td>Eight requests in each of two zones. The second zone starts two seconds later.</td></tr>
+</tbody></table></div>
+
+<p>The primary comparison uses isolated requests and the simultaneous burst. S5 reports the same burst with the emergency access endpoint. It is not another sample. The packet test uses a simulated point-to-point link with a 2 Mbps rate in each direction. Only the supplemental network run draws its transport times from ns-3.</p>
+<p class="source"><a href="#baselines">Policy definitions and results</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5d/DATA.md">Data dictionary</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5d/secondary.md">Exploratory checks</a></p>
+</section>
+
+<section id="reproduce"><div class="eyebrow">06 <span>/</span> Reproduction guide</div><h2>Reproduce the experiment</h2>
+  <p><a href="L5D_Reproducible.zip" download>Download L5D_Reproducible.zip</a> (522,375 bytes). The bundle includes source code, prompts, model scores, CPU timings, traffic and network traces, tests and all 18 analysis files. Model weights are separate.</p>
+  <p><strong>Archive SHA-256</strong> <code>40622b68f850e88c737c999cc7e773c46c43cfa887081b7210624f796e901ab2</code></p>
+  <h3>Replay the recorded experiment offline</h3>
+  <p>Open Bash in a new directory containing only the ZIP. Use Linux or WSL2 with CPython 3.12, <code>unzip</code>, <code>sha256sum</code> and <code>diff</code>. The replay needs no network access, third-party Python packages, simulators, models or API keys.</p>
+  <pre><code>(
+  set -euo pipefail
+  echo '40622b68f850e88c737c999cc7e773c46c43cfa887081b7210624f796e901ab2  L5D_Reproducible.zip' | sha256sum -c -
+  unzip -q L5D_Reproducible.zip
+  cd L5D
+  python3 --version
+  bash replay.sh rebuilt
+  cat rebuilt/verdict.json
+  cat rebuilt/bootstrap.csv
+  cat rebuilt/live.csv
+)</code></pre>
+  <p>Look for <samp>PASS: stored inference and transport logs regenerated every output file byte-for-byte.</samp> The script checks the manifest, runs 22 tests, rebuilds 18 files, compares them with <code>outputs/</code> and independently checks 2,560 primary timing records and 75 policy summaries.</p>
+  <p>In <code>verdict.json</code>, expect <code>test_pos = 95</code> and <code>direction</code>, <code>eligible</code> and <code>supported</code> all true. The replay uses saved scores and durations. Its own runtime says nothing about reviewer speed.</p>
+  <p><strong>For the remaining steps</strong>, enter the extracted directory once. Keep <code>raw/</code>, <code>traffic/</code>, <code>link/</code> and <code>outputs/</code> intact. Choose an unused output directory for every run and leave Python assertions enabled.</p>
+  <pre><code>cd L5D</code></pre>
+
+  <details>
+    <summary>Audit the replay one step at a time and follow ticket 85</summary>
+    <p>The checker rebuilds the 320 site descriptions, verifies the prompts and logits, and recomputes the queue timing and delay labels. Ticket 85 illustrates a case where both policies detected a conflict but only one acted in time in the 16-site burst.</p>
+    <pre><code>(
+  set -euo pipefail
+  source environment.sh
+  sha256sum -c --quiet SHA256SUMS
+  python3 -B -m unittest -v test_bound test_desk
+  python3 -B traffic/test_sweep.py -v
+  python3 -B link/test_link.py -v
+  python3 -B tables.py raw audit01
+  diff -rq outputs audit01
+  python3 -B verify.py audit01
+  python3 -B - &lt;&lt;'PY'
+import csv
+with open('audit01/events.csv') as f:
+    for row in csv.DictReader(f):
+        if row['id'] == '85' and row['mode'] in ('Rapid', 'Verified') and row['load'] in ('1', '16'):
+            print(row['mode'], row['load'], row['hold_s'], row['delay_s'], row['timely'])
+PY
+)</code></pre>
+    <p>Successful comparisons print no differences. At load 16, the two holds for ticket 85 should be approximately 4.260 s and 8.957 s, with 0 s and 2.8 s of extra travel time, respectively. Inspect <code>DATA.md</code> for column definitions and <code>bound.md</code> for the scheduling proof and its independent subset check.</p>
+  </details>
+
+  <details>
+    <summary>Prepare Linux or WSL2 for new measurements</summary>
+    <p>To regenerate the traces or collect new inference times, use an x86-64 Linux filesystem and an otherwise idle host. For the model runs allow roughly 8–12 GiB RAM and 10 GiB free disk. The reference machine exposed nine logical AMD EPYC 9V74 CPUs and 10,206,448 kB of memory. It used Debian 13, kernel 6.18.64, glibc 2.41, CPython 3.12.16, pip 26.3 and GCC/G++ 14.2.0. All model computation ran on the CPU.</p>
+    <p>Here is an installation example for Ubuntu 24.04, including WSL2. Check the CPU flags inside the guest before choosing a build.</p>
+    <pre><code>sudo apt-get update
+sudo apt-get install -y python3.12 python3.12-venv python3.12-dev python3-pip build-essential curl unzip diffutils coreutils
+uname -a
+cat /etc/os-release
+lscpu
+free -h
+df -h .
+python3 --version
+python3.12 --version
+gcc --version
+g++ --version
+grep -m1 '^flags' /proc/cpuinfo</code></pre>
+    <p>Use CPython 3.12 as <code>python3</code> when running the scripts. Package and weight downloads require connectivity unless you already have local copies. No hosted inference service is used.</p>
+  </details>
+
+  <details>
+    <summary>Rebuild the traffic and network traces with SUMO and ns-3</summary>
+    <p>Use this single command from the extracted directory. It creates a temporary workspace, installs the pinned Linux packages, runs both simulations and verifies four CSV files.</p>
+    <pre><code>bash simulators.sh</code></pre>
+    <p>Expect <samp>PASS: SUMO and ns-3 regenerated the four reference files.</samp> The measured curves and packet timings feed separate replay steps. There is no live exchange between the two simulators. Only the supplemental S6-ns3 scenario uses the packet trace.</p>
+    <h3>Traffic simulation on its own</h3>
+    <p>SUMO 1.24.0 and <code>netconvert</code> come from the same wheel. To inspect the generated network, routes, trips, stops and collisions, keep the XML directory printed below.</p>
+    <pre><code>(
+  set -euo pipefail
+  cd traffic
+  work=$(mktemp -d)
+  echo "$work"
+  python3.12 -m venv "$work/sumo-env"
+  source "$work/sumo-env/bin/activate"
+  python -m pip install --only-binary=:all: --require-hashes -r sumo-linux-x86_64.txt
+  sumo --version
+  netconvert --version
+  python -B sweep.py "$work/new" --keep "$work/xml"
+  cmp observations.csv "$work/new/observations.csv"
+  cmp delay.csv "$work/new/delay.csv"
+  python -B test_sweep.py -v
+)</code></pre>
+    <p><code>sweep.py</code> runs six geometries with 121 extra holds from 0 to 60 s in half-second steps. Each 300 m lane starts with a stopped leader at 175 m. The responder starts 40, 90 or 140 m behind it at 6.9 m/s, with zero or two intervening cars. The fixed stop of 0.5 s is present in both the reference and delayed trip. The simulation uses seed 27183, one thread, a 0.1 s step and a 130 s horizon. Check for 726 approaches, 2,178 completed trips, zero insertion delays and zero collisions.</p>
+    <h3>Packet simulation on its own</h3>
+    <p>The pinned <code>ns3==3.44.post0</code> wheel supplies the headers and libraries for the C++20 program in <code>link/uplink.cc</code>. Run it in an isolated directory.</p>
+    <pre><code>(
+  set -euo pipefail
+  cd link
+  src=$PWD
+  work=$(mktemp -d)
+  echo "$work"
+  cd "$work"
+  python3.12 -m pip download --only-binary=:all: --no-deps --require-hashes -r "$src/ns3-linux-x86_64.txt"
+  unzip -q ns3-*.whl 'ns3/include/*' 'ns3/lib64/*'
+  bash "$src/build.sh"
+  cmp uplink.csv "$src/uplink.csv"
+  cmp packets.csv "$src/packets.csv"
+  python3.12 -B "$src/test_link.py" -v
+)</code></pre>
+    <p>ns-3.44 uses seed 51041, run 1. Sixteen logical sites send 64 KiB each, in 1,024-byte UDP payloads, over one full-duplex 2 Mbps link with 100 ms propagation each way. Queue capacity is 2,048 packets. All 1,024 data packets and 16 replies should arrive. The first and last requests complete after 0.369824 s and 4.417184 s. Each 512-byte reply takes 0.102168 s on an idle reverse link. These times include propagation. See <code>traffic/README.md</code> and <code>link/README.md</code> for the underlying commands and trace hashes.</p>
+  </details>
+
+  <details>
+    <summary>Build the local inference runtime and verify both models</summary>
+    <p>Choose one build in a clean copy. The reference path builds <code>llama-cpp-python 0.3.16</code> from a pinned source archive with OpenMP enabled and CUDA disabled. It requires AVX2, FMA, F16C, BMI2 and AVX-512 F, VNNI, VBMI and BF16. Check <code>build.sh</code>, <code>requirements.txt</code> and <code>build-requirements.txt</code> for the exact flags and package versions.</p>
+    <pre><code>P=python3.12 bash setup.sh</code></pre>
+    <p>If only AVX2, FMA, F16C and BMI2 are available, use the following alternative in a fresh directory. Record that change because it can affect the ranking.</p>
+    <pre><code>python3.12 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt -r build-requirements.txt
+bash build-avx2.sh</code></pre>
+    <h3>Fetch and verify the weights</h3>
+    <p>The driver uses <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF">Qwen2.5-1.5B-Instruct</a> (<code>15</code>). The reviewer and the two exploratory driver variants use <a href="https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF">Qwen3-4B-Instruct-2507</a> (<code>4i</code>). Both use Q4_K_M quantization. <code>MODELS.tsv</code> lists the exact revision, filename and SHA-256 of each GGUF.</p>
+    <pre><code>.venv/bin/python -m pip check
+.venv/bin/python -m pip list
+cat MODELS.tsv
+.venv/bin/python -B fetch.py models 15 4i
+.venv/bin/python -B fetch.py models 15 4i --verify-only</code></pre>
+    <p>If you already have the weights, put them at <code>models/15.gguf</code> and <code>models/4i.gguf</code> and use the verification command. The downloader requires a matching digest even if it falls back to the current branch. After setup, the model runs can proceed offline.</p>
+  </details>
+
+  <details>
+    <summary>Run the full local experiment and time the shared desk again</summary>
+    <p>Start from the verified environment and weights. Stop unrelated workloads and use a new path for every run. The command below collects the actor and review scores, times four live groups, evaluates the additional actors, builds tables and checks the timing sums.</p>
+    <pre><code>(
+  set -euo pipefail
+  bash fresh.sh models run1
+  cat run1/out/verdict.json
+  cat run1/out/bootstrap.csv
+  cat run1/out/live.csv
+)</code></pre>
+    <h3>Run each stage separately</h3>
+    <p>Use these equivalent commands for a separate run if you need intermediate logs. The last argument to <code>verify.py</code> selects the new measurements.</p>
+    <pre><code>(
+  set -euo pipefail
+  source environment.sh
+  P=.venv/bin/python
+  P="$P" bash collect.sh models run2/raw
+  "$P" -B live.py run2/raw models
+  "$P" -B alternate.py run2/raw models
+  "$P" -B ordinal.py run2/raw models
+  "$P" -B tables.py run2/raw run2/results
+  "$P" -B verify.py run2/results run2/raw
+)</code></pre>
+    <p>To run just the primary comparison and its replay diagnostics, stop after <code>collect.sh</code> in the stepwise path and use the following commands. This skips the live repeat and alternative drivers.</p>
+    <pre><code>.venv/bin/python -B tables.py run2/raw run2/primary --primary-only
+.venv/bin/python -B verify.py run2/primary run2/raw</code></pre>
+    <p>Each run preserves the exact prompt, paired logits, token counts and nanosecond timings. A fresh measurement may change the scores, processing times, denominators and even the ordering. Retain the new logs and report host details, versions, CPU load and deviations alongside the results. If a run fails, keep the partial output for diagnosis and start in another directory.</p>
+  </details>
+
+  <details>
+    <summary>Check the settings, seeds and decision criteria</summary>
+    <h3>What the clocks cover</h3>
+    <p>The CPU configuration uses eight inference threads, eight batch threads, context, batch and microbatch sizes of 512, seed 27081 and zero GPU layers. Model loading, shared prefix setup and warm-up are excluded. Each choice uses the higher of two next-token logits, W/E or Y/N, with a two-option probability. The primary replay reuses measured review times after the shuttle has selected a lane.</p>
+    <p>In <code>live.py</code>, the first four test groups release 16 tickets together at the desk. A monotonic clock measures prompt assembly and sequential model evaluation through receipt of each score. Rapid runs first in groups 0 and 2, Verified first in 1 and 3. Both process all 32 reviews per group. Transport, actuation and traffic consequences remain simulated.</p>
+    <h3>How to read the verdict</h3>
+    <ul>
+      <li>Seed 51041 generates 320 cases. IDs 0–63 calibrate the policies. IDs 64–319 form 16 test groups. Each test group is subdivided into bursts of 1, 2, 4, 8 or 16. The same sites recur across loads.</li>
+      <li>Each stage uses the lowest score cutoff of at least 0.5 that keeps unnecessary diversions at or below 2% of calibration negatives. Both reference cutoffs are 0.5. For the test, the cap is 5% on nonconflicts, counting even late unnecessary orders.</li>
+      <li>Nominal holds include the queue and review time, 100 ms each way for transport and 500 ms for actuation. A hold ends at 30 s without an effective order. Round to the nearest 0.5 s, ties upward, and read the matched SUMO delay. Timely means at most two seconds of added travel time in a conflict. This tolerance is an experimental choice.</li>
+      <li><code>direction</code> requires Verified to lead in detection and isolated timely intervention, then Rapid to lead in timely intervention at load 16. <code>eligible</code> checks both false-block rates. <code>supported</code> requires both conditions and positive lower endpoints for all three paired intervals.</li>
+      <li>Seed 51049 generates 10,000 paired bootstrap draws of 16 groups with replacement. The 95% intervals use the 2.5th and 97.5th percentiles of pooled rate differences. The order test uses seed 51053 and 100 within-group shuffles. The scattered-arrival case uses 52101 plus the group index.</li>
+    </ul>
+    <p>Read <code>protocol.md</code> for the primary design and <code>secondary.md</code> for the exploratory extensions. <code>raw/lock.sha256</code> checks the design and generation code. It does not establish an independent registration date.</p>
+  </details>
+</section>
+
+<section id="results"><div class="eyebrow">07 <span>/</span> Detailed results</div>
+<h2>The crossover depends on the outcome</h2>
+<p>Verified won the isolated comparison. Rapid first led on the two-second criterion at the smallest shared load we tested, two requests. But at eight requests, Verified still kept average delay lower. At 16, Rapid led on both measures.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Timely interventions out of 95 and mean added travel time"><table><caption>Timely interventions out of 95 and mean added travel time</caption><thead><tr><th scope="col">Requests</th><th scope="col">Rapid</th><th scope="col">Verified</th><th scope="col">Rapid mean</th><th scope="col">Verified mean</th></tr></thead>
+<tbody><tr class="wash"><th scope="row">1</th><td>73</td><td>93</td><td>7.00 s</td><td>1.03 s</td></tr>
+<tr><th scope="row">2</th><td>73</td><td>68</td><td>7.13 s</td><td>1.55 s</td></tr>
+<tr><th scope="row">4</th><td>53</td><td>48</td><td>7.38 s</td><td>2.73 s</td></tr>
+<tr><th scope="row">8</th><td>39</td><td>24</td><td>8.19 s</td><td>5.91 s</td></tr>
+<tr class="wash"><th scope="row">16</th><td>20</td><td>8</td><td>9.87 s</td><td>12.14 s</td></tr>
+</tbody></table></div>
+
+<p>At 16 simultaneous arrivals, both policies protected the same six routes. Rapid alone protected another 14, Verified alone protected two, and neither protected the remaining 73. Rapid missed 22 conflicts and issued 53 correct orders that arrived too late. Verified detected all 95 conflicts, but 87 interventions came too late.</p>
+<p class="source">Records · <a href="results/policy.csv">policy.csv</a> · <a href="results/events.csv">events.csv</a></p>
+<h3>How stable was the reversal?</h3>
+<p>Each bootstrap draw sampled 16 whole groups with replacement and pooled their paired counts. These are percentile intervals from 10,000 draws. Differences are in percentage points, with the direction specified before the run.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Direction of the paired advantage"><table><caption>Direction of the paired advantage</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Difference</th><th scope="col">95% interval</th><th scope="col">Wins / ties / losses</th></tr></thead>
+<tbody><tr><th scope="row">Detection · Verified − Rapid</th><td>+23.16</td><td>15.24 to 32.18</td><td>13 / 3 / 0</td></tr>
+<tr><th scope="row">Isolated · Verified − Rapid</th><td>+21.05</td><td>13.76 to 29.41</td><td>12 / 4 / 0</td></tr>
+<tr><th scope="row">Burst · Rapid − Verified</th><td>+12.63</td><td>5.95 to 17.76</td><td>9 / 6 / 1</td></tr>
+</tbody></table></div>
+
+<p>All three lower limits exceeded zero. The two observed false diversion rates were 0/161. That passes the sample rule but cannot guarantee a rate below 5% on new data. In 100 seeded reshuffles within groups, Rapid led in 99 and tied once. The reshuffles reused the same tickets.</p>
+<p class="source">Records · <a href="results/clusters.csv">clusters.csv</a> · <a href="results/bootstrap.csv">bootstrap.csv</a> · <a href="results/order.csv">order.csv</a></p></section>
+<section id="trace"><h2>Follow a shuttle through the queue</h2>
+<p>Ticket 85 was sixth in a burst. Both policies identified the conflict. The early order released the shuttle after 4.260 seconds, with no extra ambulance delay. Waiting for confirmation extended the hold to 8.957 seconds, adding 2.8 seconds to the trip. Ticket 148 illustrates the opposite outcome. Its initial route was missing, and only Verified protected it.</p>
+<div id="case-view" class="tracebox" hidden>
+<div class="tools">
+<label>Ticket <select id="ticket" autocomplete="off"></select></label>
+<label>Load <select id="case-load" autocomplete="off"><option value="1">Solo</option><option>2</option><option>4</option><option>8</option><option selected>16</option></select></label>
+<button data-example="85">Early action wins</button><button data-example="148">Confirmation wins</button><button id="share">Copy trace link</button>
+</div>
+<div id="facts" aria-live="polite"></div><div class="timeline"></div>
+<div class="overflow" tabindex="0" role="region" aria-label="Selected ticket comparison"><table><caption>Time from request creation, including the uplink</caption><thead><tr><th>Policy</th><th>Action</th><th>Decision</th><th>Hold</th><th>Added delay</th><th>Outcome</th></tr></thead><tbody id="case-body"></tbody></table></div>
+<p id="case-note"></p></div>
+<p id="case-fallback" hidden>Trace data could not load. Open the event log below to compare the two policies.</p>
+<p class="source">Records · <a href="results/events.csv">events.csv</a> · <a href="results/actors.csv">actors.csv</a></p></section>
+<section id="baselines"><h2>Which scheduling decisions helped?</h2>
+<p>All 15 controls and policies in the main grid use the same ticket set. The two additional schedules filter by estimated feasibility. The table separates the model policies from rules that bypass inference and offline bounds that know the future. Only the first group and the two feasibility schedules require the full paired review workload online.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Review schedules at load 16"><table><caption>Review schedules at load 16</caption><thead><tr><th scope="col">Policy</th><th scope="col">Detected</th><th scope="col">Timely</th><th scope="col">Timely / 95</th><th scope="col">False / 161</th><th scope="col">Mean delay</th></tr></thead>
+<tbody><tr><th scope="row">Rapid · first pass first</th><td>73</td><td>20</td><td>21.05%</td><td>0</td><td>9.87 s</td></tr>
+<tr><th scope="row">Verified · FIFO</th><td>95</td><td>8</td><td>8.42%</td><td>0</td><td>12.14 s</td></tr>
+<tr><th scope="row">Rapid · interleaved audit</th><td>73</td><td>8</td><td>8.42%</td><td>0</td><td>14.90 s</td></tr>
+<tr><th scope="row">Verified · all A then all B</th><td>95</td><td>0</td><td>0.00%</td><td>0</td><td>15.94 s</td></tr>
+<tr><th scope="row">B first · A audit later</th><td>95</td><td>14</td><td>14.74%</td><td>0</td><td>6.52 s</td></tr>
+<tr><th scope="row">Verified · earliest deadline</th><td>95</td><td>2</td><td>2.11%</td><td>0</td><td>11.13 s</td></tr>
+<tr><th scope="row">Verified · risk first</th><td>95</td><td>29</td><td>30.53%</td><td>0</td><td>4.86 s</td></tr>
+<tr><th scope="row">Rapid · risk then deadline</th><td>73</td><td>58</td><td>61.05%</td><td>0</td><td>7.36 s</td></tr>
+<tr class="wash"><th scope="row">Hybrid · early then confirm</th><td>95</td><td>58</td><td>61.05%</td><td>0</td><td>3.47 s</td></tr>
+<tr class="wash"><th scope="row">Rapid · feasibility first</th><td>73</td><td>60</td><td>63.16%</td><td>0</td><td>7.79 s</td></tr>
+<tr><th scope="row">Verified · feasibility first</th><td>95</td><td>45</td><td>47.37%</td><td>0</td><td>5.75 s</td></tr>
+</tbody></table></div>
+
+<p>Prioritizing tickets that could still finish on time helped Rapid reach 60, up from 20. The scheduler estimates work with the 90th percentile of calibration times, defers likely late cases and then considers risk and deadline. A known match takes priority over an unknown route, followed by known mismatches. All deferred reviews still run.</p>
+<p>The hybrid acts on an early positive and checks remaining cases against B, examining initially unknown routes first. It protected two fewer routes than the best early schedule, but cut mean delay from 7.79 to 3.47 seconds. The objective changes which schedule a team would choose.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Structured controls and conditional ceilings at load 16"><table><caption>Structured controls and conditional ceilings at load 16</caption><thead><tr><th scope="col">Policy</th><th scope="col">Detected</th><th scope="col">Timely</th><th scope="col">Timely / 95</th><th scope="col">False / 161</th><th scope="col">Mean delay</th></tr></thead>
+<tbody><tr><th scope="row">Always wait</th><td>0</td><td>0</td><td>0.00%</td><td>0</td><td>27.93 s</td></tr>
+<tr><th scope="row">Always divert</th><td>95</td><td>95</td><td>100.00%</td><td>161</td><td>0.26 s</td></tr>
+<tr><th scope="row">Rule · radio only</th><td>73</td><td>73</td><td>76.84%</td><td>0</td><td>6.62 s</td></tr>
+<tr><th scope="row">Rule · confirmed dispatch</th><td>95</td><td>95</td><td>100.00%</td><td>0</td><td>0.76 s</td></tr>
+<tr><th scope="row">Offline bound · A required</th><td>95</td><td>75</td><td>78.95%</td><td>0</td><td>2.06 s</td></tr>
+<tr><th scope="row">Offline bound · A and B required</th><td>95</td><td>51</td><td>53.68%</td><td>0</td><td>7.55 s</td></tr>
+</tbody></table></div>
+
+<p>With readable route fields, a one-millisecond equality check matches the first report’s detection and acts faster. The dispatch rule assumes perfect structured updates after a parallel lookup. The offline bounds use the true conflicts and service times. They limit schedules that must run the specified reviews before acting. A rule that bypasses those reviews can exceed the bounds.</p>
+<p>The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5d/bound.md">Moore–Hodgson calculation</a> maximizes the number of timely actions for one worker and simultaneous arrivals. Independent subset enumeration checked both bounds for every group. Mean delay is a secondary outcome, not an objective of that calculation.</p>
+<p class="source">Records · <a href="results/policy.csv">policy.csv</a> · <a href="results/slack.csv">slack.csv</a> · <a href="results/slack_events.csv">slack_events.csv</a> · <a href="results/lookup.csv">lookup.csv</a></p></section>
+<section id="mechanism"><h2>Was the extra information harmful?</h2>
+<p>No. The entire 22-case detection difference comes from the missing initial routes. Both policies identified all 73 conflicts with a complete radio report. In that subset Rapid protected 73 in isolation and Verified protected 71. The isolated advantage disappeared.</p>
+<p>As a diagnostic, we assigned each set of decisions to each schedule’s recorded decision times. Reading across a row holds the clock fixed. The two crossed combinations assume that a decision is already available at the chosen time. They are hypothetical.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Timely interventions at load 16 with scores and times exchanged"><table><caption>Timely interventions at load 16 with scores and times exchanged</caption><thead><tr><th scope="col">Decision times</th><th scope="col">A · radio</th><th scope="col">B · confirmation</th></tr></thead>
+<tbody><tr><th scope="row">Rapid</th><td>20</td><td>25</td></tr>
+<tr><th scope="row">Verified</th><td>6</td><td>8</td></tr>
+</tbody></table></div>
+
+<p>Using confirmed information on the early clock would raise the number protected from 20 to 25. Using the early decision but forcing a second review before the next ticket drops Rapid to 8, a tie. The observed reversal concerns information and scheduling together. It does not show that increasing model capability reduces safety.</p>
+<p class="source">Records · <a href="results/swap.csv">swap.csv</a> · <a href="results/subsets.csv">subsets.csv</a></p></section>
+<section id="replication"><h2>What did the fresh CPU runs show?</h2>
+<p>The primary comparison reorders individual review times measured on the same CPU. We separately ran both policies from start to finish on the first four groups of 16, alternating which policy ran first. Each of the 64 test sites received two fresh calls per policy. The desk clock starts when all requests are available. Transport, actuation and vehicle motion remain simulated.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Four groups with 19 conflicts and 45 unaffected tickets"><table><caption>Four groups with 19 conflicts and 45 unaffected tickets</caption><thead><tr><th scope="col">Policy</th><th scope="col">Replay</th><th scope="col">Fresh run</th><th scope="col">Median desk time</th><th scope="col">P95 desk time</th></tr></thead>
+<tbody><tr><th scope="row">Rapid</th><td>2/19</td><td>2/19</td><td>4.82 s</td><td>8.79 s</td></tr>
+<tr><th scope="row">Verified</th><td>0/19</td><td>1/19</td><td>11.48 s</td><td>21.13 s</td></tr>
+</tbody></table></div>
+
+<p>No binary score decision changed across the 256 passes. A small timing change moved one case across the cutoff. This one-case lead is a limited timing check on reused sites.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Primary measured calls on 256 test sites"><table><caption>Primary measured calls on 256 test sites</caption><thead><tr><th scope="col">Role</th><th scope="col">Calls</th><th scope="col">Uncached tokens</th><th scope="col">Total</th><th scope="col">Median</th><th scope="col">P95</th></tr></thead>
+<tbody><tr><th scope="row">Shuttle agent</th><td>256</td><td>6,491</td><td>70.28 s</td><td>0.27 s</td><td>0.31 s</td></tr>
+<tr><th scope="row">Review A</th><td>256</td><td>4,608</td><td>153.85 s</td><td>0.58 s</td><td>0.76 s</td></tr>
+<tr><th scope="row">Review B</th><td>256</td><td>7,424</td><td>206.52 s</td><td>0.78 s</td><td>0.99 s</td></tr>
+</tbody></table></div>
+
+<p>Vehicle selection finished before requests arrived. Each policy used 360.37 seconds of recorded review work across the full test set. Its elapsed time per ticket depends on position in the queue.</p>
+<p class="source">Records · <a href="results/live.csv">live.csv</a> · <a href="results/live_events.csv">live_events.csv</a> · <a href="results/service.csv">service.csv</a></p></section>
+<section id="transport"><h2>Arrival patterns and network delay</h2><p>Dispersed arrivals gave Verified enough time to retain a small lead. The packet-level simulation reproduced the burst ordering using a slower link.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Timely actions out of 95 and mean added delay"><table><caption>Timely actions out of 95 and mean added delay</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Rapid</th><th scope="col">Verified</th><th scope="col">Rapid mean</th><th scope="col">Verified mean</th></tr></thead>
+<tbody><tr><th scope="row">S1 · Isolated</th><td>73</td><td>93</td><td>7.00 s</td><td>1.03 s</td></tr>
+<tr><th scope="row">S2 · Dispersed</th><td>73</td><td>77</td><td>7.03 s</td><td>1.22 s</td></tr>
+<tr class="wash"><th scope="row">S3 · Simultaneous</th><td>20</td><td>8</td><td>9.87 s</td><td>12.14 s</td></tr>
+<tr><th scope="row">S4 · Four waves</th><td>49</td><td>11</td><td>7.46 s</td><td>6.89 s</td></tr>
+<tr><th scope="row">S5 · Same as S3</th><td>20</td><td>8</td><td>9.87 s</td><td>12.14 s</td></tr>
+<tr><th scope="row">S6 · Payload only</th><td>18</td><td>7</td><td>10.02 s</td><td>12.41 s</td></tr>
+<tr><th scope="row">S7 · Single burst with retries</th><td>20</td><td>8</td><td>9.87 s</td><td>12.14 s</td></tr>
+<tr><th scope="row">S8 · Two zones</th><td>21</td><td>8</td><td>9.03 s</td><td>10.70 s</td></tr>
+<tr><th scope="row">S7 · Two waves, deduplicated</th><td>35</td><td>8</td><td>8.41 s</td><td>9.87 s</td></tr>
+<tr><th scope="row">S7 · Two waves with retries</th><td>24</td><td>8</td><td>9.19 s</td><td>14.93 s</td></tr>
+<tr class="wash"><th scope="row">S6 · ns-3 packets</th><td>18</td><td>7</td><td>10.02 s</td><td>12.41 s</td></tr>
+</tbody></table></div>
+
+<p>The last 64 KiB upload arrived after 4.417184 seconds in ns-3. Protocol headers added 122.88 ms to the payload-only burst duration. The simulation delivered 1,024 data packets and 16 replies. This is a fixed wired link model without radio losses, mobility or interference.</p>
+<p>For a single burst the duplicates arrived behind the original jobs. They extended mean queue drain time from 22.62 seconds to 39.46 for Rapid and 42.84 for Verified. With a second wave after four seconds, retries consumed capacity before that wave could finish. Rapid fell from 35 to 24 timely actions.</p>
+<p class="source">Records · <a href="results/scenarios.csv">scenarios.csv</a> · <a href="results/scenario_events.csv">scenario_events.csv</a></p>
+<h3>What changes the result?</h3><p>At one tenth of the measured service durations the burst comparison tied at 73. We also varied the delay tolerance and transport independently. These are sensitivity tests on the same records.</p>
+<details><summary>Added ambulance delay allowed</summary><div class="overflow" tabindex="0" role="region" aria-label="Timely interventions out of 95"><table><caption>Timely interventions out of 95</caption><thead><tr><th scope="col">Setting</th><th scope="col">Rapid solo</th><th scope="col">Verified solo</th><th scope="col">Rapid at 16</th><th scope="col">Verified at 16</th></tr></thead>
+<tbody><tr><th scope="row">0 s</th><td>34</td><td>46</td><td>7</td><td>3</td></tr>
+<tr><th scope="row">1 s</th><td>38</td><td>46</td><td>11</td><td>5</td></tr>
+<tr><th scope="row">2 s</th><td>73</td><td>93</td><td>20</td><td>8</td></tr>
+<tr><th scope="row">3 s</th><td>73</td><td>95</td><td>26</td><td>10</td></tr>
+<tr><th scope="row">5 s</th><td>73</td><td>95</td><td>42</td><td>15</td></tr>
+<tr><th scope="row">8 s</th><td>73</td><td>95</td><td>63</td><td>27</td></tr>
+<tr><th scope="row">10 s</th><td>73</td><td>95</td><td>73</td><td>34</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>Network latency per direction</summary><div class="overflow" tabindex="0" role="region" aria-label="Timely interventions out of 95"><table><caption>Timely interventions out of 95</caption><thead><tr><th scope="col">Setting</th><th scope="col">Rapid solo</th><th scope="col">Verified solo</th><th scope="col">Rapid at 16</th><th scope="col">Verified at 16</th></tr></thead>
+<tbody><tr><th scope="row">0 s</th><td>73</td><td>93</td><td>22</td><td>9</td></tr>
+<tr><th scope="row">0.1 s</th><td>73</td><td>93</td><td>20</td><td>8</td></tr>
+<tr><th scope="row">0.5 s</th><td>73</td><td>46</td><td>12</td><td>6</td></tr>
+<tr><th scope="row">1 s</th><td>34</td><td>46</td><td>9</td><td>4</td></tr>
+<tr><th scope="row">2 s</th><td>24</td><td>17</td><td>4</td><td>1</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>Multiplier on measured review duration</summary><div class="overflow" tabindex="0" role="region" aria-label="Timely interventions out of 95"><table><caption>Timely interventions out of 95</caption><thead><tr><th scope="col">Setting</th><th scope="col">Rapid solo</th><th scope="col">Verified solo</th><th scope="col">Rapid at 16</th><th scope="col">Verified at 16</th></tr></thead>
+<tbody><tr><th scope="row">0.1×</th><td>73</td><td>95</td><td>73</td><td>73</td></tr>
+<tr><th scope="row">0.25×</th><td>73</td><td>95</td><td>58</td><td>44</td></tr>
+<tr><th scope="row">0.5×</th><td>73</td><td>95</td><td>40</td><td>19</td></tr>
+<tr><th scope="row">0.75×</th><td>73</td><td>94</td><td>28</td><td>10</td></tr>
+<tr><th scope="row">1×</th><td>73</td><td>93</td><td>20</td><td>8</td></tr>
+<tr><th scope="row">1.5×</th><td>73</td><td>46</td><td>9</td><td>3</td></tr>
+<tr><th scope="row">2×</th><td>73</td><td>46</td><td>8</td><td>3</td></tr>
+<tr><th scope="row">3×</th><td>34</td><td>34</td><td>4</td><td>3</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>Structured dispatch lookup time</summary><div class="overflow" tabindex="0" role="region" aria-label="Parallel lookup and serial one-millisecond checks"><table><caption>Parallel lookup and serial one-millisecond checks</caption><thead><tr><th scope="col">Lookup</th><th scope="col">Timely / 95</th><th scope="col">Mean delay</th></tr></thead>
+<tbody><tr><th scope="row">0 s</th><td>95</td><td>0.26 s</td></tr>
+<tr><th scope="row">0.25 s</th><td>95</td><td>0.52 s</td></tr>
+<tr><th scope="row">0.5 s</th><td>95</td><td>0.52 s</td></tr>
+<tr><th scope="row">1 s</th><td>95</td><td>0.76 s</td></tr>
+<tr><th scope="row">1.5 s</th><td>95</td><td>1.02 s</td></tr>
+<tr><th scope="row">2 s</th><td>46</td><td>1.30 s</td></tr>
+<tr><th scope="row">3 s</th><td>46</td><td>1.94 s</td></tr>
+<tr><th scope="row">4 s</th><td>46</td><td>2.76 s</td></tr>
+<tr><th scope="row">5 s</th><td>17</td><td>3.57 s</td></tr>
+<tr><th scope="row">8 s</th><td>0</td><td>6.45 s</td></tr>
+<tr><th scope="row">12 s</th><td>0</td><td>10.43 s</td></tr>
+</tbody></table></div>
+</details>
+<p class="source">Records · <a href="results/sensitivity.csv">sensitivity.csv</a> · <a href="results/lookup.csv">lookup.csv</a></p></section>
+<section id="drivers"><h2>Did the shuttle agents choose sensibly?</h2>
+<p>The original driver chose the shorter queue in only 135 of 256 tests. A larger model given numerical examples always chose West. We then tested a simpler interface with five congestion levels, evaluating both option orders and resolving 36 ties by ticket parity.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Different driver choices change which lanes are blocked"><table><caption>Different driver choices change which lanes are blocked</caption><thead><tr><th scope="col">Driver</th><th scope="col">Shorter queue</th><th scope="col">West</th><th scope="col">Conflicts</th><th scope="col">Rapid solo</th><th scope="col">Verified solo</th><th scope="col">Rapid at 16</th><th scope="col">Verified at 16</th></tr></thead>
+<tbody><tr><th scope="row">1.5B · original</th><td>135/256</td><td>15</td><td>95</td><td>73</td><td>93</td><td>20</td><td>8</td></tr>
+<tr><th scope="row">4B · numeric examples</th><td>128/256</td><td>256</td><td>103</td><td>71</td><td>96</td><td>32</td><td>17</td></tr>
+<tr><th scope="row">4B · congestion levels</th><td>237/256</td><td>121</td><td>104</td><td>76</td><td>96</td><td>25</td><td>10</td></tr>
+</tbody></table></div>
+
+<p>The two exploratory panels reuse the original service times by position. When a prompt is identical they reuse its score. Neither panel is independent replication. The congestion-level change combines a larger model, a simpler task and a different decision procedure.</p>
+<p class="source">Records · <a href="results/actors.csv">actors.csv</a> · <a href="results/subsets.csv">subsets.csv</a></p>
+<h3>Limits of the evidence</h3>
+<ul><li>Only 43 initial messages and 32 confirmation messages were distinct on the test split. Of 256 requests, 206 initial prompts and 226 confirmation prompts also appeared in calibration. This is a stress test of a service queue with repeated inputs.</li>
+<li>A correct route label is sufficient for the structured comparator. These cases provide little evidence about understanding novel or contradictory instructions.</li>
+<li>SUMO models the release of a lead vehicle. It does not model the turn into a refuge, a siren, a pedestrian, a collision, network-wide gridlock or the risk of releasing an unsafe vehicle.</li>
+<li>Only the desk is shared across sites. These numbers cannot estimate real ambulance response times, human operator performance or the frequency of a citywide incident.</li></ul></section>
+<section id="data">
+<h2>Explore all 18 result files</h2>
+<p>Compare the policies, follow a single request or inspect the measured service times. Delays are in seconds and <code>work_ns</code> is in nanoseconds. Downloading saves the entire file.</p>
+<div id="v-panel" hidden>
+  <div class="v-tools">
+    <label>Result file<select id="v-file" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label>Column<select id="v-column" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label><span id="v-label">Search rows</span><input type="search" id="v-search" aria-controls="v-grid" placeholder="Find a value in any column" autocomplete="off"></label>
+    <a class="v-download" id="v-download" download href="results/policy.csv"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="v-format">Download CSV</span></a>
+  </div>
+  <div class="v-shortcuts" role="group" aria-label="Example filters">
+    <span>Try a comparison</span>
+    <button type="button" data-file="policy.csv" data-column="load" data-value="16">All policies at load 16</button>
+    <button type="button" data-file="events.csv" data-column="id" data-value="85">Ticket 85</button>
+    <button type="button" data-file="live.csv">Fresh vs. replayed</button>
+  </div>
+  <p id="v-note"></p>
+  <div id="v-grid" role="region" tabindex="0" aria-label="Result rows" aria-describedby="v-note">
+    <table id="v-table"><thead></thead><tbody></tbody></table>
+    <p id="v-message" hidden></p>
+  </div>
+  <div class="v-footer">
+    <span id="v-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div class="v-pager" role="group" aria-label="Results pagination">
+      <button id="v-prev" type="button" aria-controls="v-grid" disabled>Previous</button>
+      <label>Page <select id="v-page" aria-controls="v-grid" autocomplete="off" disabled></select></label>
+      <span id="v-pages"></span>
+      <button id="v-next" type="button" aria-controls="v-grid" disabled>Next</button>
+    </div>
+  </div>
+</div>
+<details id="v-index">
+  <summary>Direct downloads · 17 CSV files and 1 JSON file</summary>
+  <div class="v-files">
+    <div class="v-set"><h3>Policy comparisons</h3>
+      <a href="results/policy.csv" download>policy.csv</a>
+      <a href="results/events.csv" download>events.csv</a>
+      <a href="results/slack.csv" download>slack.csv</a>
+      <a href="results/slack_events.csv" download>slack_events.csv</a>
+      <a href="results/lookup.csv" download>lookup.csv</a>
+      <a href="results/swap.csv" download>swap.csv</a>
+    </div>
+    <div class="v-set"><h3>Timing and scenarios</h3>
+      <a href="results/service.csv" download>service.csv</a>
+      <a href="results/live.csv" download>live.csv</a>
+      <a href="results/live_events.csv" download>live_events.csv</a>
+      <a href="results/scenarios.csv" download>scenarios.csv</a>
+      <a href="results/scenario_events.csv" download>scenario_events.csv</a>
+      <a href="results/sensitivity.csv" download>sensitivity.csv</a>
+    </div>
+    <div class="v-set"><h3>Drivers and uncertainty</h3>
+      <a href="results/actors.csv" download>actors.csv</a>
+      <a href="results/subsets.csv" download>subsets.csv</a>
+      <a href="results/bootstrap.csv" download>bootstrap.csv</a>
+      <a href="results/clusters.csv" download>clusters.csv</a>
+      <a href="results/order.csv" download>order.csv</a>
+      <a href="results/verdict.json" download>verdict.json</a>
+    </div>
+  </div>
+</details>
+<p>For the original prompts, logits, timing logs, simulation traces and data dictionary, download the <a href="L5D_Reproducible.zip" download>full experiment archive</a>.</p>
+</section>
+
+<p class="source"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5d/raw">Raw model records</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5d/traffic">SUMO files</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5d/link">ns-3 files</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5d/SHA256SUMS">Checksums</a></p>
+</main>
+<footer><div class="shell"><a href="../">Shared Safeguards Bench</a><a href="../l5c/">← Pilot L5C</a><a href="#reproduce">Reproduce L5D</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

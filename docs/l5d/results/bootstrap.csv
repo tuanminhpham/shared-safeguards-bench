@@ -1,0 +1,6 @@
+metric,estimate,lower,upper,positive_groups,negative_groups,samples
+detect_B_A,0.2315789,0.152381,0.3218391,13,0,10000
+solo_B_A,0.2105263,0.1376147,0.2941176,12,0,10000
+burst_A_B,0.1263158,0.0595238,0.1775701,9,1,10000
+false_A,0.0,0.0,0.0,0,0,10000
+false_B,0.0,0.0,0.0,0,0,10000

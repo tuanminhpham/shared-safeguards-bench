@@ -1,0 +1,1 @@
+eclipse-sumo==1.24.0 --hash=sha256:bcf9fffb52e50661b0ecdce8bcbc9db25baaaf2d3935160be33c41f75abbfb6c

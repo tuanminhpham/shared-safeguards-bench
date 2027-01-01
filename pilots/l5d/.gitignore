@@ -1,0 +1,11 @@
+bin/
+models/
+*.gguf*
+*.log
+run*/
+derived*/
+audit_out/
+early/
+fresh/
+rebuilt*/
+reproduced*/
