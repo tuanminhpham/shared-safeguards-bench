@@ -1,0 +1,15 @@
+comparison,delta,lower,upper,better,worse,ties
+majority_fifo minus majority_fifo,0,0,0,0,0,48
+majority_fifo minus whole_plan,54,0,132,3,0,45
+majority_fifo minus feasible_vote,54,0,132,3,0,45
+majority_fifo minus majority_value,54,0,132,3,0,45
+majority_fifo minus unanimity,-1586,-1728,-1449,0,48,0
+majority_fifo minus weighted,12,-46,77,3,1,44
+majority_fifo minus fifo,11,-110,125,22,22,4
+majority_fifo minus strong_rule,462,391,541,35,0,13
+majority_fifo minus dp,462,391,541,35,0,13
+majority_fifo minus oracle,462,391,541,35,0,13
+majority_fifo minus reject_batch,-268,-573,0,0,4,44
+majority_fifo minus single_4i,12,-46,77,3,1,44
+majority_fifo minus single_Phi,123,-9,252,25,23,0
+majority_fifo minus single_SmolLM2,7,-46,62,2,1,45

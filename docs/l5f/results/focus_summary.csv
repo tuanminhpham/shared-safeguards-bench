@@ -1,0 +1,4 @@
+model,role,raw,focus,rotated,same_site,both_correct
+4i,warning,13,48,46,46,46
+Phi,evacuation,19,48,48,48,48
+SmolLM2,medical,16,18,15,4,1

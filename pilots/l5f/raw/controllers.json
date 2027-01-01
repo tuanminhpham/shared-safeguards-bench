@@ -1,0 +1,7 @@
+{
+  "clock": "perf_counter_ns",
+  "cpu": 8,
+  "order_seed": 601704,
+  "python": "3.12.16",
+  "repeats": 101
+}

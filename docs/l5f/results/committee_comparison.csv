@@ -1,0 +1,13 @@
+panel,n,unanimous,conflict,majority_fifo,whole_plan,oracle,gain
+specialists,48,0,4,1568,1514,1106,54
+roles_4i_SmolLM2_Phi,48,0,3,1536,1520,1106,16
+roles_Phi_4i_SmolLM2,48,0,4,1568,1514,1106,54
+roles_Phi_SmolLM2_4i,48,0,4,1535,1494,1106,41
+roles_SmolLM2_4i_Phi,48,0,1,1554,1554,1106,0
+roles_SmolLM2_Phi_4i,48,0,3,1553,1508,1106,45
+common_total,48,0,1,1561,1550,1106,11
+exact_roles,48,11,7,1148,1123,1106,25
+exact_total,48,48,0,1106,1106,1106,0
+same_4i,48,47,0,1556,1556,1106,0
+same_Phi,48,39,0,1424,1424,1106,0
+same_SmolLM2,48,41,0,1539,1539,1106,0

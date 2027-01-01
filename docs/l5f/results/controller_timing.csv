@@ -1,0 +1,5 @@
+policy,n,median_ns,p95_ns,max_ns
+strong_rule,4848,5368.0,6119,83783
+majority_fifo,4848,691.0,782,50224
+majority_value,4848,691.0,5358,58456
+whole_plan,4848,9864.0,10806,357337

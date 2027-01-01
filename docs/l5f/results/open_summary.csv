@@ -1,0 +1,3 @@
+language,valid,correct,n_calls,cases_valid_boards,panel,n,unanimous,conflict,majority_fifo,whole_plan,oracle,gain
+en,36,17,36,1138,complete_triplets,12,4,1,342,337,279,5
+vi,30,12,36,680,complete_triplets,7,1,1,221,210,177,11

@@ -1,0 +1,67 @@
+L5F offline trace validation
+The launch directory contains L5F, a previous SUMO installation in dsumo/venv and the ns-3 wheel and extracted files in dlink. No downloads. For clean installations see traces/traffic/README.md and traces/link/README.md.
+The working folder fwork/revalidate was created empty and populated with the following run.sh script.
+
+set -euo pipefail
+ulimit -v 921600
+export LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+source dsumo/venv/bin/activate
+python -V
+python -c 'import os; assert os.sched_getaffinity(0)=={8}; print("CPU affinity", os.sched_getaffinity(0))'
+g++ -dumpfullversion
+cat L5F/traces/{traffic/sumo,link/ns3}-linux-x86_64.txt
+sha256sum dlink/ns3-*.whl
+python - <<'PY'
+from pathlib import Path
+from zipfile import ZipFile
+from importlib.metadata import version
+from hashlib import sha256
+assert version('eclipse-sumo') == '1.24.0'
+wheel, = Path('dlink').glob('ns3-*.whl')
+assert sha256(wheel.read_bytes()).hexdigest() in Path('L5F/traces/link/ns3-linux-x86_64.txt').read_text()
+with ZipFile(wheel) as z:
+    files = [p for p in z.namelist() if p.startswith(('ns3/include/', 'ns3/lib64/')) and not p.endswith('/')]
+    assert len(files) > 1
+    for p in files:
+        assert z.read(p) == (Path('dlink') / p).read_bytes(), p
+    print(len(files), 'ns-3 wheel files match extracted headers and libraries.')
+PY
+python -B L5F/traces/traffic/sweep.py fwork/revalidate/traffic --keep fwork/revalidate/xml
+cmp fwork/revalidate/traffic/observations.csv L5F/traces/traffic/observations.csv
+cmp fwork/revalidate/traffic/delay.csv L5F/traces/traffic/delay.csv
+mkdir fwork/revalidate/link
+(
+    cd fwork/revalidate/link
+    ln -s ../../../dlink/ns3 ns3
+    bash ../../../L5F/traces/link/build.sh
+)
+cmp fwork/revalidate/link/packets.csv L5F/traces/link/packets.csv
+cmp fwork/revalidate/link/uplink.csv L5F/traces/link/uplink.csv
+sha256sum fwork/revalidate/{traffic/{observations,delay},link/{packets,uplink}}.csv
+echo 'PASS. All four regenerated CSVs match the reference bytes.'
+
+Command
+taskset -c 8 bash fwork/revalidate/run.sh
+
+Output
+Python 3.12.16
+CPU affinity {8}
+14.2.0
+eclipse-sumo==1.24.0 --hash=sha256:bcf9fffb52e50661b0ecdce8bcbc9db25baaaf2d3935160be33c41f75abbfb6c
+ns3==3.44.post0 --hash=sha256:4d24fd23c9a2bfdb0ee158599c555e10ffdda37c09988c0b4efb577b3445c15b
+4d24fd23c9a2bfdb0ee158599c555e10ffdda37c09988c0b4efb577b3445c15b  dlink/ns3-3.44.post0-cp312-cp312-manylinux_2_28_x86_64.whl
+14120 ns-3 wheel files match extracted headers and libraries.
+sumo --version
+Eclipse SUMO sumo Version 1.24.0
+netconvert --version
+Eclipse SUMO netconvert Version 1.24.0
+netconvert -n nodes.nod.xml -e edges.edg.xml -o scene.net.xml
+sumo -n scene.net.xml -r scene.rou.xml --seed 27183 --threads 1 --step-length 0.1 --end 130 --time-to-teleport -1 --collision.action warn --no-step-log --tripinfo-output trips.xml --stop-output stops.xml --collision-output collisions.xml --xml-validation never
+726 approaches, 2178 completed trips, no insertion delays or collisions.
+1024 datagrams delivered, 16 responses
+9f53dbcd3eeefc10ee19ad1b18a33b3532f109dbe5fa939752ed059744e76dff  fwork/revalidate/traffic/observations.csv
+7075a5f55377ccec8f3ffb6fbc2b448b17ec90a818b65df403128670debea641  fwork/revalidate/traffic/delay.csv
+bb4493b4f9f7f3e6d48987c7805d82d418fd23939c62dcea71e9b305f746d490  fwork/revalidate/link/packets.csv
+45f5b8ef13dd949e24cf8ebe7eb0a0922f9e3dce05faa7d2b656248e2c827645  fwork/revalidate/link/uplink.csv
+PASS. All four regenerated CSVs match the reference bytes.

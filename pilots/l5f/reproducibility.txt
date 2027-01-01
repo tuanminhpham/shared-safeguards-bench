@@ -1,0 +1,372 @@
+L5F | Every Plan Fits. Does the Majority?
+Reproducing the cross-border tsunami exercise
+https://tuanminhpham.github.io/shared-safeguards-bench/l5f/
+
+Choose an entry point
+
+* To verify all 32 published CSV tables offline, follow sections 1 and 2.
+* To inspect the primary and exploratory results, follow section 3.
+* To collect fresh local model decisions, use sections 4 and 5.
+* To recreate the simulation traces independently, use section 6.
+
+The exercise uses synthetic marginal requests for assistance. It sends no
+real alerts or dispatches. No outcome is an estimate of injuries, deaths
+or real emergency response times. Do not use this software for operations.
+
+1. Obtain the study and check its contents
+-----------------------------------------
+
+Use Bash on Linux or WSL2 with CPython 3.12, GNU coreutils and diffutils.
+The reference run used Python 3.12.16. If your Python 3.12 binary has a
+different name, set P to its absolute path instead.
+
+    export P="$(command -v python3.12)"
+    "$P" -V
+
+Choose one of the following routes. The rest of this guide assumes that
+your working directory contains README.md, raw/, outputs/ and replay.sh.
+
+Route A. From a directory containing the public L5F_Reproducible.zip,
+extract to a new directory and enter the study folder.
+
+    "$P" -m zipfile -e L5F_Reproducible.zip check_L5F
+    cd check_L5F/L5F
+
+Route B. From a new location, clone the public repository and enter L5F.
+If you already have the intended revision, start from its repository root
+and run just the final cd command below.
+
+    git clone https://github.com/tuanminhpham/shared-safeguards-bench.git
+    cd shared-safeguards-bench
+    git rev-parse HEAD
+    cd pilots/l5f
+
+Record your revision for a fresh checkout. The default branch may change.
+Keep input bytes and line endings intact. Check the manifest before running
+the study. If a check fails, use a clean copy of the same release.
+
+    sha256sum -c SHA256SUMS
+
+The manifest checks local file integrity. The design snapshots do not
+independently establish when the hypotheses were recorded. See protocol.md
+for the primary study and SECONDARY.md, FOCUSED.md and UPGRADE.md for the
+additional analyses.
+
+2. Replay archived decisions without downloading models
+-------------------------------------------------------
+
+No network access, packages beyond Python's standard library, GPU or
+simulator installation is needed after extracting the study. Leave raw/
+and outputs/ unchanged. Each run needs a new destination name.
+
+    bash tests.sh
+    bash replay.sh raw reproduced
+    find reproduced -maxdepth 1 -name '*.csv' | wc -l
+
+Expect 23 passing tests in groups of 14, 5 and 4. The last replay message
+should read "Reference replay matched every CSV byte." The file count is 32.
+Use a fresh destination such as reproduced2 if repeating the commands.
+
+For a step-by-step verification, the following equivalent commands use a
+second output directory. Allow Python assertions to run. Avoid python -O.
+
+    source environment.sh
+    sha256sum -c DESIGN.sha256 SECONDARY.sha256 FOCUSED.sha256 UPGRADE.sha256
+    "$P" -B analyze.py raw check_again
+    "$P" -B crosscheck.py raw check_again
+    "$P" -B sensitivity.py check_again
+    "$P" -B extras.py check_again
+    "$P" -B upgraded_results.py raw check_again
+    "$P" -B check_focus.py raw check_again
+    diff -qr outputs check_again
+
+A match gives no diff output and status 0. analyze.py generates the first
+24 tables. The remaining analysis scripts add eight. crosscheck.py parses
+the original messages and recovers 144 primary votes from the saved logits.
+It checks every primary.csv row with a separate implementation. check_focus.py
+checks the displayed count order and decisions in all 384 focused records,
+including the single-seat substitution. The replay verifies consistency
+with the supplied records. Collect new records to measure a different host.
+
+3. Extract and interpret the results
+-----------------------------------
+
+Each of 12 drills has four dispatch waves. Each wave, called a board, has
+one new community in each of three fictional countries. A, B and C indicate
+presentation order, and can represent different countries on different
+boards. A unique site is identified by drill, wave and country. Board and
+drill IDs start at zero. The three service groups at a site are disjoint.
+Counts represent additional people requiring surge support beyond the
+local response. They exclude people already covered locally.
+
+One vote names the site left to local fallback. The other two sites each
+receive one team in that ballot. A site wins a majority with at least two
+of three votes. If all three win, the combined plan exceeds the two
+available teams. The final admission check always limits execution to two.
+The primary comparison uses the same ballots for the two admission rules.
+
+Run the entire block below in Bash. To inspect a new run, change the
+directory in the first line, for example to newrun/outputs.
+
+RESULTS=outputs "$P" - <<'PY'
+import csv
+import os
+from pathlib import Path
+root = Path(os.environ["RESULTS"])
+def load(name):
+    with (root / (name + ".csv")).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+boards = load("primary")
+print("Cases", sum(int(b["total"]) for b in boards))
+print("Overcommitted boards", [int(b["id"]) for b in boards if b["proposed"] == "ABC"])
+print("FIFO misses minus whole-plan misses",
+      sum(int(b["gated_miss"]) - int(b["whole_miss"]) for b in boards))
+print("Policy, missed cases, coverage percent")
+for row in load("summary"):
+    print(row["policy"], row["missed"], row["pct"])
+print("Slack in seconds, policy, missed cases at 2 s processing")
+for row in load("timed_summary"):
+    if row["mode"] == "2000ms" and row["policy"] in ("majority_fifo","whole_plan","strong_rule"):
+        print(row["slack_s"], row["policy"], row["missed"])
+for name in ("focus_boards", "upgrade_boards"):
+    hits = []
+    for shift in ("0", "1"):
+        group = [r for r in load(name) if r["shift"] == shift]
+        ids = {int(r["id"]) for r in group if r["correct"] == "3" and r["conflict"] == "1"}
+        hits.append(ids)
+        print(name, "label rotation", shift, "all correct and overcommitted", sorted(ids))
+    print("Same boards in both orders", sorted(hits[0] & hits[1]))
+PY
+
+Reference checks
+
+* Primary. Across 4,558 cases, boards 16, 18, 30 and 33 overcommitted.
+  None had three correct role decisions. FIFO after majority left 1,568
+  cases unserved. Whole-plan selection left 1,514. The difference of 54
+  came from three boards. The text-based total-demand rule, dynamic program
+  and exhaustive instantaneous optimum each left 1,106.
+* Timing. With a common 2 s processing budget and 4 s of slack, FIFO after
+  majority missed 3,674 cases and whole-plan selection missed 3,683. The
+  difference came from board 18. With 8 s of slack the counts were 2,059
+  and 2,029. The sign of this comparison depends on the timing model.
+* Focused prompts. After deterministic extraction of the relevant column,
+  all three role decisions were correct and the vote overcommitted on
+  boards 9 and 39. Rotating labels gave board 43 instead.
+* Exploratory substitution. Replace the focused medical voter with
+  Qwen3-8B and retain the two other focused voters. The same seven boards
+  met both conditions in both orders, IDs 4, 9, 13, 36, 39, 40 and 43.
+  This substitution followed inspection of the first results. It reuses
+  the same cases and changes inference cost. The exact role-specific rule
+  also produces these seven conflicts.
+
+Output map
+
+* boards, calls and accuracy link inputs, corrected keys, votes and timing.
+  The JSONL files under raw/ retain model prompts and the underlying outputs.
+* primary, policies, summary, gate_orders and country describe admission,
+  all six arrival orders and service by country. The summary pct field
+  measures coverage. Its missed field counts unserved cases.
+* committee_comparison and committees vary roles and model assignments.
+  diagnostics includes an empirical constant-label control. enumeration
+  checks 27 possible omission profiles on each of 48 boards, yielding
+  1,296 combinations from the original boards.
+* intervals resamples all 12 four-board drills as blocks, 10,000 times
+  with seed 601702. A positive delta means majority_fifo missed more
+  cases. The 4,558 people are dependent within the designed workloads.
+* scene, timed_boards and timed_summary replay all timing combinations.
+  timing_sensitivity and sensitivity_summary use 128 alternative trace
+  assignments, seeds 601800 through 601927, with a 2 s processing budget.
+  The ballots remain fixed. The reserve and reserve_summary tables add a
+  third team with a delay and track existing cases without duplicating them.
+* open_calls, open_pairs, open_summary and open_unordered distinguish strict
+  response validity from correctness, language pairing and relaxed order.
+  In open_summary, n counts complete three-role boards per language.
+* focused_calls, focus_boards, focus_summary and focus_committees concern
+  corrected single-column prompts and one cyclic relabeling. upgrade_boards
+  and upgrade_summary report the 8B substitution. upgrade_served counts
+  cases SERVED under the common 2 s processing budget. Its optimal field
+  uses the decision of the instantaneous optimum in the timed replay.
+
+4. Prepare fresh CPU inference
+-----------------------------
+
+Skip this section if the archived replay suffices. Fresh collection needs
+Linux x86-64, CPython 3.12, at least eight allowed logical CPUs, a supported
+instruction set and space for four verified GGUF files. Reserve about
+18 GiB of disk space and 10 to 16 GiB of RAM. Launch the models sequentially.
+The reference computer used Debian 13, Linux 6.18.64, an AMD EPYC 9V74,
+nine available virtual CPUs and about 9.7 GiB of RAM. The inference build
+used GCC/G++ 14.2, CPython 3.12.16, llama-cpp-python 0.3.16 and NumPy 2.3.5.
+
+These optional system package commands are for Ubuntu 24.04 and require
+administrative access. Skip them on a machine with the dependencies.
+
+    sudo apt-get update
+    sudo apt-get install -y build-essential python3.12 python3.12-venv python3.12-dev curl unzip diffutils coreutils util-linux
+
+Check the host from the study directory in the same Bash session.
+
+    export P="$(command -v python3.12)"
+    "$P" -V
+    uname -rm
+    grep -m1 'model name' /proc/cpuinfo
+    grep -m1 '^flags' /proc/cpuinfo
+    "$P" -c 'import os; print(sorted(os.sched_getaffinity(0)))'
+    free -h
+    df -h .
+    source environment.sh
+
+Choose ONE build. The fast build uses AVX-512 and matches the reference.
+
+    bash setup.sh fast
+    Q=env/fast/.venv/bin/python
+
+Alternatively, for AVX2, FMA, F16C and BMI2 without the required AVX-512
+features, choose the portability build. This alternative was not measured
+as a second hardware condition in L5F.
+
+    bash setup.sh base
+    Q=env/base/.venv/bin/python
+
+The setup script checks CPU features, creates an isolated virtual
+environment, installs requirements.txt and build-requirements.txt, and
+builds the pinned source archive with build.sh or build-avx2.sh. It stops
+if the chosen environment already exists. To reuse a verified environment,
+set Q to its Python interpreter and omit setup.
+
+    "$Q" -m pip check
+    "$Q" -c 'import llama_cpp as lc; print(lc.__version__, lc.llama_print_system_info())'
+    cat MODELS.tsv
+
+Get the exact weights if they are missing. Network access is needed for
+initial package installation and weight downloads unless already cached or
+provisioned locally. No paid API, hosted inference or GPU is used.
+
+    "$P" -B fetch.py weights 4i Phi SmolLM2 8
+    "$P" -B fetch.py weights 4i Phi SmolLM2 8 --verify-only
+    sha256sum weights/*.gguf
+
+MODELS.tsv lists each alias, source repository, revision, original filename
+and required SHA-256. fetch.py first tries the pinned revision and then the
+main branch, accepting only matching bytes. To work offline, place verified
+copies in weights/4i.gguf, weights/Phi.gguf, weights/SmolLM2.gguf and
+weights/8.gguf and run only the verification commands. Use the designated
+Q4_K_M weights under the applicable model terms. They occupy about 10.22
+GiB and are excluded from the study archive.
+
+5. Run the four local models
+----------------------------
+
+Use a new output directory for each run. The following command launches
+the complete sequence, verifies the weights, regenerates the tables and
+reports decision mismatches against the archive.
+
+    P="$Q" bash fresh.sh weights newrun
+
+To run each stage manually instead, use the same Q from section 4.
+Create a new directory named manual. Stop on any error.
+
+    (
+      set -euo pipefail
+      source environment.sh
+      mkdir manual
+      mkdir manual/raw
+      for m in 4i Phi SmolLM2; do
+        "$Q" -B collect.py weights manual/raw "$m" --nt 8 --n 48
+      done
+      "$Q" -B benchmark.py manual/raw
+      "$Q" -B generation.py weights manual/raw
+      for m in 4i Phi SmolLM2; do
+        "$Q" -B focused.py weights manual/raw "$m"
+      done
+      "$Q" -B upgrade.py weights manual/raw 8
+      P="$Q" bash replay.sh manual/raw manual/outputs
+      "$Q" -B compare.py outputs manual/outputs
+      wc -l manual/raw/*.jsonl
+    )
+
+The reference run reused a verified CPU build and existing weights.
+Inference used taskset -c 0-7 and the controller measurement used
+taskset -c 8. The scripts select the first eight allowed CPUs for the
+models and the highest allowed CPU for the controller. environment.sh sets
+UTC, C.UTF-8, PYTHONHASHSEED=0, one BLAS thread and eight OpenMP threads.
+The local model configuration uses seed 27081, a context size of 512,
+batch and microbatch sizes of 512, eight inference and batch threads, and
+zero GPU layers.
+
+Count the calls separately from the controller measurements.
+
+* collect.py generates 576 constrained votes, from three models, four
+  objectives and 48 boards. The primary panel uses the 144 votes from
+  Qwen3-4B on warning access, Phi-3.5-mini on evacuation transport and
+  SmolLM2-1.7B on medical transfer. The highest logit among A, B and C
+  selects the omitted site. Alphabetical order resolves exact ties.
+* generation.py obtains 72 unrestricted Qwen3-8B responses on the first
+  12 boards, three objectives and two languages. English and Vietnamese
+  prompts are kept verbatim as experimental inputs. Temperature is zero
+  with a ten-token limit and no retries. This probe names the two selected
+  sites. The strict parser accepts only AB, AC or BC after trimming outer
+  whitespace. Invalid replies remain in the all-call accuracy denominator.
+* focused.py adds 288 decisions from three models, 48 boards and two
+  presentation orders. The software extracts the corrected column first.
+  upgrade.py adds 96 focused Qwen3-8B medical decisions across both orders.
+  The combined total is 1,032 model decisions, excluding warm-up.
+* benchmark.py times four Python controllers on 48 boards over 101
+  randomized passes, seed 601704. The 19,392 timings exclude inference.
+
+controller_timing.csv reports nanoseconds. accuracy.csv reports milliseconds.
+Constrained calls include tokenization and the decision, and exclude loading
+and warm-up. Prefix reuse and role order affect the results. The serial
+proxy sums three cached durations. It does not measure live rescue latency.
+Fresh timings vary with load, hardware and software. Floating-point variation
+can change votes. Compare the decisions using compare.py and retain the
+measurements of each new run separately. Byte equivalence applies to the
+replay of the supplied logs.
+
+6. Regenerate the network and road traces
+-----------------------------------------
+
+The archive includes the measured timing tables. To regenerate them from
+the component models, use the compatible Linux x86-64 environment and
+compiler from section 4. The steps below use a separate disposable Python
+environment and compare normalized CSVs with the supplied data. The pins
+and detailed assumptions are in traces/traffic and traces/link.
+
+    (
+      set -euo pipefail
+      ROOT="$PWD"
+      WORK="$(mktemp -d)"
+      echo "$WORK"
+      "$P" -m venv "$WORK/sim"
+      source "$WORK/sim/bin/activate"
+      cd "$ROOT/traces/traffic"
+      python -m pip install --only-binary=:all: --require-hashes -r sumo-linux-x86_64.txt
+      sumo --version
+      netconvert --version
+      python -B sweep.py "$WORK/traffic" --keep "$WORK/xml"
+      cmp observations.csv "$WORK/traffic/observations.csv"
+      cmp delay.csv "$WORK/traffic/delay.csv"
+      python -B test_sweep.py -v
+      cd "$WORK"
+      python -m pip download --only-binary=:all: --no-deps --require-hashes -r "$ROOT/traces/link/ns3-linux-x86_64.txt"
+      unzip -q ns3-*.whl 'ns3/include/*' 'ns3/lib64/*'
+      bash "$ROOT/traces/link/build.sh"
+      cmp uplink.csv "$ROOT/traces/link/uplink.csv"
+      cmp packets.csv "$ROOT/traces/link/packets.csv"
+      cd "$ROOT/traces/link"
+      python -B test_link.py -v
+    )
+
+All four cmp checks should return zero. trace_validation.txt records the
+reference rerun. SUMO 1.24.0 measured 2,178 trips across 726 independent
+approaches. The ns-3.44 burst delivered 1,024 datagrams and 16 replies.
+
+Each board uses seed 601703 plus the board ID to select three upload ranks
+and road geometries. The coordinator waits for the last upload and adds
+the processing allocation and one 103 ms reply. The hold rounds up to
+the next 500 ms grid point, including an exact grid match. Only the added
+vehicle delay over its own zero-hold baseline enters the transport tests.
+For slack H, warning access uses the release time, evacuation uses added
+vehicle delay and medical transfer has a margin of H/2. See timing_notes.md
+and transport.md for the full conventions and limits. The traces describe
+a simulated link and road segment. They cannot predict actual operations.
