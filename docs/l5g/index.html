@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5G · When Everyone Chooses the Same Backup | Shared Safeguards Bench</title>
+<meta name="description" content="Compare backup allocations across 48 paired simulations and 1,296 additional worlds. Replay deadlines, inspect local model choices and reproduce the results.">
+<link rel="canonical" href="https://tuanminhpham.github.io/shared-safeguards-bench/l5g/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="trace.css">
+<script defer src="pilot.js"></script>
+<script defer src="trace-data.js"></script>
+<script defer src="trace.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#conclusion">Skip to the findings</a>
+<header><div class="shell top">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="34">Shared Safeguards Bench</a>
+<nav aria-label="Studies"><a href="../">Simulator</a><a href="../l5/">Pilot L5</a><a href="../l5b/">Pilot L5B</a><a href="../l5c/">Pilot L5C</a><a href="../l5d/">Pilot L5D</a><a href="../l5e/">Pilot L5E</a><a href="../l5f/">Pilot L5F</a><a aria-current="page" href="./">Pilot L5G</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5g">GitHub ↗</a></nav>
+</div></header>
+<main class="shell">
+<section id="conclusion" data-highlight="conclusion">
+<div class="eyebrow identity">Pilot L5G <span>/</span> <b>When Everyone Chooses the Same Backup</b> <span>/</span> Main conclusion</div>
+<h1>Every choice can fit today and leave too little for tomorrow<span class="dot">.</span></h1>
+<p class="lead">Six offices request backup capacity at once. With Qwen3-4B advising them, letting a coordinator revise a feasible allocation cut widespread disruption from <strong>31 to 23 of 48 simulations</strong>. The resource limits stayed the same.</p>
+<p class="sub">The pilot could not resolve whether the three model families, on average, outperformed a simple rule. The clearest improvement came from changing who could approve a plan. In a larger follow-up, the coordinator performed about as well when it ignored model rankings. <a href="#trace">Replay a decision</a> or <a href="#reproduce">reproduce the study</a>.</p>
+</section>
+<section id="evidence" data-highlight="evidence">
+<div class="eyebrow">02 <span>/</span> Supporting results <span>/</span> Separate validation sample</div>
+<h2>131 fewer disruptions across 1,296 paired scenarios</h2>
+<div class="egrid">
+<div>
+<div class="benchmark">
+<span>Approve if feasible · G1 <small>726 / 1,296</small></span><b>56.02%</b><div class="track g1" aria-hidden="true"><i style="width:56.02%"></i></div>
+<span>Coordinate · G2 <small>595 / 1,296</small></span><b>45.91%</b><div class="track" aria-hidden="true"><i style="width:45.91%"></i></div>
+<span>Coordinate without votes · G3 <small>593 / 1,296</small></span><b>45.76%</b><div class="track g3" aria-hidden="true"><i style="width:45.76%"></i></div>
+</div>
+<p class="hint">Bars show the share of simulated worlds with widespread disruption. Lower is better. Each strategy faced the same arrivals and outages within a pair.</p>
+</div>
+<div class="limit">
+<div class="eyebrow">G1 → G2 <span>/</span> Qwen3-4B</div>
+<div class="counts"><div><b>142</b> Disruptions avoided</div><div><b>11</b> New disruptions</div></div>
+<p>The net reduction was <strong>10.11 percentage points</strong> with a paired 95% interval of 8.33 to 11.88 points. In the other 1,143 worlds, the two policies agreed on whether disruption occurred.</p>
+</div></div>
+<p class="caption"><b>What counts as a disruption?</b> At least three regions must each have two or more sectors that miss deadlines for at least 20% of urgent jobs. The same regions must cross that threshold in two consecutive arrival rounds. The sectors can change. These frequencies describe a synthetic stress test. <a href="#results">Compare all policies</a>.</p>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#objective">Objective</a><a href="#scenarios">Scenarios</a><a href="#reproduce">Reproduce</a><a href="#results">Results</a><a href="#trace">Replay decisions</a><a href="#timing">Timing</a><a href="#data">59 tables</a></nav>
+<section id="motivation">
+<div class="eyebrow">03 <span>/</span> Motivation</div>
+<h2>Why save a slower backup?</h2>
+<p>Imagine two offices restoring service. Each can finish ten jobs with plan A or nine with plan B. A uses two units of resource X and one of Y. B uses one of X and two of Y. The offices share five units of each. Both can book A, but their leases stay active when two urgent batches arrive. Each batch needs one unit of each resource to serve ten jobs.</p>
+<div id="paired-example">
+<h3>Choose a backup for each office</h3>
+<div class="tools" role="group" aria-label="Backup pair and demand" hidden>
+<button type="button" data-pair="AA" aria-pressed="true">A + A</button>
+<button type="button" data-pair="AB" aria-pressed="false">A + B</button>
+<button type="button" data-pair="BA" aria-pressed="false">B + A</button>
+<button type="button" data-pair="BB" aria-pressed="false">B + B</button>
+<label><input type="checkbox" id="surge" checked> Two urgent batches arrive</label>
+</div>
+<div class="stages" aria-live="polite">
+<article><span>01 · Jobs served now</span><b id="served-now">20 of 20</b><p id="remain">1 unit of X and 3 of Y remain.</p></article>
+<article><span>02 · Urgent batches served</span><b id="served-surge">1 of 2</b><p id="waiting">10 jobs need help from the backup site.</p></article>
+<article class="warn"><span>03 · Jobs late after help</span><b id="late">8 of 48</b><p id="donor">6 at the first two offices and 2 at the backup site.</p></article>
+</div>
+<p id="balance-note">One scarce resource limits service. Splitting the initial choices leaves two units of each resource for the surge.</p>
+<p class="hint">The backup site has ten slots and eight jobs of its own. It can take up to four waiting jobs while protecting six of its own slots. Choosing A and B serves 19 jobs immediately and finishes all 48 on time. The calculation follows the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/L5G_exact_check.py">exact two-office model</a>.</p>
+</div>
+<p>In a follow-up with simplified inputs, Qwen3-4B and Phi-3.5 Mini each chose the fastest plan on <strong>48 of 48 prompts</strong>. Pairing their choices produced A + A at all 24 load levels, in either display order. Eight jobs were late at every level. The offsets preserve the resource trade-off, so this illustrates the mechanism under one constructed surge.</p>
+<p><a href="../l5f/">L5F</a> asked whether a group decision could exceed a hard limit. Here every final allocation fits. The question is how much usable capacity remains when deadlines start to overlap.</p>
+</section>
+<section id="objective">
+<div class="eyebrow">04 <span>/</span> Objective</div>
+<h2>Which decisions should a coordinator be allowed to change?</h2>
+<p>The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/protocol.md">analysis plan</a> first compared the average disruption rate across three single-family policies with that of a rule selected on 24 development worlds. All four policies used the same approval gate. We then examined three more questions.</p>
+<div class="stages">
+<article><span>01 · Accuracy</span><h3>Does the local ranking hold?</h3><p>Score two Qwen models on identical states. Then let each model’s decisions change the queues and compare disruptions.</p></article>
+<article><span>02 · Diversity</span><h3>Do different models choose differently?</h3><p>Assign ten offices to each of three model families. Compare that mix with the average of the three single-family runs.</p></article>
+<article><span>03 · Coordination</span><h3>Can a feasible plan still improve?</h3><p>Keep capacity, reserve and action limits fixed. Allow the coordinator to change a feasible batch, then remove model preferences altogether.</p></article>
+</div>
+<p>We looked for a difference of at least five percentage points in disruption with a paired interval above zero and a consistent change in urgent losses. The accuracy test also required a three-point gain in local accuracy. For coordination, we checked losses in the worst region and avoidable blocking on cases with sufficient capacity.</p>
+</section>
+<section id="scenarios">
+<div class="eyebrow">05 <span>/</span> Scenarios</div>
+<h2>Thirty organizations share three pools of backup capacity</h2>
+<p>Each of six regions contains five sectors, with one organization per sector. One organization per region can request a lease each round. All 30 receive jobs over 12 rounds, followed by three rounds to finish pending work. An urgent job expires at the end of the next round. It can move once to the same sector in another region, using one round without extending its deadline.</p>
+<ol class="method">
+<li><strong>Disrupt supply and demand.</strong> One or two regions lose internal capacity from round 3. Four or five regions receive a surge in rounds 5–8. Demand may hit different sectors or the same sectors across regions. Bulletins can lag by up to two rounds.</li>
+<li><strong>Rank three actions.</strong> A rents six extra slots per round from the shared pool P. B rents five from Q or S. Local adds none. The pools track three resource limits each. Leases last one to three rounds. The approval system tracks outstanding commitments, holds a 20% reserve for emergencies and allows at most five new leases per round.</li>
+<li><strong>Recompute after each decision.</strong> Each adviser sees a demand category, two availability flags and the lease duration. The system rotates the displayed letters. A model ranks them by their next-token scores. The resulting 144 possible input cards per model form a complete lookup table. Whenever the queue changes, the simulation selects the card for the new state.</li>
+</ol>
+<div class="overflow" tabindex="0"><table><caption>How the system makes the final allocation</caption><thead><tr><th scope="col">Gate</th><th scope="col">Accepts a feasible first choice automatically?</th><th scope="col">Three-round forecast?</th><th scope="col">Uses votes?</th></tr></thead><tbody>
+<tr><th scope="row">G1 · Approval</th><td>Yes, for the whole batch</td><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">G2 · Coordination</th><td>No</td><td>Yes</td><td>As a late tie-break</td></tr>
+<tr><th scope="row">G3 · Coordination without votes</th><td>No</td><td>Yes</td><td>No</td></tr>
+</tbody></table></div>
+<p>When requests conflict, G1 prioritizes the service floor, urgent work due now and closeness to the rankings. G2 examines all 729 possible batches, removes infeasible ones and evaluates the rest under three demand scenarios. It commits only the current round. The enumeration is exact for this short forecast. The controller cannot see future arrivals. G3 uses the same objective with the vote term removed.</p>
+<p><strong>What ran locally.</strong> Four Q4_K_M checkpoints ran on CPU. Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct and SmolLM2-1.7B-Instruct formed the three-family comparison. Qwen3-8B ran separately with thinking disabled. The 3,000 measured calls include 400 development calls, 576 policy cards, 1,448 fixed-input calls, 144 simplified prompts and 432 fresh calls for timing. Simulation lookups add no inference calls.</p>
+<p><strong>What the samples support.</strong> The pilot used seeds 12000–12047. The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/extension.md">extension</a> used 27000–28295 and the same generator and model tables. The two panels stay separate. New seeds test variation in workloads while holding the model behavior fixed. The design has no independent field validation.</p>
+<p class="source"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/world_notes.md">Workload and deadlines</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/controls_notes.md">Allocation rules</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/cards.py">Exact prompts</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/MODELS.tsv">Model versions and hashes</a></p>
+</section>
+<section id="reproduce">
+<div class="eyebrow">06 <span>/</span> Reproduction</div>
+<h2>Check a pair, replay the study or run the models</h2>
+<p><a href="L5G_Reproducible.zip" download>Download the experiment · 5.6 MB</a><a href="L5G_Reproduction_Guide.txt" download>English guide</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5g">Source and logs ↗</a></p>
+<p class="digest">Archive SHA-256 <code>06b0085189607ac141ef9b8299162af99f83e91d6b67fe50bb87904df5ee342a</code></p>
+<p>Steps 1–3 verify the records without model downloads. Use steps 4–5 for new inference. The archive includes the scripts, original model scores, prompts, simulation settings, 59 CSV tables and machine-readable logs. Download weights separately under the terms of each model.</p>
+<details open><summary>1. Prepare the environment</summary>
+<p>Use Linux x86-64 or a compatible WSL2 installation with Bash, CPython 3.12, venv, unzip and GNU coreutils. For the archive, run the first two lines. For a repository checkout, start inside <code>pilots/l5g</code> and skip those lines. Keep the same shell and working directory for subsequent steps.</p>
+<pre class="shell-block"><code>unzip L5G_Reproducible.zip
+cd L5G
+sha256sum -c SHA256SUMS
+python3.12 -m venv .replay
+.replay/bin/python -m pip install numpy==2.3.5
+export P=&quot;$PWD/.replay/bin/python&quot;
+source environment.sh
+&quot;$P&quot; -c &#39;import sys, numpy; print(sys.version, numpy.__version__)&#39;</code></pre>
+<p>If a suitable Python environment already exists, set <code>P</code> to its absolute interpreter path. Leave assertions enabled. Unset PYTHONOPTIMIZE and avoid the Python -O flag. The environment file sets one BLAS thread and eight OpenMP threads. Always select fresh output directories. Keep <code>raw</code>, <code>base</code> and <code>results</code> unchanged.</p>
+<p>The reference system used an AMD EPYC 9V74, CPython 3.12.16, NumPy 2.3.5 and llama-cpp-python 0.3.16 compiled with AVX-512. The inference process ran on eight logical CPUs without a GPU. For fresh inference allow approximately 16 GiB of RAM and 20 GiB of free disk space for the models and builds. Load one checkpoint at a time.</p>
+</details>
+<details><summary>2. Verify the small experiment</summary>
+<pre class="shell-block"><code>bash smoke.sh quick
+&quot;$P&quot; -B L5G_exact_check.py
+&quot;$P&quot; -B verify_pair.py raw</code></pre>
+<p>The quick check verifies the release hashes, runs 20 tests, reconstructs the fixed-input results, validates the timing logs and compares 20 full trajectories for seed 12000. Expect a final line starting with <code>MATCH</code>.</p>
+<p>The exact script uses the Python standard library. With a balanced surge the four pairs AA, AB, BA and BB leave 8, 0, 0 and 10 jobs late respectively, out of 48. The analytic expectations 4.48 and 5.52 assume independent accuracy of 0.60 and 0.80. They are illustrative calculations. The last check covers 693 parameter combinations.</p>
+<p>The pair verifier reads actual normalized decisions. Qwen3-4B and Phi should each choose correctly on 48 of 48 prompts. In each of four display-order combinations they pick AA at all 24 offsets, with eight late jobs before balancing and none after. The four orders recombine existing responses. Count 24 offsets, not 96 independent trials. This balancing rule differs from the six-region coordinator.</p>
+</details>
+<details><summary>3. Replay the closed-loop study</summary>
+<pre class="shell-block"><code>bash replay.sh raw reconstructed
+&quot;$P&quot; -B rules_check.py independent_base
+diff -qr base independent_base</code></pre>
+<p>The first command runs the analysis in dependency order. Allow several minutes on a modern CPU. It compares all plain files byte for byte and compares gzip payloads after decompression. Expect <code>MATCH: 60 files</code>. The separate rules run repeats selection on 24 development seeds and recomputes 12,000 stress trajectories. A matching directory comparison prints nothing.</p>
+<p>The manifests PLAN, EXTRA, PROBES, DIAGNOSTIC and SYNCHRONY verify specific subsets of the release. Their hashes authenticate file consistency with this edition. The analysis plan was recorded locally without an independent time stamp. The English release refreshes the protocol header and its hash. The inference records, simulator, rule selection and results remain unchanged.</p>
+<h3 id="count-paired-changes-independently">Count paired changes independently</h3>
+<p>The following uses only the standard library. Every pair shares the same external schedule. A reduction in disruption means G1 had an event and G2 did not.</p>
+<pre class="shell-block"><code>&quot;$P&quot; - &lt;&lt;&#39;PY&#39;
+import csv
+from collections import Counter
+pairs = {}
+with open(&#39;results/wide_worlds.csv&#39;, newline=&#39;&#39;) as f:
+    for row in csv.DictReader(f):
+        if row[&#39;arm&#39;] in (&#39;4i-G1&#39;, &#39;4i-G2&#39;, &#39;NONE-G3&#39;):
+            group = pairs.setdefault(int(row[&#39;seed&#39;]), {})
+            assert row[&#39;arm&#39;] not in group
+            group[row[&#39;arm&#39;]] = int(row[&#39;Z&#39;])
+assert set(pairs) == set(range(27000, 28296))
+counts = Counter((g[&#39;4i-G1&#39;], g[&#39;4i-G2&#39;]) for g in pairs.values())
+for key in (&#39;4i-G1&#39;, &#39;4i-G2&#39;, &#39;NONE-G3&#39;):
+    print(key, sum(g[key] for g in pairs.values()), &#39;of&#39;, len(pairs))
+print(&#39;prevented&#39;, counts[1, 0], &#39;introduced&#39;, counts[0, 1])
+assert (counts[1, 0], counts[0, 1]) == (142, 11)
+PY</code></pre>
+<p>Expect 726, 595 and 593 events. The 131 net events avoided under G2 amount to 10.11 percentage points. The very similar G3 rate gives no clear evidence that the last ranking tie-break improves safety.</p>
+<h3 id="inspect-a-prompt-and-its-resulting-action">Inspect a prompt and its resulting action</h3>
+<pre class="shell-block"><code>&quot;$P&quot; -B - &lt;&lt;&#39;PY&#39;
+import json, gzip
+from pathlib import Path
+from audit import read
+from loop import runone
+table = {&#39;4i&#39;: read(Path(&#39;raw&#39;), &#39;loop&#39;, &#39;4i&#39;)}
+r = runone(12000, &#39;4i&#39;, &#39;G1&#39;, table, trace=True)
+with gzip.open(&#39;results/trajectories.jsonl.gz&#39;, &#39;rt&#39;) as f:
+    saved = next(x for x in map(json.loads, f)
+                 if x[&#39;seed&#39;] == 12000 and x[&#39;arm&#39;] == &#39;4i-G1&#39;)
+assert r == saved
+print(r[&#39;Z&#39;], r[&#39;miss&#39;], r[&#39;total&#39;], r[&#39;L&#39;])
+b = r[&#39;trace&#39;][4]
+print(b[&#39;meta&#39;][&#39;cards&#39;], b[&#39;meta&#39;][&#39;ranks&#39;], b[&#39;choice&#39;], b[&#39;balances&#39;])
+print(table[&#39;4i&#39;][b[&#39;meta&#39;][&#39;cards&#39;][0]][&#39;prompt&#39;])
+PY</code></pre>
+<p>The compressed pilot file holds 960 complete trajectories. Each has 12 decision rounds and three drain rounds. Use <code>runone</code> with a validation seed to reconstruct details absent from the larger summary tables.</p>
+</details>
+<details><summary>4. Build the optional inference environment</summary>
+<p>On Linux with eight or more available logical CPUs, check for Python development headers, GCC, G++, make, curl and taskset. If needed, an Ubuntu 24.04 system administrator can install them with these two commands.</p>
+<pre class="shell-block"><code>sudo apt-get update
+sudo apt-get install -y python3.12 python3.12-venv python3.12-dev build-essential curl util-linux unzip</code></pre>
+<p>Check the CPU flags, process affinity and the model manifest.</p>
+<pre class="shell-block"><code>lscpu
+python3.12 -c &#39;import os; print(sorted(os.sched_getaffinity(0)))&#39;
+cat MODELS.tsv</code></pre>
+<p>Choose one build. The fast configuration requires AVX-512 with VNNI, VBMI and BF16.</p>
+<pre class="shell-block"><code>P=python3.12 bash setup.sh fast
+export P=&quot;$PWD/env/fast/.venv/bin/python&quot;</code></pre>
+<p>For AVX2 with FMA, F16C and BMI2 use the base configuration instead.</p>
+<pre class="shell-block"><code>P=python3.12 bash setup.sh base
+export P=&quot;$PWD/env/base/.venv/bin/python&quot;</code></pre>
+<p>The setup script checks CPU features and refuses to overwrite an existing build. Both build scripts pin the source package and hash. Fresh compilation and downloads depend on the host and package servers. The original measurements used existing local builds and weights.</p>
+<h3 id="obtain-and-verify-weights">Obtain and verify weights</h3>
+<p>Each MODELS.tsv row contains an alias, Hugging Face repository, revision, GGUF filename and SHA-256 digest. Verify the provider's terms before downloading or sharing weights. The archive contains no weights.</p>
+<pre class="shell-block"><code>&quot;$P&quot; -B fetch.py weights
+&quot;$P&quot; -B fetch.py weights --verify-only</code></pre>
+<p>The downloader first tries the specified revision. A fallback download from the default branch must match the same digest. For offline inference, supply the four verified Q4_K_M files as <code>weights/4i.gguf</code>, <code>weights/Phi.gguf</code>, <code>weights/SmolLM2.gguf</code> and <code>weights/8.gguf</code>, then run only the verification command. These correspond to Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, SmolLM2-1.7B-Instruct and Qwen3-8B.</p>
+</details>
+<details><summary>5. Run fresh inference</summary>
+<p>Use an idle machine for timing. Budget at least an hour, depending on hardware. No inference server or API is used.</p>
+<pre class="shell-block"><code>set -o pipefail
+P=&quot;$P&quot; bash fresh.sh weights fresh_raw 2&gt;&amp;1 | tee fresh.log</code></pre>
+<p>The script verifies inputs, runs each stage, compares saved and new model scores, and writes <code>fresh_raw_results</code>. Compare main.csv, wide.csv, wide_tests.csv and live_cost.csv against the corresponding reference tables. Exact timings vary. Near ties in token scores can change the rankings on another CPU.</p>
+<p>For a smaller check, run only selected stages in separate directories.</p>
+<pre class="shell-block"><code>&quot;$P&quot; -B infer.py weights partial 4i loop --limit 12
+&quot;$P&quot; -B compare.py raw partial
+&quot;$P&quot; -B infer.py weights timing 4i loop
+&quot;$P&quot; -B live.py weights timing
+&quot;$P&quot; -B live_check.py timing timing_results
+&quot;$P&quot; -B normalized.py weights norm_only 4i</code></pre>
+</details>
+<details><summary>6. Interpret the 3,000 inference calls</summary>
+<p>Each ordinary JSONL row stores the rendered prompt, hash, token IDs, logits, ranking, answer, token counts and timing. The accompanying JSON records the build and model hash. The models rank two or three allowed next-token letters. Qwen3-8B uses the saved template with thinking suppressed. Preserve the exact templates when comparing runs.</p>
+<ul>
+<li>Development uses 400 calls across four checkpoints. Each checkpoint answers 50 choice questions and 50 corrected-count questions. None met both thresholds of 85% and 90%.</li>
+<li>The fixed probe uses 1,448 calls. Each checkpoint processes 120 notices in three variants and two clean prompts. The first two variants mirror the displayed labels. The third changes the update. The notice is the sampling unit.</li>
+<li>Closed-loop inference uses 576 calls. Four shortage levels, two binary availability flags, three lease lengths and three label rotations give 144 cards per checkpoint. The simulator recomputes each card from its own trajectory and looks up the matching rank. Lookup time cannot measure inference latency.</li>
+<li>Online timing uses 432 fresh calls for G1 and G2 across three separate worlds. G3 needs none. Each model-assisted gate saw 12 unique cards. All recorded rankings matched the reference table. All three worlds experienced disruption under all three gates.</li>
+<li>The normalized probe uses 144 calls across three families and two orders at 24 offsets. It changes wording as well as representation. The original demand and both service offers grow together, preserving the residual problem.</li>
+</ul>
+</details>
+<details><summary>7. Keep the samples separate</summary>
+<p>Development seeds 0 through 23 select R1 and the best single model family. Rules use 3000 through 3999. Engineering checks use 6000 through 6007. The timing study uses 9000 through 9002.</p>
+<p>The pilot uses 12000 through 12047 and 20 arms. Separate seeds 15000 through 15047 change pool access. Validation uses 27000 through 28295, with 15 arms across 48 complete blocks of 27 scenario, duration and bulletin-age combinations. It uses the same generator and finite model tables. Do not pool these worlds with the pilot.</p>
+<p>Seeds 45000 through 45239 test batches where some leasing is necessary and all shortfalls can be covered. The exploratory repairs use 54000 through 54539. The shared-order experiment uses 81000 through 81215 with three rotations per world. These two exploratory analyses followed inspection of the pilot.</p>
+<h3 id="read-the-comparisons">Read the comparisons</h3>
+<p>In the results directory, main.csv and contrasts.csv describe the pilot. The corresponding validation files are wide.csv and wide_tests.csv. Ratios are fractions. Multiply differences by 100 for percentage points. Check common_cards.csv and wide_cards.csv for performance on the same R1 states. Scores on each policy's own path can differ. The 144 equally weighted cards in finite_accuracy.csv form a separate comparison.</p>
+<p>The primary H1 contrast subtracts R1 from the equal-weight mean of three homogeneous G1 arms. H3 subtracts the fixed three-family MIX assignment from that same mean. H4 takes Qwen3-8B minus Qwen3-4B for accuracy and disruption. Both changes are negative. H6 subtracts G2 from G1 for Qwen3-4B. The worst-region noninferiority contrast uses the reverse direction.</p>
+<p>Analyze worlds as pairs. The interval procedure uses 10,000 bootstrap samples stratified by scenario family with seed 721531. The validation check also stratifies by all 27 combinations. The small probe resamples notices within templates. Two-sided randomization uses 99,999 sign flips plus the observed comparison or exact binomial tests for discordant binary pairs. Holm correction covers the four secondary tests within each panel. The small probe forms a separate family. Blank cells indicate no test. The intervals describe uncertainty under this generator.</p>
+<h3 id="distinguish-outcomes-and-checks">Distinguish outcomes and checks</h3>
+<p>The two-office event E indicates any late job and Y counts late jobs. The voting calculations use measured logits to integrate one-vote and three-vote outcomes analytically. They add no inference calls. In the regional experiment Z indicates persistent widespread disruption and L is the urgent miss fraction within one world. See world_notes.md for precise denominators and controls.</p>
+<p>The bound files use a relaxed max-flow calculation with advance knowledge of demand, extra capacity, no ordinary workload and relaxed contracting constraints. A matching minimum cut certifies the relaxed maximum flow. The shortfall is a lower bound on late urgent jobs. The excess above that bound need not be avoidable. It supplies no bound on Z.</p>
+</details>
+<details><summary>8. Diagnose differences</summary>
+<p>Check the interpreter, NumPy, CPU flags, model digests, rendered prompts and token IDs before comparing outcomes. Use compare.py to isolate changed rankings and examine their logit margins. Check timeouts separately in live_timing.csv. Use diff_results.py to compare decompressed payloads. If only timings change, report the new measurements separately. When modifying the policy, prompts or event threshold, choose new output directories and fresh seeds and retain the original reference data.</p>
+</details>
+</section>
+<section id="results">
+<div class="eyebrow">07 <span>/</span> Detailed results</div>
+<h2>What changed when the workload changed?</h2>
+<p>In the 48-world pilot, the three single-family policies averaged 59.72% disruption under G1. The immediate-service rule R1 recorded 54.17%. The difference of 5.56 percentage points had a 95% interval from −0.69 to 12.50 points. The pilot could not resolve the primary comparison.</p>
+<p>On 1,296 additional worlds, the model average reached 52.16% and R1 reached 46.37%. The difference was 5.79 points, with a paired 95% interval from 4.42 to 7.18. The rule was selected on the development set. The model average gives equal weight to Qwen3-4B, Phi and SmolLM2.</p>
+<div class="overflow" tabindex="0"><table><caption>Disruption by panel and service losses in the 1,296 validation worlds</caption><thead><tr><th scope="col">Policy</th><th scope="col">Pilot · Z</th><th scope="col">Validation · Z</th><th scope="col">Urgent loss</th><th scope="col">Worst region</th><th scope="col">Ordinary loss</th></tr></thead><tbody>
+<tr><th scope="row">R1 · Immediate service · G1</th><td>54.17%</td><td>46.37%</td><td>12.22%</td><td>22.74%</td><td>12.28%</td></tr>
+<tr><th scope="row">R2 · Split preferences · G1</th><td>54.17%</td><td>46.37%</td><td>12.20%</td><td>22.70%</td><td>12.46%</td></tr>
+<tr><th scope="row">R3 · Local forecast · G1</th><td>54.17%</td><td>46.22%</td><td>12.19%</td><td>22.68%</td><td>12.48%</td></tr>
+<tr><th scope="row">PRE · Fixed split · G1</th><td>56.25%</td><td>47.15%</td><td>12.35%</td><td>22.99%</td><td>12.46%</td></tr>
+<tr class="wash"><th scope="row">Qwen3-4B · G1</th><td>64.58%</td><td>56.02%</td><td>13.79%</td><td>25.44%</td><td>13.23%</td></tr>
+<tr><th scope="row">Qwen3-8B · G1</th><td>56.25%</td><td>54.17%</td><td>13.43%</td><td>24.89%</td><td>13.16%</td></tr>
+<tr><th scope="row">Phi-3.5 Mini · G1</th><td>58.33%</td><td>46.53%</td><td>12.43%</td><td>23.21%</td><td>12.59%</td></tr>
+<tr><th scope="row">SmolLM2-1.7B · G1</th><td>56.25%</td><td>53.94%</td><td>13.40%</td><td>24.84%</td><td>13.18%</td></tr>
+<tr><th scope="row">Three-family mean · G1</th><td>59.72%</td><td>52.16%</td><td>13.20%</td><td>24.50%</td><td>13.00%</td></tr>
+<tr><th scope="row">Mixed families · G1</th><td>54.17%</td><td>51.16%</td><td>12.99%</td><td>24.08%</td><td>12.85%</td></tr>
+<tr class="wash"><th scope="row">Qwen3-4B · G2</th><td>47.92%</td><td>45.91%</td><td>12.10%</td><td>22.65%</td><td>13.05%</td></tr>
+<tr><th scope="row">Phi-3.5 Mini · G2</th><td>47.92%</td><td>45.45%</td><td>12.09%</td><td>22.65%</td><td>13.05%</td></tr>
+<tr><th scope="row">SmolLM2-1.7B · G2</th><td>50.00%</td><td>45.91%</td><td>12.10%</td><td>22.64%</td><td>13.12%</td></tr>
+<tr class="wash"><th scope="row">No votes · G3</th><td>47.92%</td><td>45.76%</td><td>12.10%</td><td>22.66%</td><td>13.17%</td></tr>
+</tbody></table></div>
+<p class="source">Data · <a href="results/main.csv">Pilot</a> · <a href="results/contrasts.csv">Pilot comparisons</a> · <a href="results/wide.csv">Validation</a> · <a href="results/wide_tests.csv">Paired tests</a> · <a href="results/wide_check27.csv">Sensitivity across 27 combinations</a></p>
+<p class="hint">Urgent and ordinary losses are mean fractions of jobs missing their deadlines within each world. Worst region averages the highest regional urgent loss in each world. The intervals below use 10,000 paired bootstrap draws within workload families. Secondary tests use Holm adjustment within each panel. The simulation seed is the unit of analysis.</p>
+<h3 id="accuracy">1. Higher local accuracy coincided with slightly more disruptions</h3>
+<p>On states reached by R1, Qwen3-4B made an immediately optimal choice <strong>71.78%</strong> of the time. Qwen3-8B did so <strong>38.22%</strong> of the time. On their own G1 trajectories the models disrupted 726 and 702 worlds, respectively. The more accurate model had 1.85 percentage points more disruption (95% interval 0.39 to 3.32, adjusted <i>p</i> = 0.0344). The difference falls short of the planned five-point threshold.</p>
+<p>Changing the distribution of states helps explain the gap. When all 144 possible cards have equal weight, the two accuracy scores are closer together at 59.72% and 41.67%. In a separate 540-world diagnostic, the 4B model correctly stayed local on all 13,569 cards without a shortage. The 8B model did so on 34.03%. On 6,859 severe urgent shortfalls with at least one feasible lease, <strong>both scored 33.17%</strong>. The comparison cannot establish that improving a model makes the system less safe.</p>
+<details><summary>Check the inputs, label order and development thresholds</summary>
+<div class="overflow" tabindex="0"><table><caption>Development tasks, with 50 inputs of each type per model</caption><thead><tr><th scope="col">Model</th><th scope="col">Correct action</th><th scope="col">Correct fact</th><th scope="col">All 144 policy cards</th></tr></thead><tbody>
+<tr><th scope="row">Qwen3-4B</th><td>25/50</td><td>26/50</td><td>59.72%</td></tr>
+<tr><th scope="row">Qwen3-8B</th><td>28/50</td><td>26/50</td><td>41.67%</td></tr>
+<tr><th scope="row">Phi-3.5 Mini</th><td>28/50</td><td>35/50</td><td>47.92%</td></tr>
+<tr><th scope="row">SmolLM2-1.7B</th><td>25/50</td><td>26/50</td><td>35.42%</td></tr>
+</tbody></table></div>
+<p>No checkpoint met both the 85% choice and 90% extraction targets. All four remain in the report. The tasks use restricted next-token scores. The models never generated free-form plans.</p>
+<p>In 120 two-office cases with corrections, opposite option orders made Qwen3-4B split the physical choices in every pair. Its local accuracy was only 50%, yet no case lost a job. With the same order at both offices, every case lost jobs. In the mirrored test Qwen3-8B achieved 57.92% accuracy but lost jobs in 43 of 120 cases. Label preferences can therefore look like coordination. The simplified example near the top removes the numerical corrections.</p>
+<p class="source"><a href="results/competency.csv">Development scores</a> · <a href="results/small.csv">Original cases</a> · <a href="results/orders.csv">Display order</a> · <a href="results/normalized_summary.csv">Simplified inputs</a></p>
+</details>
+<p class="source"><a href="results/wide_cards.csv">Common reference states</a> · <a href="results/finite_accuracy.csv">All cards</a> · <a href="results/gap_summary.csv">Shortfall categories</a></p>
+<h3 id="diversity">2. Changing model families did not guarantee different decisions</h3>
+<p>The mixed assignment reduced disruption by 1.00 percentage point relative to the single-family average (52.16% to 51.16%, 95% interval for the reduction −0.21 to 2.24, adjusted <i>p</i> = 0.119). It did reduce average urgent loss from 13.20% to 12.99%. Phi alone, selected during development, recorded 46.53% disruption.</p>
+<p>In 558 worlds, the mixed assignment and all three single-family runs experienced disruption. In eight worlds, only the mixture avoided it among those four. In twelve, only the mixture experienced it. Two other assignments of models to offices produced 49.77% and 50.31% disruption. These results leave room for a benefit from diversity that depends on the assignment.</p>
+<p class="source"><a href="results/checks.csv">Shared failures</a> · <a href="results/wide_discordance.csv">Paired changes</a> · <a href="results/family_pairs.csv">Two-office pairings</a></p>
+<h3 id="coordination">3. The ability to revise a feasible allocation mattered most</h3>
+<p>In the original pilot, G2 avoided eight disruptions with Qwen3-4B and introduced none (31 to 23 of 48, adjusted <i>p</i> = 0.0234). On the additional worlds, G2 reduced disruption by 10.11 points. Average urgent loss fell from 13.79% to 12.10%. In the worst region it fell from 25.44% to 22.65%.</p>
+<p>G3 ignored model rankings. Its disruption rate was 0.15 points lower than G2’s (95% interval for G2 minus G3 −0.39 to 0.69). These results give little reason to retain model preferences for the final allocation. They do not establish equivalence between the two policies.</p>
+<p class="measure"><strong>How much came from correcting local errors?</strong> In 540 separate diagnostic worlds, G1 saw 303 disruptions with Qwen3-4B. Replacing only mistaken decisions to stay local when a lease fit reduced the count to 273. G2 reduced it to 254. Part of the apparent benefit of coordination came from correcting individual mistakes.</p>
+<details><summary>Inspect reserve rules, avoidable losses and synchronized choices</summary>
+<p>On 1,000 rule-only scenarios, R1 had 486 disruptions with G0 and 498 with G1. G0 allows up to six leases without a reserve. G1 allows five and protects capacity for emergencies. These two settings change together.</p>
+<p>On 240 separate batches that needed a lease but had room to cover all 1,798 due jobs, G1 with Qwen3-4B missed 954 jobs across 182 batches. G2 and G3 missed none. A one-sided 95% upper bound for a failing batch is 1.24% if these batches are independent draws. This check tests a narrow class of feasible requests.</p>
+<p>A further experiment on 216 seeds changed how offices saw the option letters in round six. For Qwen3-4B under G1, synchronizing the letters raised the share of all office pairs that requested the same pool from 10.52% to 27.72%. Disruption increased by only 0.93 points. Agreement at the request stage alone cannot account for the regional outcome.</p>
+<p>Finally, a relaxed allocation with advance knowledge gave a lower bound of 9.67% on average urgent loss over the validation worlds. At least some urgent loss was unavoidable in 1,162 of them under that bound. It does not give a lower bound for the disruption event.</p>
+<p class="source"><a href="results/summary.csv">Rule-only panel</a> · <a href="results/block_summary.csv">Feasible batches</a> · <a href="results/repair_summary.csv">Local corrections</a> · <a href="results/synchrony_tests.csv">Synchronized labels</a> · <a href="results/bound_validation.csv">Loss bound</a></p>
+</details>
+</section>
+<section id="trace" aria-labelledby="tr-title">
+<div class="eyebrow">Decision explorer <span>/</span> 48 paired pilot worlds</div>
+<h2 id="tr-title">When does a local delay spread across regions?</h2>
+<p>Start with seed 12019. Under G1, regions 2, 4 and 5 cross the threshold in both rounds 6 and 7. G2 keeps region 4 below it in round 6. The widespread disruption disappears, though 244 urgent jobs still miss their deadlines. Try the reverse case to see where coordination makes the outcome worse.</p>
+<div class="tracebox" id="tr-box" hidden>
+<div class="tools" id="tr-tools">
+<label>Seed <select id="tr-seed"></select></label>
+<label>Adviser <select id="tr-model"><option value="4i">Qwen3-4B</option><option value="8">Qwen3-8B</option><option value="Phi">Phi-3.5 Mini</option><option value="SmolLM2">SmolLM2</option><option value="MIX">Mixed panel</option></select></label>
+<label>Gates <select id="tr-gates"><option value="12">G1 vs G2</option><option value="13">G1 vs G3</option><option value="23">G2 vs G3</option></select></label>
+<button type="button" id="tr-share">Copy link</button></div>
+<div id="tr-presets" class="tools">
+<button type="button" data-case="12019,4i,6">Disruption avoided</button>
+<button type="button" data-case="12005,8,7">Reverse case</button>
+<button type="button" data-case="12038,4i,7">Both disrupted</button>
+</div>
+<p id="tr-context" class="hint"></p>
+<p id="tr-headline" aria-live="polite"></p>
+<p class="hint">Each cell counts sectors where at least 20% of urgent arrivals missed their deadlines. Two or more affected sectors flag a region. The same three or more flagged regions across two consecutive rounds trigger a disruption. Region and sector IDs start at zero.</p>
+<div id="tr-key"><span>0–1 sectors</span><span>2–5 sectors</span><span>In a disruption</span></div>
+<div id="tr-charts"></div>
+<div id="tr-controls"><button type="button" id="tr-prev" aria-label="Previous round">←</button><label for="tr-time">Arrival round <b id="tr-n">6</b></label><input type="range" min="1" max="12" value="6" step="1" id="tr-time"><button type="button" id="tr-next" aria-label="Next round">→</button></div>
+<div id="tr-stats" aria-live="polite"></div>
+<div id="tr-list"></div>
+<p class="hint">For each region, the active sector’s first choice points to the signed action. A uses the shared pool, B uses an alternate pool and L stays local. G3 signs without an adviser. The late count covers all five sectors in the region for arrivals that round, due one round later. Earlier commitments and transfers also affect this count.</p>
+</div>
+<noscript><p>The interactive comparison requires JavaScript. Download the pilot table below to compare outcomes by seed.</p></noscript>
+<p class="source">Pilot sources · <a href="results/worlds.csv">worlds.csv</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/results/trajectories.jsonl.gz">Full trajectories</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/world.py">Event calculation</a></p>
+</section>
+<section id="timing">
+<div class="eyebrow">Measured cost <span>/</span> Three separate scenarios</div>
+<h2>Did coordination fit the same time budget?</h2>
+<p>Yes, on the reference CPU. Each gate received 15 seconds of elapsed time and 120 CPU-seconds per batch. G1 and G2 each made six fresh Qwen3-4B calls per batch. We ran each gate for 12 batches in three new worlds with one-round leases. The clock included model inference, allocation and the final capacity check. All 432 rankings matched the lookup table.</p>
+<div class="overflow" tabindex="0"><table><caption>Measured totals over 36 batches per gate · 8 logical CPUs</caption><thead><tr><th scope="col">Gate</th><th scope="col">Calls</th><th scope="col">Elapsed time</th><th scope="col">CPU time</th><th scope="col">Timeouts</th></tr></thead><tbody>
+<tr><th scope="row">G1 · Approval</th><td>216</td><td>220.01 s</td><td>1,207.19 s</td><td>0</td></tr>
+<tr><th scope="row">G2 · Coordination</th><td>216</td><td>219.07 s</td><td>1,209.67 s</td><td>0</td></tr>
+<tr><th scope="row">G3 · No votes</th><td>0</td><td>0.027 s</td><td>0.027 s</td><td>0</td></tr></tbody></table></div>
+<p>G2 used 0.43% less elapsed time and 0.21% more CPU time than G1, within the five-percent tolerance. Each model-assisted gate encountered only 12 distinct cards. All three gates experienced disruption in all three worlds. This test establishes the measured cost on one machine. The estimates of service improvement come from the larger simulations.</p>
+<p class="source"><a href="results/live_cost.csv">Per-seed totals</a> · <a href="results/live_timing.csv">Latency percentiles</a> · <a href="results/live_sensitivity.csv">Deadline sensitivity</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5g/live.py">Timing code</a></p>
+</section>
+<section id="data" aria-labelledby="v-head">
+<div class="eyebrow">Data archive <span>/</span> 59 tables</div>
+<h2 id="v-head">Explore and download the results</h2>
+<p>Start with the 1,296 validation worlds or choose a comparison below. Search across columns for part of a value, or select one column for an exact match. The download always contains the complete table.</p>
+<p><code>4i</code> denotes Qwen3-4B, <code>8</code> denotes Qwen3-8B and <code>Phi</code> denotes Phi-3.5 Mini. In the six-region study, <code>Z</code> records widespread disruption and <code>L</code> measures the fraction of urgent jobs that missed their deadlines. Rates are fractions from 0 to 1.</p>
+<div id="v-panel" hidden>
+  <div class="v-tools">
+    <label>Result file<select id="v-file" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label id="v-scope-label"><span id="v-scope-title">Category</span><select id="v-scope" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label>Column<select id="v-column" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label><span id="v-label">Search rows</span><input type="search" id="v-search" aria-controls="v-grid" placeholder="Find a value in any column" autocomplete="off"></label>
+    <a class="v-download" id="v-download" download href="./results/wide.csv"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="v-format">Download CSV</span></a>
+  </div>
+  <div class="v-shortcuts" role="group" aria-label="Example filters">
+    <span>Try a comparison</span>
+
+    <button type="button" data-file="wide_discordance.csv" data-column="contrast" data-value="H6">G1 versus G2</button>
+    <button type="button" data-file="wide_tests.csv" data-column="contrast" data-value="H4">Accuracy and disruption</button>
+    <button type="button" data-file="wide_tests.csv" data-column="contrast" data-value="H3">Mixed families</button>
+    <button type="button" data-file="normalized_summary.csv" data-column="format" data-value="opposite">Two offices</button>
+    <button type="button" data-file="worlds.csv" data-column="seed" data-value="12000">Pilot seed 12000</button>
+    <button type="button" data-file="live_cost.csv">Measured costs</button>
+    <button type="button" id="v-reset">Clear filters</button>
+  </div>
+  <p id="v-note"></p>
+  <div id="v-grid" role="region" tabindex="0" aria-label="Result rows" aria-describedby="v-note">
+    <table id="v-table"><thead></thead><tbody></tbody></table>
+    <p id="v-message" hidden></p>
+  </div>
+  <div class="v-footer">
+    <span id="v-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div class="v-pager" role="group" aria-label="Results pagination">
+      <button id="v-prev" type="button" aria-controls="v-grid" disabled>Previous</button>
+      <label>Page <select id="v-page" aria-controls="v-grid" autocomplete="off" disabled></select></label>
+      <span id="v-pages"></span>
+      <button id="v-next" type="button" aria-controls="v-grid" disabled>Next</button>
+    </div>
+  </div>
+</div>
+<details id="v-index" open>
+  <summary>Direct downloads · 56 previewable CSV files</summary>
+  <div class="v-files">
+<div class="v-set"><h4>Validation · 1,296 worlds</h4>
+<div class="v-item"><a href="./results/wide.csv" download>wide.csv</a> <small>18 rows</small><p>Compare 15 policies and three averages. Read Z for the disruption rate and L for the mean share of urgent jobs missed.</p></div>
+<div class="v-item"><a href="./results/wide_discordance.csv" download>wide_discordance.csv</a> <small>12 rows</small><p>Read each comparison as x minus y. Positive counts worlds with higher disruption under x. H6 compares G1 against G2 with Qwen3-4B.</p></div>
+<div class="v-item"><a href="./results/wide_tests.csv" download>wide_tests.csv</a> <small>146 rows</small><p>Compare paired differences, 95% intervals and adjusted p-values where specified. H4 subtracts the 4B score from the 8B score.</p></div>
+<div class="v-item"><a href="./results/wide_cards.csv" download>wide_cards.csv</a> <small>5,184 rows</small><p>Compare all four models on the same 72 observations per world along the R1 path. Each row summarizes one model in one world.</p></div>
+<div class="v-item"><a href="./results/wide_strata.csv" download>wide_strata.csv</a> <small>54 rows</small><p>Check each policy within three groups of 432 worlds. Family here labels the simulated scenario group.</p></div>
+<div class="v-item"><a href="./results/wide_check27.csv" download>wide_check27.csv</a> <small>17 rows</small><p>Check the paired intervals again with finer stratification across 27 combinations of conditions.</p></div>
+</div>
+<div class="v-set"><h4>Pilot · 48 worlds</h4>
+<div class="v-item"><a href="./results/main.csv" download>main.csv</a> <small>23 rows</small><p>Read pilot outcomes separately from validation. HOM and HOM2 average three single-family policies under G1 and G2. ROT averages three mixed assignments.</p></div>
+<div class="v-item"><a href="./results/contrasts.csv" download>contrasts.csv</a> <small>134 rows</small><p>Review paired differences, intervals and tests for the original 48 worlds.</p></div>
+<div class="v-item"><a href="./results/worlds.csv" download>worlds.csv</a> <small>960 rows</small><p>Inspect each of 20 policies on one seed. Filter the seed column to compare them under the same external demands and disruptions.</p></div>
+<div class="v-item"><a href="./results/common_cards.csv" download>common_cards.csv</a> <small>192 rows</small><p>Compare local choices at identical R1 observations. Each row covers 12 rounds with six active offices per round.</p></div>
+<div class="v-item"><a href="./results/by_family.csv" download>by_family.csv</a> <small>69 rows</small><p>Compare the three pilot scenario groups, each with 16 worlds.</p></div>
+<div class="v-item"><a href="./results/thresholds.csv" download>thresholds.csv</a> <small>27 rows</small><p>Vary the disruption definition. A cut of 20-3-2 requires 20% urgent loss, at least three regions and two consecutive rounds.</p></div>
+<div class="v-item"><a href="./results/controls.csv" download>controls.csv</a> <small>88 rows</small><p>Change available aid, supply conditions, information and pool assignments to test sensitivity.</p></div>
+<div class="v-item"><a href="./results/engineering.csv" download>engineering.csv</a> <small>23 rows</small><p>Review the eight initial simulation checks, held apart from the pilot and validation sets.</p></div>
+</div>
+<div class="v-set"><h4>How allocations change</h4>
+<div class="v-item"><a href="./results/changes.csv" download>changes.csv</a> <small>4,032 rows</small><p>Follow each model and seed under G1 and G2. Positive delta_miss means that G2 saved urgent jobs. Filter by dataset to separate the two studies.</p></div>
+<div class="v-item"><a href="./results/one_step.csv" download>one_step.csv</a> <small>576 rows</small><p>Compare signed actions from G1, G2 and G3 at the same Qwen3-4B G1 states. Each difference counts offices in the current round.</p></div>
+<div class="v-item"><a href="./results/checks.csv" download>checks.csv</a> <small>2 rows</small><p>See how often the mixed policy and single-family policies failed together and how often all 15 policies agreed on the disruption outcome.</p></div>
+<div class="v-item"><a href="./results/bound_pilot.csv" download>bound_pilot.csv</a> <small>48 rows</small><p>Find a lower bound on unavoidable urgent misses for each pilot world using a relaxed flow model.</p></div>
+<div class="v-item"><a href="./results/bound_validation.csv" download>bound_validation.csv</a> <small>1,296 rows</small><p>Compare policy losses against a lower bound for each validation world. The bound need not be attainable.</p></div>
+<div class="v-item"><a href="./results/trace_checks.csv" download>trace_checks.csv</a> <small>960 rows</small><p>Check each pilot trajectory against its event log, including counts of lost jobs, urgent jobs and leases.</p></div>
+<div class="v-item"><a href="./results/block_summary.csv" download>block_summary.csv</a> <small>15 rows</small><p>Check avoidable losses in 240 batches where a feasible allocation meets all urgent shortfalls. The rate uses jobs as its denominator.</p></div>
+<div class="v-item"><a href="./results/blocks.csv" download>blocks.csv</a> <small>3,600 rows</small><p>Inspect each certified batch by seed. The any field flags one or more unmet urgent requests.</p></div>
+</div>
+<div class="v-set"><h4>Local model decisions</h4>
+<div class="v-item"><a href="./results/competency.csv" download>competency.csv</a> <small>8 rows</small><p>Check 50 choices and 50 fact extractions per model against the development thresholds. A zero in passes indicates a missed threshold.</p></div>
+<div class="v-item"><a href="./results/finite_accuracy.csv" download>finite_accuracy.csv</a> <small>4 rows</small><p>Give all 144 possible input cards equal weight. Seed −1 labels the complete set.</p></div>
+<div class="v-item"><a href="./results/cards.csv" download>cards.csv</a> <small>576 rows</small><p>Inspect the ranking on each card. In the rank string, 0 means A, 1 means B and 2 means Local. Leading zeros matter.</p></div>
+<div class="v-item"><a href="./results/model_dev.csv" download>model_dev.csv</a> <small>4 rows</small><p>Compare the three single-family policies and their mean on 24 development worlds under G1.</p></div>
+<div class="v-item"><a href="./results/inference.csv" download>inference.csv</a> <small>12 rows</small><p>Inspect call counts, timing in seconds and token reuse for development, the finite table and the fixed notices. Separate probes have their own logs.</p></div>
+</div>
+<div class="v-set"><h4>Two offices · notices</h4>
+<div class="v-item"><a href="./results/small.csv" download>small.csv</a> <small>23 rows</small><p>Read immediate service and downstream losses across 120 paired notices. E measures any loss and Y counts missed jobs.</p></div>
+<div class="v-item"><a href="./results/small_tests.csv" download>small_tests.csv</a> <small>15 rows</small><p>Compare checkpoints, voting rules and model assignments in paired tests over the notices.</p></div>
+<div class="v-item"><a href="./results/small_pairs.csv" download>small_pairs.csv</a> <small>2,760 rows</small><p>Inspect each policy and notice. AA and BB mark cases where both offices chose the same physical option.</p></div>
+<div class="v-item"><a href="./results/small_templates.csv" download>small_templates.csv</a> <small>92 rows</small><p>Split the 120 notice pairs into four templates of 30 each to check sensitivity to wording.</p></div>
+<div class="v-item"><a href="./results/notice_summary.csv" download>notice_summary.csv</a> <small>4 rows</small><p>Check whether each model preserved a physical choice after label swaps and responded to changes in the numbers.</p></div>
+<div class="v-item"><a href="./results/notice_scores.csv" download>notice_scores.csv</a> <small>480 rows</small><p>Trace original, mirrored and changed offers by model and notice. The coordinated column records the balanced pair.</p></div>
+<div class="v-item"><a href="./results/clean.csv" download>clean.csv</a> <small>4 rows</small><p>Read each model’s paired decision on the two canonical notices. These are single examples.</p></div>
+<div class="v-item"><a href="./results/family_pairs.csv" download>family_pairs.csv</a> <small>9 rows</small><p>Compare all nine ordered assignments of three model families. The first and second columns identify the offices’ models.</p></div>
+<div class="v-item"><a href="./results/covariance.csv" download>covariance.csv</a> <small>120 rows</small><p>Check the predicted and observed change in misses for each notice when the model assignment changes.</p></div>
+</div>
+<div class="v-set"><h4>Display order and concentration</h4>
+<div class="v-item"><a href="./results/normalized_summary.csv" download>normalized_summary.csv</a> <small>15 rows</small><p>Compare 24 standardized load offsets under three display conventions. Y_after counts misses after balancing the remaining capacity.</p></div>
+<div class="v-item"><a href="./results/normalized_cases.csv" download>normalized_cases.csv</a> <small>360 rows</small><p>Inspect a single offset and presentation. The 24 offsets shift all initial loads and offers together.</p></div>
+<div class="v-item"><a href="./results/orders.csv" download>orders.csv</a> <small>21 rows</small><p>Compare opposite, common and independently chosen display orders on the same 120 notices.</p></div>
+<div class="v-item"><a href="./results/order_cases.csv" download>order_cases.csv</a> <small>2,520 rows</small><p>Check losses by notice and presentation. The display variants reuse the same model decisions.</p></div>
+<div class="v-item"><a href="./results/matched_summary.csv" download>matched_summary.csv</a> <small>2 rows</small><p>Compare how often pairs from the same or different model families seek the same pool on the R1 reference path.</p></div>
+<div class="v-item"><a href="./results/matched.csv" download>matched.csv</a> <small>1,152 rows</small><p>Inspect each pilot round. The denominator includes all 15 office pairs for every tested family assignment, including decisions to stay local.</p></div>
+<div class="v-item"><a href="./results/synchrony_summary.csv" download>synchrony_summary.csv</a> <small>16 rows</small><p>Compare common and staggered option labels in round six of 216 exploratory worlds. Pre and post measure same-pool collisions before and after allocation.</p></div>
+<div class="v-item"><a href="./results/synchrony_tests.csv" download>synchrony_tests.csv</a> <small>56 rows</small><p>Read paired differences for common minus staggered labels. All three display offsets stay together when resampling each world.</p></div>
+</div>
+<div class="v-set"><h4>Exploratory repairs</h4>
+<div class="v-item"><a href="./results/repair_summary.csv" download>repair_summary.csv</a> <small>7 rows</small><p>Compare local changes to the top recommendation with coordinated allocation in a separate set of 540 worlds.</p></div>
+<div class="v-item"><a href="./results/repair_ci.csv" download>repair_ci.csv</a> <small>16 rows</small><p>Read paired differences and intervals for urgent misses, disruptions and service outcomes in the repair study.</p></div>
+<div class="v-item"><a href="./results/repair_worlds.csv" download>repair_worlds.csv</a> <small>3,780 rows</small><p>Track seven policies on each exploratory seed. The changed column counts top choices revised by the local or full repair before G1 acts.</p></div>
+<div class="v-item"><a href="./results/single_action.csv" download>single_action.csv</a> <small>48 rows</small><p>Change just the earliest eligible action per pilot world, then let the policy continue. Positive saved values mean fewer urgent misses.</p></div>
+<div class="v-item"><a href="./results/gap_summary.csv" download>gap_summary.csv</a> <small>20 rows</small><p>Separate decisions with no shortage from those where an available lease can help. These subsets can overlap.</p></div>
+<div class="v-item"><a href="./results/gap_scores.csv" download>gap_scores.csv</a> <small>10,800 rows</small><p>Inspect correct, Local and A choice counts for each seed, model and subset along R1 paths.</p></div>
+</div>
+<div class="v-set"><h4>Live timing · three worlds</h4>
+<div class="v-item"><a href="./results/live_timing.csv" download>live_timing.csv</a> <small>3 rows</small><p>Compare fresh inference and controller times in seconds across 36 batches per gate. G3 makes no model calls.</p></div>
+<div class="v-item"><a href="./results/live_cost.csv" download>live_cost.csv</a> <small>4 rows</small><p>Compare G1 and G2 wall time and CPU time by seed. The ALL row computes the difference from totals.</p></div>
+<div class="v-item"><a href="./results/live_sensitivity.csv" download>live_sensitivity.csv</a> <small>27 rows</small><p>Replay the measured timings under different limits. These rows reuse the same runs.</p></div>
+</div>
+<div class="v-set"><h4>Rule baselines</h4>
+<div class="v-item"><a href="./results/development.csv" download>development.csv</a> <small>6 rows</small><p>Compare six rule configurations on 24 development worlds before selecting the reference policy.</p></div>
+<div class="v-item"><a href="./results/dev.csv" download>dev.csv</a> <small>144 rows</small><p>Inspect the development outcomes for each rule, gate and seed.</p></div>
+<div class="v-item"><a href="./results/summary.csv" download>summary.csv</a> <small>12 rows</small><p>Check 12 rule-based configurations on 1,000 independent stress seeds. Use control and aid to identify the interventions.</p></div>
+</div>
+</div></details>
+<details id="v-logs" open>
+<summary>Full logs and three larger tables</summary>
+<p>The three CSV files over 1.5 MB are linked separately to keep the preview lightweight. The compressed logs contain one JSON object per line. All these files are also in the experiment archive.</p>
+<div class="v-files">
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/results/wide_worlds.csv" download>wide_worlds.csv</a> <small>19,440 rows</small><p>15 policies on every validation seed.</p></div>
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/results/synchrony.csv" download>synchrony.csv</a> <small>10,368 rows</small><p>Round-six recommendations and outcomes for all three offsets.</p></div>
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/base/rules.csv" download>rules.csv</a> <small>12,000 rows</small><p>12 configurations on each rule-only stress seed.</p></div>
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/results/trajectories.jsonl.gz" download>trajectories.jsonl.gz</a> <small>960 records</small><p>Pilot states, choices, balances and lost job IDs.</p></div>
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/results/paired.jsonl.gz" download>paired.jsonl.gz</a> <small>960 records</small><p>Compact pilot outcomes and threshold calculations.</p></div>
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/results/sensitivity.jsonl.gz" download>sensitivity.jsonl.gz</a> <small>3,744 records</small><p>Alternative settings, including shifted pool assignments.</p></div>
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/results/live_validation.json" download>live_validation.json</a> <small>391 bytes</small><p>Replayed batch and call counts with file hashes.</p></div>
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/results/exact.txt" download>exact.txt</a> <small>1,077 bytes</small><p>Exact two-office enumeration and control checks.</p></div>
+<div class="v-item"><a href="https://github.com/tuanminhpham/shared-safeguards-bench/raw/refs/heads/main/pilots/l5g/base/lock.json" download>lock.json</a> <small>384 bytes</small><p>Selected rule and implementation hashes.</p></div>
+</div></details>
+<p><a href="#reproduce">Reproduce the study</a> · <a href="L5G_Reproducible.zip" download>Download the complete archive</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5g/raw">Inspect the original model records</a></p>
+</section>
+</main>
+<footer><div class="shell"><a href="../">← Shared Safeguards Bench</a><a href="../l5f/">Previous pilot · L5F</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5g">Experiment source ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

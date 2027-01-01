@@ -1,0 +1,3 @@
+dataset,worlds,trajectories,lower_bound_positive,mean_lb,mix_and_all_three,mix_only,mix_rescue_all,all_15_same_Z
+pilot,48,960,46,0.1105535255,24,0,1,38
+validation,1296,19440,1162,0.0967296611,558,12,8,994

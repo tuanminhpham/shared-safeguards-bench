@@ -1,0 +1,12 @@
+{
+  "censored": 0,
+  "sha256": {
+    "live.json": "fd890b76ac4d97dda5b10b93c93fd1e4e92eb4e9ac4c0eff32de9e1ca9d9e207",
+    "live.jsonl": "c80218188e50e9e18237eba7a97ae2eb5ea1b3c89712b7c9926e7782d2b420de",
+    "loop-4i.jsonl": "53853e9ade6bb9de6e74e53066f748608f90aaeefeeb3f1eefcd7f743e46ef73"
+  },
+  "timeouts": 0,
+  "verified_batches": 108,
+  "verified_calls": 432,
+  "verified_worlds": 9
+}

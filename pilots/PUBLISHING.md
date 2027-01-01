@@ -1,6 +1,6 @@
 # Pilot reports
 
-For each new pilot, publish an English report at `docs/<pilot>/index.html` and link it from the simulator, the other study pages and the repository README. Keep the HTML readable without JavaScript. Use [L5D](../docs/l5d/index.html), [L5E](../docs/l5e/index.html) and [L5F](../docs/l5f/index.html) as working examples.
+For each new pilot, publish an English report at `docs/<pilot>/index.html` and link it from the simulator, the other study pages and the repository README. Keep the HTML readable without JavaScript. Use [L5D](../docs/l5d/index.html), [L5E](../docs/l5e/index.html), [L5F](../docs/l5f/index.html) and [L5G](../docs/l5g/index.html) as working examples.
 
 ## Put the findings first
 
@@ -23,3 +23,5 @@ For L5D, run `python3 pilots/build_l5d_pages.py` from a clean checkout. The scri
 For L5E, run `python3 -B pilots/build_l5e_pages.py` under CPython 3.12. The script verifies the manifest and regenerates both downloads, batch data and 20 CSV tables. Reconcile the static report with these records. In `pilots/l5e`, run `bash replay.sh` to replay the frozen decisions, check the thread records and compare the result files.
 
 For L5F, run `python3 -B pilots/build_l5f_pages.py` under CPython 3.12. Check the archive digest, the English guide and the 32 CSV tables. In `pilots/l5f`, run `bash tests.sh` and `bash replay.sh raw reproduced`. Preserve the original bilingual test stimuli. Keep the primary panel separate from all later prompt and model changes.
+
+For L5G, run `python3 -B pilots/build_l5g_pages.py` under CPython 3.12. Compare the checksum with the report and check the 48 paired traces and 56 browser tables. The three largest CSV files stay in the study directory and its downloadable archive. After extraction, run `bash smoke.sh quick` and `bash replay.sh raw reconstructed` from the L5G folder. Keep the 48 pilot worlds, 1,296 additional worlds and three timing runs separate.

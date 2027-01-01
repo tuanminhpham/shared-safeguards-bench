@@ -1,0 +1,9 @@
+{
+  "chosen": "R1",
+  "hashes": {
+    "world.py": "eb95fbff0cab2213eaad989cd96d94cb22ae80d7b4e5acc693ff4991909ba18b",
+    "controls.py": "7a9d9d03bc20dfd3bd09ae346bbaafbf2cce479a2cb5cec99e07292695266e4b",
+    "cards.py": "cff3084cbb5db7dbee378060b42ea801d30b26ee158c50ed56352bee20e3cbcf",
+    "rules_check.py": "19168d9f4309f9243f92f95581b72632f3c426ae084e8eacaf6932b55c8c93cc"
+  }
+}
