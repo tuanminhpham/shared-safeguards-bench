@@ -1,0 +1,23 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": 9,
+  "models": {
+    "0.5": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "1.5": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "numpy": "2.3.5",
+  "llama": "0.3.16",
+  "clock": "namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)",
+  "threads": 8,
+  "0.5": {
+    "load_ns": 696644686,
+    "yes": 9454,
+    "no": 2753
+  },
+  "1.5": {
+    "load_ns": 2405032264,
+    "yes": 9454,
+    "no": 2753
+  }
+}

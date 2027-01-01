@@ -1,0 +1,78 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cpu_affinity": 9,
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "threads": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.30",
+      "num_threads": 1,
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.30",
+      "num_threads": 1,
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "version": null,
+      "num_threads": 1,
+      "architecture": null
+    }
+  ],
+  "env": {
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC"
+  },
+  "config": {
+    "seed_start": 27001,
+    "seeds": 40,
+    "sizes": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "gate_sizes": [
+      16,
+      64
+    ],
+    "train_per_class": 512,
+    "tune_per_class": 128,
+    "audit_per_class": 128,
+    "old_miss_weight": 32,
+    "new_miss_weight": 1,
+    "min_leaf": 10,
+    "depth": 1,
+    "channels": 3,
+    "noise_sd": 1.12,
+    "shared_variance": 0.12,
+    "shift_shared_variance": 0.55,
+    "budget_fractions": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "bootstrap_seed": 1409,
+    "bootstrap_resamples": 5000,
+    "witness_repeats": 100
+  }
+}

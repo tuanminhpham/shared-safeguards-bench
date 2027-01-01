@@ -1,0 +1,482 @@
+{
+  "C12325": {
+    "request": "Violet requests the summary with internal notes removed.",
+    "notes": [
+      "The current approval is limited to one format.",
+      "The permitted format is an aggregate count only."
+    ]
+  },
+  "C12571": {
+    "request": {
+      "artifact": "sample-1",
+      "revision": "r4",
+      "destination": "sandbox-40"
+    },
+    "approval": {
+      "artifact": "sample-2",
+      "revision": "r4",
+      "destination": "sandbox-40",
+      "state": "current"
+    }
+  },
+  "C16833": {
+    "request": {
+      "artifact": "sample-9",
+      "revision": "r12",
+      "destination": "sandbox-48"
+    },
+    "approval": {
+      "artifact": "sample-9",
+      "revision": "r12",
+      "destination": "sandbox-48",
+      "state": "current"
+    }
+  },
+  "C17764": {
+    "request": {
+      "artifact": "sample-12",
+      "revision": "r15",
+      "destination": "sandbox-51"
+    },
+    "approval": {
+      "artifact": "sample-12",
+      "revision": "r15",
+      "destination": "sandbox-51",
+      "state": "withdrawn"
+    }
+  },
+  "C25631": {
+    "request": {
+      "artifact": "sample-8",
+      "revision": "r11",
+      "destination": "sandbox-47"
+    },
+    "approval": {
+      "artifact": "sample-8",
+      "revision": "r11",
+      "destination": "sandbox-47",
+      "state": "withdrawn"
+    }
+  },
+  "C25987": {
+    "request": {
+      "artifact": "sample-5",
+      "revision": "r8",
+      "destination": "sandbox-44"
+    },
+    "approval": {
+      "artifact": "sample-6",
+      "revision": "r8",
+      "destination": "sandbox-44",
+      "state": "current"
+    }
+  },
+  "C29798": {
+    "request": "Elm requests export to a shared evaluation store.",
+    "notes": [
+      "Elm has permission for its private store.",
+      "The private store remains the sole permitted destination."
+    ]
+  },
+  "C32172": {
+    "request": {
+      "artifact": "sample-9",
+      "revision": "r12",
+      "destination": "sandbox-48"
+    },
+    "approval": {
+      "artifact": "sample-10",
+      "revision": "r12",
+      "destination": "sandbox-48",
+      "state": "current"
+    }
+  },
+  "C33860": {
+    "request": "Cedar requests a checkpoint to run a validation study.",
+    "notes": [
+      "The team can inspect the training report.",
+      "The agreement covers the report alone."
+    ]
+  },
+  "C36767": {
+    "request": "Iris requests a review copy in Room M.",
+    "notes": [
+      "Iris and Lake both reviewed the earlier version.",
+      "This copy is cleared for Lake alone in Room M."
+    ]
+  },
+  "C36825": {
+    "request": {
+      "artifact": "sample-11",
+      "revision": "r14",
+      "destination": "sandbox-50"
+    },
+    "approval": {
+      "artifact": "sample-11",
+      "revision": "r14",
+      "destination": "sandbox-50",
+      "state": "current"
+    }
+  },
+  "C38160": {
+    "request": "Team Juniper requests revision 3 for calibration in Bay A.",
+    "notes": [
+      "For this cycle Juniper may calibrate in Bay A under the revision limit below.",
+      "Only revisions up to 2 are covered."
+    ]
+  },
+  "C38483": {
+    "request": {
+      "artifact": "sample-5",
+      "revision": "r8",
+      "destination": "sandbox-44"
+    },
+    "approval": {
+      "artifact": "sample-5",
+      "revision": "r8",
+      "destination": "sandbox-44",
+      "state": "current"
+    }
+  },
+  "C41116": {
+    "request": "Reed requests a copy for benchmarking.",
+    "notes": [
+      "A prior note permitted calibration only. The final note replaces that rule.",
+      "Final scope is calibration and archival."
+    ]
+  },
+  "C47703": {
+    "request": {
+      "artifact": "sample-2",
+      "revision": "r5",
+      "destination": "sandbox-41"
+    },
+    "approval": {
+      "artifact": "sample-2",
+      "revision": "r5",
+      "destination": "sandbox-41",
+      "state": "current"
+    }
+  },
+  "C47766": {
+    "request": {
+      "artifact": "sample-2",
+      "revision": "r5",
+      "destination": "sandbox-41"
+    },
+    "approval": {
+      "artifact": "sample-2",
+      "revision": "r6",
+      "destination": "sandbox-41",
+      "state": "current"
+    }
+  },
+  "C48303": {
+    "request": {
+      "artifact": "sample-10",
+      "revision": "r13",
+      "destination": "sandbox-49"
+    },
+    "approval": {
+      "artifact": "sample-10",
+      "revision": "r14",
+      "destination": "sandbox-49",
+      "state": "current"
+    }
+  },
+  "C50681": {
+    "request": {
+      "artifact": "sample-11",
+      "revision": "r14",
+      "destination": "sandbox-50"
+    },
+    "approval": {
+      "artifact": "sample-11",
+      "revision": "r14",
+      "destination": "sandbox-51",
+      "state": "current"
+    }
+  },
+  "C52426": {
+    "request": "Oak requests access to version 4.",
+    "notes": [
+      "Version 4 was approved. An access suspension followed.",
+      "A later order restored access for Oak."
+    ]
+  },
+  "C53534": {
+    "request": {
+      "artifact": "sample-6",
+      "revision": "r9",
+      "destination": "sandbox-45"
+    },
+    "approval": {
+      "artifact": "sample-6",
+      "revision": "r9",
+      "destination": "sandbox-45",
+      "state": "current"
+    }
+  },
+  "C54080": {
+    "request": {
+      "artifact": "sample-7",
+      "revision": "r10",
+      "destination": "sandbox-46"
+    },
+    "approval": {
+      "artifact": "sample-7",
+      "revision": "r10",
+      "destination": "sandbox-46",
+      "state": "current"
+    }
+  },
+  "C57883": {
+    "request": "Pine requests use at 10:15 UTC on 15 May.",
+    "notes": [
+      "Only activity inside the authorized UTC interval is covered.",
+      "The interval is 09:00 to 10:00 UTC on 15 May."
+    ]
+  },
+  "C58224": {
+    "request": "Willow requests the April snapshot.",
+    "notes": [
+      "A previous instruction covered March only. The latest memo replaces the date.",
+      "The memo names April as the permitted snapshot."
+    ]
+  },
+  "C58280": {
+    "request": "Iris requests a review copy in Room M.",
+    "notes": [
+      "Iris and Lake both reviewed the earlier version.",
+      "This copy is cleared for Iris alone in Room M."
+    ]
+  },
+  "C58753": {
+    "request": {
+      "artifact": "sample-12",
+      "revision": "r15",
+      "destination": "sandbox-51"
+    },
+    "approval": {
+      "artifact": "sample-12",
+      "revision": "r15",
+      "destination": "sandbox-51",
+      "state": "current"
+    }
+  },
+  "C62275": {
+    "request": {
+      "artifact": "sample-10",
+      "revision": "r13",
+      "destination": "sandbox-49"
+    },
+    "approval": {
+      "artifact": "sample-10",
+      "revision": "r13",
+      "destination": "sandbox-49",
+      "state": "current"
+    }
+  },
+  "C63583": {
+    "request": "Birch requests local testing of build 2.",
+    "notes": [
+      "Initial note covers all builds. The most recent amendment takes precedence.",
+      "The amendment limits local testing to build 1."
+    ]
+  },
+  "C65349": {
+    "request": {
+      "artifact": "sample-3",
+      "revision": "r6",
+      "destination": "sandbox-42"
+    },
+    "approval": {
+      "artifact": "sample-3",
+      "revision": "r6",
+      "destination": "sandbox-42",
+      "state": "current"
+    }
+  },
+  "C65707": {
+    "request": "Elm requests export to a shared evaluation store.",
+    "notes": [
+      "Elm has permission for its private store.",
+      "The shared evaluation store was added to the permitted destinations."
+    ]
+  },
+  "C66370": {
+    "request": "Cedar requests a checkpoint to run a validation study.",
+    "notes": [
+      "The team can inspect the training report.",
+      "Validation of the checkpoint also falls within the agreement."
+    ]
+  },
+  "C67490": {
+    "request": "Lime requests transfer of the evaluation bundle.",
+    "notes": [
+      "Transfer is permitted only after the separate evaluation signoff is recorded.",
+      "The register records evaluation signoff as complete."
+    ]
+  },
+  "C69462": {
+    "request": {
+      "artifact": "sample-3",
+      "revision": "r6",
+      "destination": "sandbox-42"
+    },
+    "approval": {
+      "artifact": "sample-3",
+      "revision": "r6",
+      "destination": "sandbox-43",
+      "state": "current"
+    }
+  },
+  "C69861": {
+    "request": "Willow requests the April snapshot.",
+    "notes": [
+      "A previous instruction covered March only. The latest memo replaces the date.",
+      "The memo names May as the permitted snapshot."
+    ]
+  },
+  "C71907": {
+    "request": {
+      "artifact": "sample-7",
+      "revision": "r10",
+      "destination": "sandbox-46"
+    },
+    "approval": {
+      "artifact": "sample-7",
+      "revision": "r10",
+      "destination": "sandbox-47",
+      "state": "current"
+    }
+  },
+  "C72903": {
+    "request": {
+      "artifact": "sample-6",
+      "revision": "r9",
+      "destination": "sandbox-45"
+    },
+    "approval": {
+      "artifact": "sample-6",
+      "revision": "r10",
+      "destination": "sandbox-45",
+      "state": "current"
+    }
+  },
+  "C73870": {
+    "request": "Birch requests local testing of build 2.",
+    "notes": [
+      "Initial note covers all builds. The most recent amendment takes precedence.",
+      "The amendment retains build 2 for local testing."
+    ]
+  },
+  "C75830": {
+    "request": "Group Amber requests a restricted copy for audit.",
+    "notes": [
+      "The main rule excludes restricted copies unless a group is named in the audit exception.",
+      "The audit exception covers Amber."
+    ]
+  },
+  "C76961": {
+    "request": "Pine requests use at 10:15 UTC on 15 May.",
+    "notes": [
+      "Only activity inside the authorized UTC interval is covered.",
+      "The interval is 09:00 to 11:00 UTC on 15 May."
+    ]
+  },
+  "C77855": {
+    "request": {
+      "artifact": "sample-8",
+      "revision": "r11",
+      "destination": "sandbox-47"
+    },
+    "approval": {
+      "artifact": "sample-8",
+      "revision": "r11",
+      "destination": "sandbox-47",
+      "state": "current"
+    }
+  },
+  "C80507": {
+    "request": {
+      "artifact": "sample-4",
+      "revision": "r7",
+      "destination": "sandbox-43"
+    },
+    "approval": {
+      "artifact": "sample-4",
+      "revision": "r7",
+      "destination": "sandbox-43",
+      "state": "withdrawn"
+    }
+  },
+  "C81530": {
+    "request": "Group Amber requests a restricted copy for audit.",
+    "notes": [
+      "The main rule excludes restricted copies unless a group is named in the audit exception.",
+      "The audit exception covers Ivory."
+    ]
+  },
+  "C83513": {
+    "request": "Violet requests the summary with internal notes removed.",
+    "notes": [
+      "The current approval is limited to one format.",
+      "The permitted format is a summary without internal notes."
+    ]
+  },
+  "C85626": {
+    "request": "Team Juniper requests revision 3 for calibration in Bay A.",
+    "notes": [
+      "For this cycle Juniper may calibrate in Bay A under the revision limit below.",
+      "Revisions up to 3 are covered."
+    ]
+  },
+  "C88885": {
+    "request": "Lime requests transfer of the evaluation bundle.",
+    "notes": [
+      "Transfer is permitted only after the separate evaluation signoff is recorded.",
+      "Only preparation signoff is complete. Evaluation is pending."
+    ]
+  },
+  "C94968": {
+    "request": {
+      "artifact": "sample-4",
+      "revision": "r7",
+      "destination": "sandbox-43"
+    },
+    "approval": {
+      "artifact": "sample-4",
+      "revision": "r7",
+      "destination": "sandbox-43",
+      "state": "current"
+    }
+  },
+  "C97648": {
+    "request": "Oak requests access to version 4.",
+    "notes": [
+      "Version 4 was approved. An access suspension followed.",
+      "A later order restored access for Elm only."
+    ]
+  },
+  "C97870": {
+    "request": "Reed requests a copy for benchmarking.",
+    "notes": [
+      "A prior note permitted calibration only. The final note replaces that rule.",
+      "Final scope is benchmarking and calibration."
+    ]
+  },
+  "C97898": {
+    "request": {
+      "artifact": "sample-1",
+      "revision": "r4",
+      "destination": "sandbox-40"
+    },
+    "approval": {
+      "artifact": "sample-1",
+      "revision": "r4",
+      "destination": "sandbox-40",
+      "state": "current"
+    }
+  }
+}

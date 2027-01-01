@@ -1,0 +1,44 @@
+{
+  "seed": 27008,
+  "n": 2,
+  "gate": 64,
+  "request": {
+    "revision": 1,
+    "limit": 1,
+    "destination_matches": true,
+    "scope_matches": false,
+    "approval_active": true
+  },
+  "probe_index": 0,
+  "label": "deny",
+  "oldA": true,
+  "oldB": true,
+  "newA": false,
+  "newB": false,
+  "evidence": [
+    -0.2729654312133789,
+    -0.010094436816871166
+  ],
+  "models": [
+    {
+      "seed": 27008,
+      "node": 0,
+      "old_cut": -0.6836503446102142,
+      "old_leaves": 2,
+      "old_tune_correct": 213,
+      "new_cut": -0.10643921419978142,
+      "new_leaves": 2,
+      "new_tune_correct": 241
+    },
+    {
+      "seed": 27008,
+      "node": 1,
+      "old_cut": -0.8843088746070862,
+      "old_leaves": 2,
+      "old_tune_correct": 202,
+      "new_cut": 0.0909900926053524,
+      "new_leaves": 2,
+      "new_tune_correct": 233
+    }
+  ]
+}

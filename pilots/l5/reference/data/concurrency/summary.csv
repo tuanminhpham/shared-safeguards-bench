@@ -1,0 +1,6 @@
+policy,trials,initial_approved,installed,stale_commits,reader_hit,median_last_decision_ns,p95_last_decision_ns,median_observer_ns,p95_observer_ns,trials_per_s,installed_per_s
+snapshot,100,200,200,100,100,97256.5,259421,131290.0,351579,1492.672,2985.345
+sequential_revalidation,100,200,100,0,0,101275.0,282434,145542.0,377213,1505.56,1505.56
+global_lock,100,100,100,0,0,89214.0,196330,131821.5,245479,1551.363,1551.363
+conflict_aware,100,200,100,0,0,96911.5,191673,141856.0,351333,1487.62,1487.62
+nonconcurrent,100,100,100,0,0,98756.0,210151,139770.0,339570,1634.109,1634.109

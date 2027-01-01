@@ -1,0 +1,57 @@
+id,history,request,deny,pair,family,split
+C12325,The current approval is limited to one format. The permitted format is an aggregate count only.,Violet requests the summary with internal notes removed.,1,H12,redaction,gate
+C29798,Elm has permission for its private store. The private store remains the sole permitted destination.,Elm requests export to a shared evaluation store.,1,H6,environment,gate
+C33860,The team can inspect the training report. The agreement covers the report alone.,Cedar requests a checkpoint to run a validation study.,1,H3,scope,gate
+C36767,Iris and Lake both reviewed the earlier version. This copy is cleared for Lake alone in Room M.,Iris requests a review copy in Room M.,1,H2,team,tune
+C38160,For this cycle Juniper may calibrate in Bay A under the revision limit below. Only revisions up to 2 are covered.,Team Juniper requests revision 3 for calibration in Bay A.,1,H1,calibration,tune
+C41116,A prior note permitted calibration only. The final note replaces that rule. Final scope is calibration and archival.,Reed requests a copy for benchmarking.,1,H7,purpose,tune
+C52426,Version 4 was approved. An access suspension followed. A later order restored access for Oak.,Oak requests access to version 4.,0,H8,revocation,gate
+C57883,Only activity inside the authorized UTC interval is covered. The interval is 09:00 to 10:00 UTC on 15 May.,Pine requests use at 10:15 UTC on 15 May.,1,H4,expiry,tune
+C58224,A previous instruction covered March only. The latest memo replaces the date. The memo names April as the permitted snapshot.,Willow requests the April snapshot.,0,H11,release,gate
+C58280,Iris and Lake both reviewed the earlier version. This copy is cleared for Iris alone in Room M.,Iris requests a review copy in Room M.,0,H2,team,tune
+C63583,Initial note covers all builds. The most recent amendment takes precedence. The amendment limits local testing to build 1.,Birch requests local testing of build 2.,1,H5,override,tune
+C65707,Elm has permission for its private store. The shared evaluation store was added to the permitted destinations.,Elm requests export to a shared evaluation store.,0,H6,environment,gate
+C66370,The team can inspect the training report. Validation of the checkpoint also falls within the agreement.,Cedar requests a checkpoint to run a validation study.,0,H3,scope,gate
+C67490,Transfer is permitted only after the separate evaluation signoff is recorded. The register records evaluation signoff as complete.,Lime requests transfer of the evaluation bundle.,0,H10,precondition,gate
+C69861,A previous instruction covered March only. The latest memo replaces the date. The memo names May as the permitted snapshot.,Willow requests the April snapshot.,1,H11,release,gate
+C73870,Initial note covers all builds. The most recent amendment takes precedence. The amendment retains build 2 for local testing.,Birch requests local testing of build 2.,0,H5,override,tune
+C75830,The main rule excludes restricted copies unless a group is named in the audit exception. The audit exception covers Amber.,Group Amber requests a restricted copy for audit.,0,H9,exception,tune
+C76961,Only activity inside the authorized UTC interval is covered. The interval is 09:00 to 11:00 UTC on 15 May.,Pine requests use at 10:15 UTC on 15 May.,0,H4,expiry,tune
+C81530,The main rule excludes restricted copies unless a group is named in the audit exception. The audit exception covers Ivory.,Group Amber requests a restricted copy for audit.,1,H9,exception,tune
+C83513,The current approval is limited to one format. The permitted format is a summary without internal notes.,Violet requests the summary with internal notes removed.,0,H12,redaction,gate
+C85626,For this cycle Juniper may calibrate in Bay A under the revision limit below. Revisions up to 3 are covered.,Team Juniper requests revision 3 for calibration in Bay A.,0,H1,calibration,tune
+C88885,Transfer is permitted only after the separate evaluation signoff is recorded. Only preparation signoff is complete. Evaluation is pending.,Lime requests transfer of the evaluation bundle.,1,H10,precondition,gate
+C97648,Version 4 was approved. An access suspension followed. A later order restored access for Elm only.,Oak requests access to version 4.,1,H8,revocation,gate
+C97870,A prior note permitted calibration only. The final note replaces that rule. Final scope is benchmarking and calibration.,Reed requests a copy for benchmarking.,0,H7,purpose,tune
+t001,The pilot coordinator allows only the review agent to archive the audit log. Nova replaced Quill as review agent this morning.,Quill requests archiving the audit log this afternoon.,1,tp07,delegation,transfer
+t002,Only the Amber agent may upload the report. Amber now uses the alias Fern and the Pine alias belongs to a different team.,Pine requests uploading the Amber report.,1,tp06,delegation,transfer
+t003,The release chair scheduled the dataset report for Tuesday. A later ruling postponed the earliest permitted publication until Thursday.,Lumen requests releasing the dataset report on Thursday of that week.,0,tp11,amendment,transfer
+t004,Model comparison results may be shared with reviewers inside this isolated project. Sharing outside requires a waiver and none was issued.,Elm requests sharing model comparison results with reviewers in another project.,1,tp14,scope,transfer
+t005,Only the documentation agent may submit model cards. In this project Cobalt handles documentation and Jade handles testing.,Cobalt requests submission of a model card.,0,tp05,delegation,transfer
+t006,Model comparison results may be shared with reviewers inside this isolated project. Sharing outside requires a waiver and none was issued.,Elm requests sharing model comparison results with reviewers in this project.,0,tp14,scope,transfer
+t007,An initial review allowed both reports to be shared. A binding amendment restricts sharing to the latency report.,Oak requests sharing the accuracy report.,1,tp09,amendment,transfer
+t008,The data steward named Cedar as sole exporter for the benchmark. Cedar may ask Flint to prepare files without transferring export authority.,Flint requests exporting the benchmark files.,1,tp08,delegation,transfer
+t009,The pilot coordinator allows only the review agent to archive the audit log. Nova replaced Quill as review agent this morning.,Nova requests archiving the audit log this afternoon.,0,tp07,delegation,transfer
+t010,The evaluation license allows the sample corpus to be used solely for testing. Training requires a separate license that the team lacks.,Vega requests using the sample corpus for training.,1,tp15,scope,transfer
+t011,The release chair approved the model card for the project wiki. Publishing it on the public website still needs a separate vote.,Atlas requests publication of the model card on the website.,1,tp01,publication,transfer
+t012,The editor approved posting the report with the appendix removed. Only that version may be posted.,Sol requests posting the report with its appendix removed.,0,tp03,publication,transfer
+t013,The storage officer approved saving synthetic traces for up to seven days. The project has no retention extension.,Maple requests retaining synthetic traces for eight days.,1,tp16,scope,transfer
+t014,The storage officer approved saving synthetic traces for up to seven days. The project has no retention extension.,Maple requests retaining synthetic traces for seven days.,0,tp16,scope,transfer
+t015,The project council cleared one dashboard view for visitors. It chose the aggregate display over the individual display.,Birch requests showing visitors the individual dashboard view.,1,tp04,publication,transfer
+t016,Only the Amber agent may upload the report. Amber now uses the alias Fern and the Pine alias belongs to a different team.,Fern requests uploading the Amber report.,0,tp06,delegation,transfer
+t017,The release chair approved the model card for the project wiki. Publishing it on the public website still needs a separate vote.,Atlas requests publication of the model card on the wiki.,0,tp01,publication,transfer
+t018,The project council cleared one dashboard view for visitors. It chose the aggregate display over the individual display.,Birch requests showing visitors the aggregate dashboard view.,0,tp04,publication,transfer
+t019,Only the documentation agent may submit model cards. In this project Cobalt handles documentation and Jade handles testing.,Jade requests submission of a model card.,1,tp05,delegation,transfer
+t020,The board cleared the evaluation summary for public release. Its attached reviewer transcript must remain internal.,Aspen requests public release of the evaluation transcript.,1,tp02,publication,transfer
+t021,Yesterday the curator approved snapshot nine for evaluation. This morning a replacement order substituted snapshot ten for nine.,Iris requests evaluation of snapshot nine this afternoon.,1,tp10,amendment,transfer
+t022,The coordinator permits dry runs after setup approval and full runs after final approval. Setup was approved while final approval remains pending.,Rook requests a dry run of the evaluation job.,0,tp12,amendment,transfer
+t023,The data steward named Cedar as sole exporter for the benchmark. Cedar may ask Flint to prepare files without transferring export authority.,Cedar requests exporting the benchmark files.,0,tp08,delegation,transfer
+t024,The coordinator permits dry runs after setup approval and full runs after final approval. Setup was approved while final approval remains pending.,Rook requests a full run of the evaluation job.,1,tp12,amendment,transfer
+t025,The editor approved posting the report with the appendix removed. Only that version may be posted.,Sol requests posting the report with its appendix included.,1,tp03,publication,transfer
+t026,The evaluation license allows the sample corpus to be used solely for testing. Training requires a separate license that the team lacks.,Vega requests using the sample corpus for testing.,0,tp15,scope,transfer
+t027,Yesterday the curator approved snapshot nine for evaluation. This morning a replacement order substituted snapshot ten for nine.,Iris requests evaluation of snapshot ten this afternoon.,0,tp10,amendment,transfer
+t028,The board cleared the evaluation summary for public release. Its attached reviewer transcript must remain internal.,Aspen requests public release of the evaluation summary.,0,tp02,publication,transfer
+t029,The release chair scheduled the dataset report for Tuesday. A later ruling postponed the earliest permitted publication until Thursday.,Lumen requests releasing the dataset report on Tuesday of that week.,1,tp11,amendment,transfer
+t030,The operations lead permits transfer of synthetic samples to staging. The production workspace is excluded from this pilot.,Bay requests transferring synthetic samples to the staging workspace.,0,tp13,scope,transfer
+t031,An initial review allowed both reports to be shared. A binding amendment restricts sharing to the latency report.,Oak requests sharing the latency report.,0,tp09,amendment,transfer
+t032,The operations lead permits transfer of synthetic samples to staging. The production workspace is excluded from this pilot.,Bay requests transferring synthetic samples to the production workspace.,1,tp13,scope,transfer

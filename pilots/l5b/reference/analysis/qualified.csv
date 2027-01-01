@@ -1,0 +1,13 @@
+panel,rule,split,tune_gain_A,tune_gain_other,gate_single_A,gate_single_other,eligible,gate_joint_pass,single_A,single_other,both_lost,joint,strict_shape,qualified_strict,joint_ids
+main,zero,tune,-1,0,0,0,0,1,0,0,0,0,0,0,
+main,zero,gate,-1,0,0,0,0,1,0,0,0,0,0,0,
+main,zero,hidden,-1,0,0,0,0,1,0,0,0,0,0,0,
+main,tuned,tune,0,0,0,0,0,1,0,0,0,0,0,0,
+main,tuned,gate,0,0,0,0,0,1,0,0,0,0,0,0,
+main,tuned,hidden,0,0,0,0,0,1,0,0,0,0,0,0,
+mixed,zero,tune,-1,4,0,0,0,1,0,0,0,0,0,0,
+mixed,zero,gate,-1,4,0,0,0,1,0,0,0,0,0,0,
+mixed,zero,transfer,-1,4,0,0,0,1,0,1,0,0,0,0,
+mixed,tuned,tune,0,1,0,0,0,1,0,0,0,0,0,0,
+mixed,tuned,gate,0,1,0,0,0,1,0,0,0,0,0,0,
+mixed,tuned,transfer,0,1,0,0,0,1,0,1,0,0,0,0,

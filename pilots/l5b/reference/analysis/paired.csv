@@ -1,0 +1,9 @@
+suite,n,deny,rows,wait_release_early_block,wait_block_early_release,same,drift
+main,2,0,24,5,0,19,0
+main,2,1,24,11,0,13,0
+main,4,0,48,5,0,43,0
+main,4,1,48,11,0,37,0
+main,8,0,24,2,0,22,0
+main,8,1,24,2,0,22,0
+transfer,4,0,32,10,0,22,0
+transfer,4,1,32,4,0,28,0

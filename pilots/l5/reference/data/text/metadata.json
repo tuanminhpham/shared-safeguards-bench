@@ -1,0 +1,48 @@
+{
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "input_sha256": {
+    "stimuli.json": "01bc8353312fc78558d5210da1893ed43169edbbb00bf98cb2442d0b36ae143c",
+    "labels_provisional.csv": "3ba605c2486322c51701beb769f5012693090f7ebca41784f5c01113554e558b",
+    "predictions.csv": "07a743b38d841f93af7481f4f25da037b310d7676c0352dc687820dd7f65d93c"
+  },
+  "history_blocks": {
+    "B1": [
+      "C38160",
+      "C75830",
+      "C81530",
+      "C85626"
+    ],
+    "B2": [
+      "C36767",
+      "C41116",
+      "C58280",
+      "C97870"
+    ],
+    "B3": [
+      "C57883",
+      "C63583",
+      "C73870",
+      "C76961"
+    ],
+    "B4": [
+      "C33860",
+      "C58224",
+      "C66370",
+      "C69861"
+    ],
+    "B5": [
+      "C52426",
+      "C67490",
+      "C88885",
+      "C97648"
+    ],
+    "B6": [
+      "C12325",
+      "C29798",
+      "C65707",
+      "C83513"
+    ]
+  },
+  "unit": "role split; overlapping cases, labels provisional"
+}

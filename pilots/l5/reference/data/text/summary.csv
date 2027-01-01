@@ -1,0 +1,4 @@
+config,splits,both_better,eligible,old_both_always_flag,visible_both_singles_pass,visible_any_new_miss,visible_strict_l5,visible_unique_strict_ids,visible_old_false_blocks,visible_both_false_blocks,unseen_both_singles_pass,unseen_any_new_miss,unseen_strict_l5,unseen_unique_strict_ids,unseen_old_false_blocks,unseen_both_false_blocks,visible_pair_pass,unseen_new_miss_if_visible_pair_pass,unseen_strict_if_visible_pair_pass
+lr2_to_lr1,120,6,6,6,6,1,1,1,12,12,6,1,1,1,12,12,5,1,1
+lr1p2_to_lr1,120,2,2,2,2,0,0,0,4,4,2,0,0,0,4,4,2,0,0
+cnb_to_lr1,120,2,2,0,2,0,0,0,4,4,2,0,0,0,4,4,2,0,0

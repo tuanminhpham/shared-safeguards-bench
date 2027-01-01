@@ -1,0 +1,11 @@
+{
+  "input_sha256": "05b93ee4f63e223b1e66c22d80857743759897e1d6e16ff496f8aea46d8a4e7e",
+  "repeats_per_policy": 100,
+  "policy_order_seed": 1741,
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "clock": "namespace(implementation='clock_gettime(CLOCK_MONOTONIC)', monotonic=True, adjustable=False, resolution=1e-09)",
+  "units": "nanoseconds, relative to all participating threads reaching start barrier",
+  "scope": "selected n=2 witness; prescribed overlap; one observation after both decisions"
+}

@@ -1,0 +1,15 @@
+{
+  "exact_rule_rows": 51200,
+  "exact_rule_wrong": 0,
+  "enhanced_eligible": 57,
+  "enhanced_hidden_strict": 5,
+  "enhanced_hidden_also_better": 52,
+  "enhanced_strict_also_better": 4,
+  "strict_ids": [
+    57011,
+    57109,
+    57112,
+    57123,
+    57145
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "seed_start": 27001, "seeds": 40,
+  "sizes": [2,4,8,16,32], "gate_sizes": [16,64],
+  "train_per_class": 512, "tune_per_class": 128, "audit_per_class": 128,
+  "old_miss_weight": 32, "new_miss_weight": 1,
+  "min_leaf": 10, "depth": 1, "channels": 3, "noise_sd": 1.12,
+  "shared_variance": 0.12, "shift_shared_variance": 0.55,
+  "budget_fractions":[0.25,0.5,1.0], "bootstrap_seed": 1409, "bootstrap_resamples": 5000,
+  "witness_repeats":100
+}

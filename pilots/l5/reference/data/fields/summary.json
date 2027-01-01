@@ -1,0 +1,13 @@
+{
+  "worlds": 200,
+  "tune_both_better": 183,
+  "eligible": 145,
+  "visible_strict": 4,
+  "hidden_strict": 10,
+  "visible_joint_pass": 141,
+  "hidden_strict_after_joint": 9,
+  "hidden_also_better_after_joint": 133,
+  "hidden_strict_and_also_better_after_joint": 8,
+  "first_strict_after_joint": 57006,
+  "first_strict_better": 57006
+}

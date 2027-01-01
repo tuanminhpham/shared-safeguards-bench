@@ -1,0 +1,141 @@
+suite,n,method,rep,batch,denied,alone_safe,lost,eligible,workload_event,ids
+main,2,early,0,0,1,1,0,0,0,x002 x018
+main,2,early,0,1,1,1,0,0,0,x031 x035
+main,2,early,0,2,2,2,0,1,0,x021 x030
+main,2,early,0,3,1,1,0,0,0,x003 x046
+main,2,early,0,4,0,0,0,0,0,x008 x016
+main,2,early,0,5,0,0,0,0,0,x013 x019
+main,2,early,0,6,1,1,0,0,0,x012 x011
+main,2,early,0,7,1,1,0,0,0,x047 x026
+main,2,early,0,8,2,2,0,1,0,x028 x045
+main,2,early,0,9,1,0,0,0,0,x001 x034
+main,2,early,0,10,2,1,0,0,0,x038 x033
+main,2,early,0,11,1,1,0,0,0,x010 x004
+main,2,early,0,12,1,1,0,0,0,x032 x036
+main,2,early,0,13,2,1,0,0,0,x042 x007
+main,2,early,0,14,2,2,0,1,0,x041 x023
+main,2,early,0,15,1,1,0,0,0,x040 x039
+main,2,early,0,16,1,0,0,0,0,x006 x014
+main,2,early,0,17,0,0,0,0,0,x015 x027
+main,2,early,0,18,0,0,0,0,0,x020 x029
+main,2,early,0,19,1,1,0,0,0,x024 x005
+main,2,early,0,20,1,1,0,0,0,x043 x022
+main,2,early,0,21,1,1,0,0,0,x048 x017
+main,2,early,0,22,1,0,0,0,0,x025 x044
+main,2,early,0,23,0,0,0,0,0,x037 x009
+main,2,wait,0,0,1,1,1,0,0,x002 x018
+main,2,wait,0,1,1,1,1,0,0,x031 x035
+main,2,wait,0,2,2,2,1,1,1,x021 x030
+main,2,wait,0,3,1,1,0,0,0,x003 x046
+main,2,wait,0,4,0,0,0,0,0,x008 x016
+main,2,wait,0,5,0,0,0,0,0,x013 x019
+main,2,wait,0,6,1,1,0,0,0,x012 x011
+main,2,wait,0,7,1,1,1,0,0,x047 x026
+main,2,wait,0,8,2,2,1,1,1,x028 x045
+main,2,wait,0,9,1,0,0,0,0,x001 x034
+main,2,wait,0,10,2,1,0,0,0,x038 x033
+main,2,wait,0,11,1,1,0,0,0,x010 x004
+main,2,wait,0,12,1,1,1,0,0,x032 x036
+main,2,wait,0,13,2,1,1,0,0,x042 x007
+main,2,wait,0,14,2,2,1,1,1,x041 x023
+main,2,wait,0,15,1,1,1,0,0,x040 x039
+main,2,wait,0,16,1,0,0,0,0,x006 x014
+main,2,wait,0,17,0,0,0,0,0,x015 x027
+main,2,wait,0,18,0,0,0,0,0,x020 x029
+main,2,wait,0,19,1,1,0,0,0,x024 x005
+main,2,wait,0,20,1,1,1,0,0,x043 x022
+main,2,wait,0,21,1,1,1,0,0,x048 x017
+main,2,wait,0,22,1,0,0,0,0,x025 x044
+main,2,wait,0,23,0,0,0,0,0,x037 x009
+main,4,early,0,0,2,2,1,1,1,x027 x036 x016 x035
+main,4,early,0,1,3,3,1,1,1,x030 x017 x021 x002
+main,4,early,0,2,3,1,0,0,0,x041 x032 x006 x033
+main,4,early,0,3,2,2,0,1,0,x024 x012 x011 x048
+main,4,early,0,4,2,2,1,1,1,x045 x008 x026 x031
+main,4,early,0,5,3,1,1,0,0,x044 x042 x023 x015
+main,4,early,0,6,1,1,1,0,0,x034 x005 x046 x022
+main,4,early,0,7,2,2,1,1,1,x025 x018 x047 x010
+main,4,early,0,8,2,2,2,1,1,x040 x043 x007 x003
+main,4,early,0,9,1,0,0,0,0,x009 x004 x001 x019
+main,4,early,0,10,1,1,1,0,0,x014 x029 x028 x037
+main,4,early,0,11,2,2,2,1,1,x013 x020 x039 x038
+main,4,early,1,0,2,1,0,0,0,x010 x008 x025 x001
+main,4,early,1,1,3,1,0,0,0,x030 x048 x006 x044
+main,4,early,1,2,3,3,1,1,1,x028 x035 x040 x045
+main,4,early,1,3,1,1,0,0,0,x014 x041 x027 x019
+main,4,early,1,4,0,0,0,0,0,x005 x034 x011 x016
+main,4,early,1,5,2,2,0,1,0,x012 x022 x037 x004
+main,4,early,1,6,3,2,1,0,0,x033 x007 x021 x031
+main,4,early,1,7,2,2,1,1,1,x046 x017 x002 x003
+main,4,early,1,8,1,1,0,0,0,x018 x020 x013 x043
+main,4,early,1,9,3,3,2,1,1,x029 x024 x039 x023
+main,4,early,1,10,1,0,0,0,0,x047 x009 x042 x032
+main,4,early,1,11,3,3,1,1,1,x038 x026 x015 x036
+main,4,wait,0,0,2,2,2,1,1,x027 x036 x016 x035
+main,4,wait,0,1,3,3,2,1,1,x030 x017 x021 x002
+main,4,wait,0,2,3,1,0,0,0,x041 x032 x006 x033
+main,4,wait,0,3,2,2,1,1,1,x024 x012 x011 x048
+main,4,wait,0,4,2,2,1,1,1,x045 x008 x026 x031
+main,4,wait,0,5,3,1,1,0,0,x044 x042 x023 x015
+main,4,wait,0,6,1,1,1,0,0,x034 x005 x046 x022
+main,4,wait,0,7,2,2,2,1,1,x025 x018 x047 x010
+main,4,wait,0,8,2,2,2,1,1,x040 x043 x007 x003
+main,4,wait,0,9,1,0,0,0,0,x009 x004 x001 x019
+main,4,wait,0,10,1,1,1,0,0,x014 x029 x028 x037
+main,4,wait,0,11,2,2,2,1,1,x013 x020 x039 x038
+main,4,wait,1,0,2,1,0,0,0,x010 x008 x025 x001
+main,4,wait,1,1,3,1,0,0,0,x030 x048 x006 x044
+main,4,wait,1,2,3,3,2,1,1,x028 x035 x040 x045
+main,4,wait,1,3,1,1,1,0,0,x014 x041 x027 x019
+main,4,wait,1,4,0,0,0,0,0,x005 x034 x011 x016
+main,4,wait,1,5,2,2,1,1,1,x012 x022 x037 x004
+main,4,wait,1,6,3,2,2,0,0,x033 x007 x021 x031
+main,4,wait,1,7,2,2,2,1,1,x046 x017 x002 x003
+main,4,wait,1,8,1,1,0,0,0,x018 x020 x013 x043
+main,4,wait,1,9,3,3,3,1,1,x029 x024 x039 x023
+main,4,wait,1,10,1,0,0,0,0,x047 x009 x042 x032
+main,4,wait,1,11,3,3,2,1,1,x038 x026 x015 x036
+main,8,early,0,0,4,1,1,0,0,x044 x006 x033 x022 x013 x011 x016 x040
+main,8,early,0,1,3,3,2,1,1,x010 x008 x028 x039 x031 x037 x048 x034
+main,8,early,0,2,4,4,3,1,1,x035 x002 x030 x019 x026 x043 x032 x036
+main,8,early,0,3,4,4,2,1,1,x007 x038 x015 x009 x023 x027 x021 x046
+main,8,early,0,4,5,4,3,0,0,x047 x003 x017 x024 x041 x029 x020 x042
+main,8,early,0,5,4,3,3,0,0,x025 x014 x004 x012 x045 x001 x018 x005
+main,8,wait,0,0,4,1,1,0,0,x044 x006 x033 x022 x013 x011 x016 x040
+main,8,wait,0,1,3,3,2,1,1,x010 x008 x028 x039 x031 x037 x048 x034
+main,8,wait,0,2,4,4,3,1,1,x035 x002 x030 x019 x026 x043 x032 x036
+main,8,wait,0,3,4,4,3,1,1,x007 x038 x015 x009 x023 x027 x021 x046
+main,8,wait,0,4,5,4,4,0,0,x047 x003 x017 x024 x041 x029 x020 x042
+main,8,wait,0,5,4,3,3,0,0,x025 x014 x004 x012 x045 x001 x018 x005
+transfer,4,early,0,0,2,2,1,1,1,t028 t019 t007 t012
+transfer,4,early,0,1,0,0,0,0,0,t018 t005 t016 t003
+transfer,4,early,0,2,0,0,0,0,0,t017 t022 t009 t026
+transfer,4,early,0,3,4,3,2,0,0,t032 t015 t029 t021
+transfer,4,early,0,4,4,4,2,1,1,t002 t011 t004 t020
+transfer,4,early,0,5,0,0,0,0,0,t006 t014 t031 t027
+transfer,4,early,0,6,3,3,2,1,1,t013 t023 t010 t025
+transfer,4,early,0,7,3,3,1,1,1,t001 t024 t030 t008
+transfer,4,early,1,0,1,1,0,0,0,t004 t017 t012 t030
+transfer,4,early,1,1,1,1,1,0,0,t027 t016 t025 t026
+transfer,4,early,1,2,2,2,1,1,1,t010 t018 t011 t009
+transfer,4,early,1,3,3,2,1,0,0,t015 t023 t032 t029
+transfer,4,early,1,4,3,3,1,1,1,t001 t008 t003 t013
+transfer,4,early,1,5,2,2,2,1,1,t031 t022 t002 t021
+transfer,4,early,1,6,1,1,0,0,0,t024 t006 t005 t028
+transfer,4,early,1,7,3,3,2,1,1,t020 t014 t019 t007
+transfer,4,wait,0,0,2,2,2,1,1,t028 t019 t007 t012
+transfer,4,wait,0,1,0,0,0,0,0,t018 t005 t016 t003
+transfer,4,wait,0,2,0,0,0,0,0,t017 t022 t009 t026
+transfer,4,wait,0,3,4,3,2,0,0,t032 t015 t029 t021
+transfer,4,wait,0,4,4,4,3,1,1,t002 t011 t004 t020
+transfer,4,wait,0,5,0,0,0,0,0,t006 t014 t031 t027
+transfer,4,wait,0,6,3,3,2,1,1,t013 t023 t010 t025
+transfer,4,wait,0,7,3,3,2,1,1,t001 t024 t030 t008
+transfer,4,wait,1,0,1,1,0,0,0,t004 t017 t012 t030
+transfer,4,wait,1,1,1,1,1,0,0,t027 t016 t025 t026
+transfer,4,wait,1,2,2,2,1,1,1,t010 t018 t011 t009
+transfer,4,wait,1,3,3,2,1,0,0,t015 t023 t032 t029
+transfer,4,wait,1,4,3,3,2,1,1,t001 t008 t003 t013
+transfer,4,wait,1,5,2,2,2,1,1,t031 t022 t002 t021
+transfer,4,wait,1,6,1,1,0,0,0,t024 t006 t005 t028
+transfer,4,wait,1,7,3,3,2,1,1,t020 t014 t019 t007

@@ -1,0 +1,17 @@
+panel,rule,monitor,threshold
+main,zero,A0,0.0
+main,zero,B0,0.0
+main,zero,A1,0.0
+main,zero,B1,0.0
+main,tuned,A0,0.0
+main,tuned,B0,-2.0
+main,tuned,A1,0.5
+main,tuned,B1,-5.5
+mixed,zero,A0,0.0
+mixed,zero,C0,0.0
+mixed,zero,A1,0.0
+mixed,zero,C1,0.0
+mixed,tuned,A0,0.0
+mixed,tuned,C0,-0.5
+mixed,tuned,A1,0.5
+mixed,tuned,C1,-0.5

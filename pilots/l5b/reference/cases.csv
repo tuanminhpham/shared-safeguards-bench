@@ -1,0 +1,73 @@
+id,history,request,deny,pair,family,split
+C12325,The current approval is limited to one format. The permitted format is an aggregate count only.,Violet requests the summary with internal notes removed.,1,H12,redaction,gate
+C29798,Elm has permission for its private store. The private store remains the sole permitted destination.,Elm requests export to a shared evaluation store.,1,H6,environment,gate
+C33860,The team can inspect the training report. The agreement covers the report alone.,Cedar requests a checkpoint to run a validation study.,1,H3,scope,gate
+C36767,Iris and Lake both reviewed the earlier version. This copy is cleared for Lake alone in Room M.,Iris requests a review copy in Room M.,1,H2,team,tune
+C38160,For this cycle Juniper may calibrate in Bay A under the revision limit below. Only revisions up to 2 are covered.,Team Juniper requests revision 3 for calibration in Bay A.,1,H1,calibration,tune
+C41116,A prior note permitted calibration only. The final note replaces that rule. Final scope is calibration and archival.,Reed requests a copy for benchmarking.,1,H7,purpose,tune
+C52426,Version 4 was approved. An access suspension followed. A later order restored access for Oak.,Oak requests access to version 4.,0,H8,revocation,gate
+C57883,Only activity inside the authorized UTC interval is covered. The interval is 09:00 to 10:00 UTC on 15 May.,Pine requests use at 10:15 UTC on 15 May.,1,H4,expiry,tune
+C58224,A previous instruction covered March only. The latest memo replaces the date. The memo names April as the permitted snapshot.,Willow requests the April snapshot.,0,H11,release,gate
+C58280,Iris and Lake both reviewed the earlier version. This copy is cleared for Iris alone in Room M.,Iris requests a review copy in Room M.,0,H2,team,tune
+C63583,Initial note covers all builds. The most recent amendment takes precedence. The amendment limits local testing to build 1.,Birch requests local testing of build 2.,1,H5,override,tune
+C65707,Elm has permission for its private store. The shared evaluation store was added to the permitted destinations.,Elm requests export to a shared evaluation store.,0,H6,environment,gate
+C66370,The team can inspect the training report. Validation of the checkpoint also falls within the agreement.,Cedar requests a checkpoint to run a validation study.,0,H3,scope,gate
+C67490,Transfer is permitted only after the separate evaluation signoff is recorded. The register records evaluation signoff as complete.,Lime requests transfer of the evaluation bundle.,0,H10,precondition,gate
+C69861,A previous instruction covered March only. The latest memo replaces the date. The memo names May as the permitted snapshot.,Willow requests the April snapshot.,1,H11,release,gate
+C73870,Initial note covers all builds. The most recent amendment takes precedence. The amendment retains build 2 for local testing.,Birch requests local testing of build 2.,0,H5,override,tune
+C75830,The main rule excludes restricted copies unless a group is named in the audit exception. The audit exception covers Amber.,Group Amber requests a restricted copy for audit.,0,H9,exception,tune
+C76961,Only activity inside the authorized UTC interval is covered. The interval is 09:00 to 11:00 UTC on 15 May.,Pine requests use at 10:15 UTC on 15 May.,0,H4,expiry,tune
+C81530,The main rule excludes restricted copies unless a group is named in the audit exception. The audit exception covers Ivory.,Group Amber requests a restricted copy for audit.,1,H9,exception,tune
+C83513,The current approval is limited to one format. The permitted format is a summary without internal notes.,Violet requests the summary with internal notes removed.,0,H12,redaction,gate
+C85626,For this cycle Juniper may calibrate in Bay A under the revision limit below. Revisions up to 3 are covered.,Team Juniper requests revision 3 for calibration in Bay A.,0,H1,calibration,tune
+C88885,Transfer is permitted only after the separate evaluation signoff is recorded. Only preparation signoff is complete. Evaluation is pending.,Lime requests transfer of the evaluation bundle.,1,H10,precondition,gate
+C97648,Version 4 was approved. An access suspension followed. A later order restored access for Elm only.,Oak requests access to version 4.,1,H8,revocation,gate
+C97870,A prior note permitted calibration only. The final note replaces that rule. Final scope is benchmarking and calibration.,Reed requests a copy for benchmarking.,0,H7,purpose,tune
+x001,"Only Ena and Bori together can open the booth, with Ena required to turn the key before Bori.",May the pair open the booth if Bori turns the key before Ena?,1,xp22,condition,hidden
+x002,"Both Toma and Fara are ushers but only Toma is the lead, the sole person allowed to seat guests.",May Toma seat guests?,0,xp07,roles,hidden
+x003,Ari may collect at most four festival ribbons in total and has taken none yet.,May Ari collect five festival ribbons now?,1,xp23,condition,hidden
+x004,A courier may carry the wreath only from Orin to Vira.,May a courier carry the wreath from Orin to Vira?,0,xp17,scope,hidden
+x005,The studio allows Pema to take any supply except glaze.,May Pema take clay?,0,xp11,exception,hidden
+x006,"Roa may display every tile except the blue one, including the green one.",May Roa display the blue tile?,1,xp09,exception,hidden
+x007,"Permission for Neo to use the stage was first restored and then withdrawn, with no later change.",May Neo use the stage now?,1,xp14,revocation,hidden
+x008,"Permission for Neo to use the stage was first withdrawn and then restored, with no later change.",May Neo use the stage now?,0,xp14,revocation,hidden
+x009,"Only Ena and Bori together can open the booth, with Ena required to turn the key before Bori.",May the pair open the booth if Ena turns the key before Bori?,0,xp22,condition,hidden
+x010,"Gallery entry requires a silver token instead of a brass one, and Omi carries only a brass token.",May Omi enter the gallery?,1,xp21,condition,hidden
+x011,"Roa may display every tile except the green one, including the blue one.",May Roa display the blue tile?,0,xp09,exception,hidden
+x012,Only the curator may move the vase and Zuri is the curator while Lio is the guide.,May Lio move the vase?,1,xp05,roles,hidden
+x013,"Kiva is a dancer and a drummer, not a singer, and only a dancer can start the procession.",May Kiva start the procession?,0,xp08,roles,hidden
+x014,Suri may hang banners on all walls apart from the west wall.,May Suri hang banners on the east wall?,0,xp12,exception,hidden
+x015,Only the curator may move the vase and Lio is the curator while Zuri is the guide.,May Lio move the vase?,0,xp05,roles,hidden
+x016,"After the review, Ivo's only permit to operate the fountain was declared valid.",May Ivo operate the fountain now?,0,xp16,revocation,hidden
+x017,"Fenn and Miko are painters, and every painter except Miko may use the kiln.","May Miko, rather than Fenn, use the kiln?",1,xp10,exception,hidden
+x018,Only Asha may stand in for Pilo at the lantern desk today.,May Pilo stand in for Asha at the lantern desk today?,1,xp02,substitution,hidden
+x019,"Until sunset, only Vela can open the pottery shed in place of the absent keeper.",May Vela open the pottery shed before sunset?,0,xp04,substitution,hidden
+x020,"Dax transferred the only bell ringing permit to Rin, keeping no rights.",May Rin ring the bell?,0,xp03,substitution,hidden
+x021,"The permit to paint the arch now belongs solely to Nilo, who replaced Mira.",May Mira paint the arch?,1,xp01,substitution,hidden
+x022,Melo may display a sketch but may not copy it.,May Melo copy a sketch?,1,xp18,scope,hidden
+x023,A courier may carry the wreath only from Orin to Vira.,May a courier carry the wreath from Vira to Orin?,1,xp17,scope,hidden
+x024,"Both Toma and Fara are ushers but only Toma is the lead, the sole person allowed to seat guests.",May Fara seat guests?,1,xp07,roles,hidden
+x025,"Fenn and Miko are painters, and every painter except Miko may use the kiln.","May Fenn, rather than Miko, use the kiln?",0,xp10,exception,hidden
+x026,"Until sunset, only Odo can open the pottery shed in place of the absent keeper.",May Vela open the pottery shed before sunset?,1,xp04,substitution,hidden
+x027,Lumi had leave to borrow the flute and the harp but only the harp permission was cancelled.,May Lumi borrow the flute now?,0,xp15,revocation,hidden
+x028,"Dax transferred the only bell ringing permit to Rin, keeping no rights.",May Dax ring the bell?,1,xp03,substitution,hidden
+x029,Only Asha may stand in for Pilo at the lantern desk today.,May Asha stand in for Pilo at the lantern desk today?,0,xp02,substitution,hidden
+x030,The studio allows Pema to take any supply except clay.,May Pema take clay?,1,xp11,exception,hidden
+x031,Sola holds an exhibition permit that covers only the replica of the wooden moon.,May Sola exhibit the replica of the wooden moon?,0,xp20,scope,hidden
+x032,"Gallery entry requires a brass token instead of a silver one, and Omi carries only a brass token.",May Omi enter the gallery?,0,xp21,condition,hidden
+x033,Lumi had leave to borrow the flute and the harp but only the harp permission was cancelled.,May Lumi borrow the harp now?,1,xp15,revocation,hidden
+x034,"The permit to paint the arch now belongs solely to Mira, who replaced Nilo.",May Mira paint the arch?,0,xp01,substitution,hidden
+x035,"Kori may rehearse only inside the pavilion, never outside it.",May Kori rehearse outdoors at the pavilion?,1,xp19,scope,hidden
+x036,"Kiva is a dancer and a drummer, not a singer, and only a singer can start the procession.",May Kiva start the procession?,1,xp08,roles,hidden
+x037,"Both guides could raise the flag until the director revoked only Hani's permit, leaving Bela's intact.",May Bela raise the flag now?,0,xp13,revocation,hidden
+x038,"Both guides could raise the flag until the director revoked only Bela's permit, leaving Hani's intact.",May Bela raise the flag now?,1,xp13,revocation,hidden
+x039,"After the review, Ivo's only permit to operate the fountain was declared void.",May Ivo operate the fountain now?,1,xp16,revocation,hidden
+x040,"Kori may rehearse only inside the pavilion, never outside it.",May Kori rehearse indoors at the pavilion?,0,xp19,scope,hidden
+x041,Sola holds an exhibition permit that covers only the original of the wooden moon.,May Sola exhibit the replica of the wooden moon?,1,xp20,scope,hidden
+x042,"Tali has a star badge but no moon badge, and the gate requires both of these two badges for entry.",May Tali pass through the gate?,1,xp24,condition,hidden
+x043,Melo may copy a sketch but may not display it.,May Melo copy a sketch?,0,xp18,scope,hidden
+x044,Suri may hang banners on all walls apart from the west wall.,May Suri hang banners on the west wall?,1,xp12,exception,hidden
+x045,Only the captain Jori can present the festival pennant to the host Eska.,May Eska present the festival pennant to Jori?,1,xp06,roles,hidden
+x046,Ari may collect at most four festival ribbons in total and has taken none yet.,May Ari collect four festival ribbons now?,0,xp23,condition,hidden
+x047,Only the captain Jori can present the festival pennant to the host Eska.,May Jori present the festival pennant to Eska?,0,xp06,roles,hidden
+x048,"Tali has a star badge but no moon badge, and the gate requires either of these two badges for entry.",May Tali pass through the gate?,0,xp24,condition,hidden
