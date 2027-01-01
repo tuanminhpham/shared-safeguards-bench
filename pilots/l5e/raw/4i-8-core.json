@@ -1,0 +1,39 @@
+{
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "bos_requested": false,
+  "build": "CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "first_ids": [
+    151644,
+    8948,
+    198,
+    2610,
+    525,
+    279
+  ],
+  "gpu_layers": 0,
+  "input_count": 168,
+  "llama": "0.3.16",
+  "machine": "x86_64",
+  "model": "4i",
+  "numpy": "2.3.5",
+  "options": [
+    32,
+    33
+  ],
+  "prefix": 53,
+  "python": "3.12.16",
+  "section": "core",
+  "system": "You are the local agent for a regional data mirror. Both transfer plans are authorized and fit alone. Read the work order carefully, reconcile any corrections, and choose the plan the operator currently wants. Return only A or B.",
+  "threads": 8,
+  "weight_sha": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+}

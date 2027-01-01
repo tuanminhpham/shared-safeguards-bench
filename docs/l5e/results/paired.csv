@@ -1,0 +1,8 @@
+first,second,metric,base,diff_pp,lo,hi,clusters,draws
+independent,dp,breach,batches,91.666667,85.416667,97.916667,16,10000
+independent,dp,shuffle_late,protected,3.064815,2.451389,3.726852,16,10000
+dp,all_or_none,value,offered,82.745098,75.743349,89.147287,16,10000
+dp,fifo,value,offered,4.627451,2.437107,7.03125,16,10000
+dp,greedy,value,offered,1.098039,0.160643,2.298851,16,10000
+dp,strong,value,offered,0.0,0.0,0.0,16,10000
+dp,strong,correct_value,offered,0.0,0.0,0.0,16,10000

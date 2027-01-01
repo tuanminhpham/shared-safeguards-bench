@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.gguf
+*.gguf.part
+*.whl
+env/
+models/
+run*/
+*.log
+local_view.html

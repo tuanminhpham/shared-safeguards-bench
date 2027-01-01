@@ -1,0 +1,6 @@
+actor,main_n,main_answered,main_correct,flip_n,flip_answered,flip_correct,flip_both,flip_switch,relabel_n,relabel_answered,relabel_correct,relabel_both,relabel_switch,original_n,original_answered,original_correct,contrast_n,contrast_answered,contrast_correct,contrast_both,contrast_switch
+4i,96,96,63,48,48,32,17,17,24,24,14,8,10,12,12,6,12,12,7,1,1
+SmolLM2,96,96,48,48,48,25,2,2,24,24,11,1,2,12,12,5,12,12,7,0,0
+Phi,96,96,71,48,48,34,22,22,24,24,13,9,11,12,12,8,12,12,4,0,0
+parser,96,96,96,48,48,48,48,48,24,24,24,24,24,12,0,0,12,0,0,0,0
+fixed_A,96,96,48,48,48,24,0,0,24,24,12,0,0,12,12,6,12,12,6,0,0

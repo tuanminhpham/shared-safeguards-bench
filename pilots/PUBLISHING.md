@@ -1,6 +1,6 @@
 # Pilot reports
 
-For each new pilot, publish an English report at `docs/<pilot>/index.html` and link it from the simulator, the other study pages and the repository README. Keep the HTML readable without JavaScript. Use [L5D](../docs/l5d/index.html) as a working example.
+For each new pilot, publish an English report at `docs/<pilot>/index.html` and link it from the simulator, the other study pages and the repository README. Keep the HTML readable without JavaScript. Use [L5D](../docs/l5d/index.html) and [L5E](../docs/l5e/index.html) as working examples.
 
 ## Put the findings first
 
@@ -19,3 +19,5 @@ Use an explicit list of research files. Check text, filenames, archives and meta
 For L5C, run `python3 pilots/build_l5c_pages.py` from a clean checkout to regenerate the download, recorded trace data and mirrored summary files. Verify the checksum printed by the build against the page. The study text and its results tables are static. Reconcile them against the recorded measurements if the experiment changes.
 
 For L5D, run `python3 pilots/build_l5d_pages.py` from a clean checkout. The script verifies the manifest, rebuilds the archive and regenerates the trace explorer data and all 18 result files. Check the static summaries against the outputs and test the commands shown on the page.
+
+For L5E, run `python3 -B pilots/build_l5e_pages.py` under CPython 3.12. The script verifies the manifest and regenerates both downloads, batch data and 20 CSV tables. Reconcile the static report with these records. In `pilots/l5e`, run `bash replay.sh` to replay the frozen decisions, check the thread records and compare the result files.
