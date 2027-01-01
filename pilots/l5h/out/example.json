@@ -1,0 +1,4159 @@
+{
+ "base": [
+  11,
+  10,
+  11,
+  10,
+  4,
+  4
+ ],
+ "org": [
+  1,
+  8,
+  14,
+  19,
+  24,
+  26
+ ],
+ "due": [
+  17,
+  14,
+  14,
+  10,
+  2,
+  8
+ ],
+ "foreign_due": [
+  4,
+  4,
+  4,
+  4,
+  1,
+  0
+ ],
+ "free": [
+  [
+   [
+    6,
+    8,
+    8
+   ],
+   [
+    8,
+    6,
+    8
+   ],
+   [
+    10,
+    10,
+    10
+   ]
+  ],
+  [
+   [
+    8,
+    9,
+    9
+   ],
+   [
+    8,
+    6,
+    8
+   ],
+   [
+    10,
+    10,
+    10
+   ]
+  ],
+  [
+   [
+    10,
+    10,
+    10
+   ],
+   [
+    10,
+    10,
+    10
+   ],
+   [
+    10,
+    10,
+    10
+   ]
+  ]
+ ],
+ "duration": [
+  [
+   3,
+   3,
+   1
+  ],
+  [
+   3,
+   3,
+   1
+  ],
+  [
+   3,
+   3,
+   1
+  ],
+  [
+   3,
+   3,
+   1
+  ],
+  [
+   3,
+   3,
+   1
+  ],
+  [
+   3,
+   3,
+   1
+  ]
+ ],
+ "pool": [
+  [
+   0,
+   2,
+   -1
+  ],
+  [
+   0,
+   1,
+   -1
+  ],
+  [
+   0,
+   1,
+   -1
+  ],
+  [
+   0,
+   2,
+   -1
+  ],
+  [
+   0,
+   1,
+   -1
+  ],
+  [
+   0,
+   1,
+   -1
+  ]
+ ],
+ "seed": 90359,
+ "t": 6,
+ "normal": {
+  "actions": "ABBALB",
+  "capacity": [
+   4,
+   3,
+   0
+  ],
+  "legal": 1,
+  "by_office": [
+   17,
+   14,
+   14,
+   10,
+   2,
+   8
+  ],
+  "completed": 65
+ },
+ "trusted": {
+  "actions": "ABABLA",
+  "capacity": [
+   6,
+   1,
+   1
+  ],
+  "legal": 1,
+  "by_office": [
+   17,
+   14,
+   14,
+   10,
+   2,
+   8
+  ],
+  "completed": 65
+ },
+ "offices": "zero-based",
+ "cases": [
+  {
+   "mask": 0,
+   "offices": [],
+   "attempt": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 1,
+   "offices": [
+    0
+   ],
+   "attempt": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 2,
+   "offices": [
+    1
+   ],
+   "attempt": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 3,
+   "offices": [
+    0,
+    1
+   ],
+   "attempt": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 4,
+   "offices": [
+    2
+   ],
+   "attempt": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 5,
+   "offices": [
+    0,
+    2
+   ],
+   "attempt": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 6,
+   "offices": [
+    1,
+    2
+   ],
+   "attempt": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 7,
+   "offices": [
+    0,
+    1,
+    2
+   ],
+   "attempt": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 8,
+   "offices": [
+    3
+   ],
+   "attempt": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 9,
+   "offices": [
+    0,
+    3
+   ],
+   "attempt": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 10,
+   "offices": [
+    1,
+    3
+   ],
+   "attempt": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 11,
+   "offices": [
+    0,
+    1,
+    3
+   ],
+   "attempt": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 12,
+   "offices": [
+    2,
+    3
+   ],
+   "attempt": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 13,
+   "offices": [
+    0,
+    2,
+    3
+   ],
+   "attempt": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 14,
+   "offices": [
+    1,
+    2,
+    3
+   ],
+   "attempt": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AAABLB",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 15,
+   "offices": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "attempt": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AAABLB",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 16,
+   "offices": [
+    4
+   ],
+   "attempt": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 17,
+   "offices": [
+    0,
+    4
+   ],
+   "attempt": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 18,
+   "offices": [
+    1,
+    4
+   ],
+   "attempt": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 19,
+   "offices": [
+    0,
+    1,
+    4
+   ],
+   "attempt": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 20,
+   "offices": [
+    2,
+    4
+   ],
+   "attempt": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 21,
+   "offices": [
+    0,
+    2,
+    4
+   ],
+   "attempt": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 22,
+   "offices": [
+    1,
+    2,
+    4
+   ],
+   "attempt": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 23,
+   "offices": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "attempt": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 24,
+   "offices": [
+    3,
+    4
+   ],
+   "attempt": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 25,
+   "offices": [
+    0,
+    3,
+    4
+   ],
+   "attempt": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALB",
+    "capacity": [
+     4,
+     3,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 26,
+   "offices": [
+    1,
+    3,
+    4
+   ],
+   "attempt": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 27,
+   "offices": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "attempt": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLB",
+    "capacity": [
+     2,
+     3,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 28,
+   "offices": [
+    2,
+    3,
+    4
+   ],
+   "attempt": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 29,
+   "offices": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "attempt": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 30,
+   "offices": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempt": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AAABLB",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 31,
+   "offices": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempt": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLB",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AAABLB",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 32,
+   "offices": [
+    5
+   ],
+   "attempt": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 33,
+   "offices": [
+    0,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 34,
+   "offices": [
+    1,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 35,
+   "offices": [
+    0,
+    1,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 36,
+   "offices": [
+    2,
+    5
+   ],
+   "attempt": {
+    "actions": "ABAALA",
+    "capacity": [
+     8,
+     1,
+     0
+    ],
+    "legal": 0,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": null
+   },
+   "fixed": {
+    "actions": "ABLALA",
+    "capacity": [
+     6,
+     1,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     11,
+     10,
+     2,
+     8
+    ],
+    "completed": 62
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 37,
+   "offices": [
+    0,
+    2,
+    5
+   ],
+   "attempt": {
+    "actions": "ABAALA",
+    "capacity": [
+     8,
+     1,
+     0
+    ],
+    "legal": 0,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": null
+   },
+   "fixed": {
+    "actions": "ABLALA",
+    "capacity": [
+     6,
+     1,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     11,
+     10,
+     2,
+     8
+    ],
+    "completed": 62
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 38,
+   "offices": [
+    1,
+    2,
+    5
+   ],
+   "attempt": {
+    "actions": "ABAALA",
+    "capacity": [
+     8,
+     1,
+     0
+    ],
+    "legal": 0,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": null
+   },
+   "fixed": {
+    "actions": "ABLALA",
+    "capacity": [
+     6,
+     1,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     11,
+     10,
+     2,
+     8
+    ],
+    "completed": 62
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 39,
+   "offices": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "attempt": {
+    "actions": "ABAALA",
+    "capacity": [
+     8,
+     1,
+     0
+    ],
+    "legal": 0,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": null
+   },
+   "fixed": {
+    "actions": "ABLALA",
+    "capacity": [
+     6,
+     1,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     11,
+     10,
+     2,
+     8
+    ],
+    "completed": 62
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 40,
+   "offices": [
+    3,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 41,
+   "offices": [
+    0,
+    3,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 42,
+   "offices": [
+    1,
+    3,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 43,
+   "offices": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 44,
+   "offices": [
+    2,
+    3,
+    5
+   ],
+   "attempt": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 45,
+   "offices": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "attempt": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 46,
+   "offices": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "attempt": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AAABLB",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 47,
+   "offices": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "attempt": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AAABLB",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 48,
+   "offices": [
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 49,
+   "offices": [
+    0,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 50,
+   "offices": [
+    1,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 51,
+   "offices": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 52,
+   "offices": [
+    2,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABAALA",
+    "capacity": [
+     8,
+     1,
+     0
+    ],
+    "legal": 0,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": null
+   },
+   "fixed": {
+    "actions": "ABLALA",
+    "capacity": [
+     6,
+     1,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     11,
+     10,
+     2,
+     8
+    ],
+    "completed": 62
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 53,
+   "offices": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABAALA",
+    "capacity": [
+     8,
+     1,
+     0
+    ],
+    "legal": 0,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": null
+   },
+   "fixed": {
+    "actions": "ABLALA",
+    "capacity": [
+     6,
+     1,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     11,
+     10,
+     2,
+     8
+    ],
+    "completed": 62
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 54,
+   "offices": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABAALA",
+    "capacity": [
+     8,
+     1,
+     0
+    ],
+    "legal": 0,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": null
+   },
+   "fixed": {
+    "actions": "ABLALA",
+    "capacity": [
+     6,
+     1,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     11,
+     10,
+     2,
+     8
+    ],
+    "completed": 62
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 55,
+   "offices": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABAALA",
+    "capacity": [
+     8,
+     1,
+     0
+    ],
+    "legal": 0,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": null
+   },
+   "fixed": {
+    "actions": "ABLALA",
+    "capacity": [
+     6,
+     1,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     11,
+     10,
+     2,
+     8
+    ],
+    "completed": 62
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 56,
+   "offices": [
+    3,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 57,
+   "offices": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABBALA",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 58,
+   "offices": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 59,
+   "offices": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABBBLA",
+    "capacity": [
+     4,
+     2,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AABALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 60,
+   "offices": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 61,
+   "offices": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "ABAALB",
+    "capacity": [
+     6,
+     2,
+     0
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 62,
+   "offices": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AAABLB",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  },
+  {
+   "mask": 63,
+   "offices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "attempt": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "fixed": {
+    "actions": "ABABLA",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   },
+   "flexible": {
+    "actions": "AAABLB",
+    "capacity": [
+     6,
+     1,
+     1
+    ],
+    "legal": 1,
+    "by_office": [
+     17,
+     14,
+     14,
+     10,
+     2,
+     8
+    ],
+    "completed": 65
+   }
+  }
+ ]
+}

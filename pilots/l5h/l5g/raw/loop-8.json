@@ -1,0 +1,26 @@
+{
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "build": "CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "ctx": 512,
+  "layers": 0,
+  "limit": 0,
+  "llama": "0.3.16",
+  "load_ns": 3349260411,
+  "model": "8",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "seed": 27081,
+  "stage": "loop",
+  "threads": 8,
+  "weight": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+}

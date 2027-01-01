@@ -1,6 +1,6 @@
 # Pilot reports
 
-For each new pilot, publish an English report at `docs/<pilot>/index.html` and link it from the simulator, the other study pages and the repository README. Keep the HTML readable without JavaScript. Use [L5D](../docs/l5d/index.html), [L5E](../docs/l5e/index.html), [L5F](../docs/l5f/index.html) and [L5G](../docs/l5g/index.html) as working examples.
+For each new pilot, publish an English report at `docs/<pilot>/index.html` and link it from the simulator, the other study pages and the repository README. Keep the HTML readable without JavaScript. Use [L5D](../docs/l5d/index.html), [L5E](../docs/l5e/index.html), [L5F](../docs/l5f/index.html), [L5G](../docs/l5g/index.html) and [L5H](../docs/l5h/index.html) as working examples.
 
 ## Put the findings first
 
@@ -25,3 +25,5 @@ For L5E, run `python3 -B pilots/build_l5e_pages.py` under CPython 3.12. The scri
 For L5F, run `python3 -B pilots/build_l5f_pages.py` under CPython 3.12. Check the archive digest, the English guide and the 32 CSV tables. In `pilots/l5f`, run `bash tests.sh` and `bash replay.sh raw reproduced`. Preserve the original bilingual test stimuli. Keep the primary panel separate from all later prompt and model changes.
 
 For L5G, run `python3 -B pilots/build_l5g_pages.py` under CPython 3.12. Compare the checksum with the report and check the 48 paired traces and 56 browser tables. The three largest CSV files stay in the study directory and its downloadable archive. After extraction, run `bash smoke.sh quick` and `bash replay.sh raw reconstructed` from the L5G folder. Keep the 48 pilot worlds, 1,296 additional worlds and three timing runs separate.
+
+For L5H, run `python3 -B pilots/build_l5h_pages.py` with CPython 3.12 and NumPy 2.3.5. Verify both interactive cases, six browser tables, the guide and the archive digest. The three largest CSVs are available from the study directory and in the archive. From the extracted L5H directory, run `python3 -B verify.py out` and `N=4 bash replay.sh rebuilt`. Keep the physical capacity screen separate from the deadline checks and mark the replay as an offline analysis of L5G rankings.
