@@ -1,0 +1,59 @@
+#study-interactive .x-bar,
+#study-interactive .x-buttons,
+#study-interactive .x-line,
+#study-interactive .x-axis{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#study-interactive .x-bar{flex-wrap:wrap;font-size:18px;letter-spacing:-.02em}
+#study-interactive .x-buttons{gap:7px;flex-wrap:wrap}
+#study-interactive #x-cross{background:var(--green);border-color:var(--green);color:white}
+#study-interactive #x-cross:hover{background:var(--ink)}
+#study-interactive .x-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.76fr);gap:12px;margin:18px 0 12px}
+#study-interactive .x-controls label{font-size:14px;font-weight:650;color:var(--ink)}
+#study-interactive select{display:block;width:100%;margin:5px 0 0;min-height:42px;background:white;font-weight:500;font-size:15px;cursor:pointer;color:var(--ink);border:1px solid #9ebfb4;border-radius:8px;padding:6px}
+#study-interactive .x-coverage{background:var(--light);border-radius:8px;padding:9px 13px;font-size:14px;color:var(--text)}
+#study-interactive .x-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0 18px}
+#study-interactive .x-views>div:first-child{padding-right:clamp(20px,3vw,38px)}
+#study-interactive .x-views>div+div{padding-left:clamp(20px,3vw,38px);border-left:1px solid var(--line)}
+#study-interactive h3{margin:0 0 16px;font-size:20px}
+#study-interactive .x-line{font-size:15px;line-height:1.35}
+#study-interactive .x-line b{font-size:20px;letter-spacing:-.025em}
+#study-interactive .x-green,#study-interactive .x-green b{color:var(--green);font-weight:650}
+#study-interactive .x-track{height:8px;background:#eaf0ec;border-radius:8px;position:relative;margin:10px 0 16px}
+#study-interactive .x-track i{position:absolute;top:50%;height:15px;width:15px;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);background:var(--ink)}
+#study-interactive .x-track.x-green i{background:#07644c}
+#study-interactive #x-segment{position:absolute;top:0;height:100%;background:#79cfb2;border-radius:8px}
+#study-interactive .x-axis{font-size:13px;color:var(--muted);margin-top:-8px}
+#study-interactive .x-change{margin:13px 0 0;background:#e6f5ee;padding:11px 16px;border-radius:10px;font-size:14px;color:var(--ink)}
+#study-interactive .x-change div{font-weight:600;line-height:1.35;color:var(--green);margin-bottom:5px}
+#study-interactive #x-delta{font-size:24px;letter-spacing:-.035em;vertical-align:middle;color:inherit;margin-right:3px}
+#study-interactive .x-change.x-negative{background:#fcf1e7}
+#study-interactive .x-change.x-negative div{color:#93441e}
+#study-interactive .x-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#study-interactive .x-counts div{padding:13px 15px;background:var(--light);border-radius:10px;font-size:14px;line-height:1.4}
+#study-interactive .x-counts b{display:block;font-size:30px;letter-spacing:-.035em;line-height:1.2;margin-bottom:3px}
+#study-interactive #x-overall{font-size:15px;margin:14px 0 8px}
+#study-interactive .hint{margin:8px 0 0}
+#study-interactive details{font-size:15px;margin:13px 0 0;padding-inline:14px}
+#study-interactive summary{padding:11px 0;color:var(--green)}
+#study-interactive #x-examples{display:grid;gap:5px;max-height:235px;overflow:auto;padding:6px}
+#study-interactive #x-examples button{text-align:left;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:1030px){
+ #study-interactive .x-controls{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #study-interactive .x-controls label{grid-column:span 2}
+ #study-interactive .x-controls label:nth-child(-n+2){grid-column:span 3}
+}
+@media(max-width:800px){
+ #study-interactive .x-views{grid-template-columns:minmax(0,1fr);gap:20px}
+ #study-interactive .x-views>div:first-child{padding:0}
+ #study-interactive .x-views>div+div{padding:20px 0 0;border-left:none;border-top:1px solid var(--line)}
+}
+@media(max-width:560px){
+ #study-interactive .x-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #study-interactive .x-controls label:nth-child(n){grid-column:span 1}
+ #study-interactive .x-controls label:nth-child(-n+3){grid-column:span 2}
+ #study-interactive .x-counts div{padding:10px;font-size:13px}
+ #study-interactive h3{font-size:18px}
+ #study-interactive .x-line{font-size:14px}
+ #study-interactive .x-change{padding:10px}
+ #study-interactive .x-line b{font-size:18px}
+ #study-interactive .x-buttons button{font-size:13px;padding:7px}
+}

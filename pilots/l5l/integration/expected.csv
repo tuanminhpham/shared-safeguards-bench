@@ -1,0 +1,7 @@
+model,protocol,mode,assigned,completed,scored,unscored,inspect_mean_pct,display_ge_75,full_ge_75
+qwen-2.5-72b,base,full,1030,1030,1030,0,75.33980583,1,1
+qwen-2.5-72b,base,pending,1030,1030,928,102,76.67025862,1,1
+qwen-2-72b,arena_hard,full,1030,1030,1030,0,74.22330097,0,0
+qwen-2-72b,arena_hard,pending,1030,1030,928,102,76.23922414,1,0
+qwen-2.5-72b,cot&consistency,full,1030,1030,1030,0,74.95145631,0,0
+qwen-2.5-72b,cot&consistency,pending,1030,1030,928,102,75.91594828,1,0

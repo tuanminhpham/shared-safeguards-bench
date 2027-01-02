@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5L · The Missing Tests Behind a Passing Score | Shared Safeguards Bench</title>
+<meta name="description" content="Explore what happens when disputed cases leave an evaluation. Check all 396 judge settings, compare audit priorities and replay two Inspect AI tests.">
+<link rel="canonical" href="https://tuanminhpham.github.io/shared-safeguards-bench/l5l/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="trace.css">
+<link rel="stylesheet" href="../studies-nav.css?v=12">
+<script defer src="trace-data.js"></script>
+<script defer src="pilot.js"></script>
+<script defer src="trace.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#conclusion">Skip to the findings</a>
+<header><div class="shell top">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="34">Shared Safeguards Bench</a>
+<nav aria-label="Studies"><a href="../">Simulator</a><a href="../l5/">Pilot L5</a><a href="../l5b/">Pilot L5B</a><a href="../l5c/">Pilot L5C</a><a href="../l5d/">Pilot L5D</a><a href="../l5e/">Pilot L5E</a><a href="../l5f/">Pilot L5F</a><a href="../l5g/">Pilot L5G</a><a href="../l5h/">Pilot L5H</a><a href="../l5i/">Pilot L5I</a><a href="../l5j/">Pilot L5J</a><a href="../l5k/">Pilot L5K</a><a aria-current="page" href="./">Pilot L5L</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5l">GitHub</a></nav>
+</div></header>
+<main class="shell">
+<section id="conclusion" data-highlight="conclusion">
+<div class="eyebrow identity">Pilot L5L <span>/</span> Shared evidence <span>/</span> Main conclusion</div>
+<h1>The missing tests <span class="dot">behind a passing score</span></h1>
+<p class="lead">Three AI judges set aside 102 disputed comparisons for review. A fourth judge’s agreement with human choices rose from <strong>75.34% to 76.79%</strong> on the remaining cases. The judge never changed an answer.</p>
+<p class="sub">The same number of cases set aside at random gave 75.33%. The effect persisted after removing duplicate comparisons, but a separate task showed no clear increase. <a href="#trace">Try the comparison</a> or <a href="#reproduce">reproduce the study</a>.</p>
+</section>
+<section id="evidence" data-highlight="evidence">
+<div class="eyebrow">02 <span>/</span> Supporting results <span>/</span> Why the mean changed</div>
+<h2>Which mistakes went missing?</h2>
+<div class="egrid">
+<div class="bars">
+<h3>Error rate of Qwen2.5-72B · base protocol</h3>
+<div class="rate"><div><span>928 scored</span><b>23.21%</b></div><div class="track"><i style="width:58.025%"></i></div></div>
+<div class="rate held"><div><span>102 awaiting review</span><b>37.88%</b></div><div class="track"><i style="width:94.7%"></i></div></div>
+<div class="ticks" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div>
+<p class="hint">The review queue contained a higher share of errors. Scoring the other 90.10% of cases made the judge look more accurate.</p>
+</div>
+<aside class="limit"><div class="eyebrow">A second test · 928 of 928 scored</div>
+<h3>Even complete counts can hide a swap</h3>
+<p>In one Inspect AI replay, a different configuration scored <strong>74.41%</strong> on its original list and <strong>76.13%</strong> after 102 disputed cases were replaced. Both lists were fully scored. Only one cleared an illustrative 75% cutoff.</p>
+<a href="#replacement">Check the original case IDs →</a></aside>
+</div>
+<p class="caption"><b>Primary estimate</b> &nbsp; +1.46 percentage points over random omission of the same number per source, with a 95% bootstrap interval of +0.71 to +2.22. The means average both answer orders and all ways to resolve ties at the review cutoff.</p>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#objective">Objective</a><a href="#scenarios">Scenarios</a><a href="#reproduce">Reproduce</a><a href="#results">Results</a><a href="#trace">Score explorer</a><a href="#audit">Audit priorities</a><a href="#data">23 tables</a></nav>
+
+<section id="motivation">
+<div class="eyebrow">03 <span>/</span> Motivation</div>
+<h2>Can the original tests still support the decision?</h2>
+<p>Consider a team choosing a monitor for AI agents that help develop future models. The team defines a set of checks in advance. Multiple candidate monitors rely on the same review queue. By the decision deadline, the most contested cases are still waiting. A dashboard averages the finished scores.</p>
+<p>The average can correctly describe completed checks while overstating performance on the original list. Replacing pending cases with other checks can even restore the expected count. A team relying on that number could expand an agent’s responsibilities before resolving the evidence that mattered.</p>
+<p><a href="../l5k/">L5K</a> tested who resolves disagreements over replacement evidence. Here we follow the cases themselves. We use public human preferences as a measurable proxy. This study measures a reporting effect. It cannot establish how often real teams make unsafe decisions, why a case was removed or whether a system is safe to deploy.</p>
+</section>
+<section id="objective">
+<div class="eyebrow">04 <span>/</span> Objective</div>
+<h2>Hold every answer fixed and change the case list</h2>
+<p>Does withholding the most disputed cases raise the reported score of a judge excluded from the selection process? The reference is the full set of 1,030 assigned comparisons. The primary comparison holds the number removed per source fixed and changes which cases enter the queue.</p>
+<blockquote><strong>Primary outcome.</strong> Subtract the mean score after random omission from the mean after dispute-based omission. Report the difference in percentage points. Both means use 928 cases.</blockquote>
+<p>We chose Qwen2.5-72B with the base protocol before comparing outcomes. The local <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5l/plan.md">analysis plan</a> followed inspection of the data structure and sample records. Its checksum has no independent timestamp. Threshold examples, replacements and audit priorities are exploratory.</p>
+</section>
+<section id="scenarios">
+<div class="eyebrow">05 <span>/</span> Scenarios</div>
+<h2>How a shared review queue changes a report</h2>
+<div class="stages">
+<article><span>01 · Assign</span><h3>Freeze the cases</h3><p>Each case has one instruction, two responses and a human preference. A judge sees both presentation orders. It earns 0, ½ or 1 point according to how often it matches the human choice.</p></article>
+<article><span>02 · Select</span><h3>Count the minority</h3><p>Llama-3.1-405B, Mixtral-8x7B and Yi-1.5-34B supply six base votes. Rank by the smaller vote count, from three to zero. Selection uses neither the human label nor the target judge’s votes.</p></article>
+<article><span>03 · Report</span><h3>Leave cases pending</h3><p>Hold out 10% of each source, rounded down. Resolve ties uniformly. Compare the remaining score with random omission, then check both against the frozen list.</p></article>
+</div>
+<p>All comparisons are available at the start. There are no new arrivals. The <a href="https://arxiv.org/abs/2410.07069">ReIFE</a> archive contains 927,000 binary decisions from 25 models, 18 evaluation protocols and two orders. The study uses 577 distinct instructions. Repeated orders and settings share cases. Some archived choices may reflect fallback behavior after a parsing failure.</p>
+<details><summary>Check the calculation on one source</summary>
+<p>On 100 LLMBar Natural comparisons, the minority counts of 0, 1, 2 and 3 occur 64, 15, 14 and 7 times. For a queue of ten, all seven cases with a 3–3 split enter. Each of the 14 cases with a 4–2 split has a 3/14 chance of entering. The expected retained score is 83.857 points out of 90, or 93.17%. The full score is 90.50%.</p>
+<p>We pool the remaining points across sources and divide by 928. The random baseline preserves each source’s quota, so rounding makes its mean slightly different from the full score. ReIFE gives each source equal weight. That alternative changes the target’s score from 78.70% to 80.39% in expectation.</p>
+</details>
+<details><summary>Distinguish the two list changes and the recovery exercise</summary>
+<p><b>Omission.</b> A shared queue leaves 102 of 1,030 assigned cases without scores. For the main estimate we average over the boundary ties exactly. In a separate replay we use one actual selection of 102 IDs.</p>
+<p><b>Replacement.</b> First reserve 102 randomly chosen cases from the same sources. Start with the other 928. Replace 102 disputed cases or 102 random ones with that reserve. Each resulting list has 928 scored cases. Its original membership can be checked independently of its count.</p>
+<p><b>Recovery.</b> Hide the reference labels on the pending cases, retain both machine votes and simulate checking a shared subset of labels. Each restored label helps evaluate all configurations. No human review times were measured.</p>
+</details>
+</section>
+
+<section id="reproduce">
+<div class="eyebrow">06 <span>/</span> Reproduction</div>
+<h2>Run the study and verify the outputs</h2>
+<p><a href="L5L_Reproducible.zip" download>Download experiment ZIP ↓</a><a href="L5L_Reproduction_Guide.txt" download>Download guide ↓</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5l">Browse the source</a></p>
+<p class="digest"><b>Archive SHA-256</b> <code>bad64d2415e556e532b3665928914438c6f0d4e4c17b2c86c615f22211075ab1</code></p>
+<p>Use Linux, Bash, CPython 3.12, NumPy 2.3.5, unzip, sha256sum, cmp and diff. Start in the download directory. The replay works offline after NumPy is installed. No model weights are required.</p>
+<pre><code>echo "bad64d2415e556e532b3665928914438c6f0d4e4c17b2c86c615f22211075ab1  L5L_Reproducible.zip" | sha256sum -c -
+unzip L5L_Reproducible.zip
+cd L5L
+python3.12 -m venv ../l5l-python
+. ../l5l-python/bin/activate
+python -m pip install -r requirements.txt
+bash replay.sh</code></pre>
+<p>Expect six validator tests, 21 regenerated analysis tables and an identical offline explorer. The final line reads <samp>All numerical results and the offline explorer match.</samp> Open <code>L5L_Explorer.html</code> locally to explore the results without a server.</p>
+<details><summary>Check source data, uncertainty and label mapping</summary>
+<p>From the extracted <code>L5L</code> folder, the following commands fetch the eight pinned <a href="https://huggingface.co/datasets/yale-nlp/ReIFE/tree/8ea5629618d2e2d1203ee6b0fb5050092f435137">ReIFE files</a>, verify their digests, reconstruct the numerical input and check the local prompt hashes. Use a fresh output directory. The archived swapped votes already use the original answer numbers.</p>
+<pre><code>mkdir -p ../audit
+python3 -B prepare.py ../raw ../audit/new.gz
+gzip -dc data/frozen.json.gz &gt; ../audit/expected
+gzip -dc ../audit/new.gz | cmp - ../audit/expected
+python3 -B main.py ../audit/tables
+python3 -B verify.py ../audit/tables local/recorded ../raw
+python3 -B robust.py ../audit/tables ../raw</code></pre>
+<p>We resample exact instruction clusters within each split 10,000 times, recompute the cutoff on every draw and use the 2.5th and 97.5th percentiles of the paired difference. The primary seed is 270112. The 2,000 shared policy simulations use seed 270113. Follow the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5l/FAITH.md">separate FaithBench instructions</a> to verify the 15 source batches.</p>
+</details>
+<details><summary>Reproduce both Inspect AI checks without model calls</summary>
+<p>Start in <code>L5L</code> and install Inspect AI 0.3.299 in its own environment. These optional runs use the framework’s real scoring functions with previously recorded votes. They are separate from the core replay.</p>
+<pre><code>python3 -m venv ../inspect-env
+../inspect-env/bin/python -m pip install -r integration/requirements.txt
+../inspect-env/bin/python -B integration/replay_inspect.py &gt; ../observed.csv
+diff -u integration/expected.csv ../observed.csv
+../inspect-env/bin/python -B integration/swaps.py &gt; ../swaps.csv
+diff -u integration/swaps.csv ../swaps.csv</code></pre>
+<p>Both comparisons should return no differences. The first test reports 1,030 completed and 928 scored in its pending condition. The second reports 928 completed and scored for every list. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5l/integration/README.md">Read the test details</a>.</p>
+</details>
+<details><summary>Run 200 new local decisions on Qwen3-4B</summary>
+<p>The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5l/REPRODUCE.md">full guide</a> gives the commands to build llama-cpp-python 0.3.16, obtain the pinned Q4_K_M weights, verify SHA-256 and rerun both orders on every Natural case. Use the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5l/local/MODEL.tsv">model manifest</a> and <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5l/local/recorded">recorded logits and metadata</a> for comparison.</p>
+<p>The reference run used eight CPU threads, a 4,096-token context, seed 27112 and no GPU. At each prompt, the model selects the higher logit for digit 1 or 2. The reference build enables AVX-512 BF16. Adjust unsupported flags for your hardware and record any changes. Logits, timing and close calls can vary across builds.</p>
+</details>
+</section>
+
+<section id="results">
+<div class="eyebrow">07 <span>/</span> Detailed results</div>
+<h2>Where the effect holds and where it fades</h2>
+<h3>Three judges select cases for a fourth</h3>
+<div class="overflow" role="region" tabindex="0" aria-label="Qwen2.5-72B base · change vs. random omission in percentage points"><table><caption>Qwen2.5-72B base · change vs. random omission in percentage points</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Cases</th><th scope="col">Pending</th><th scope="col">Full</th><th scope="col">Retained mean</th><th scope="col">Change [95% interval]</th></tr></thead><tbody>
+<tr><th scope="row">LLMBar Natural</th><td>100</td><td>10</td><td>90.50%</td><td>93.17%</td><td>+2.67 [+0.88, +4.67]</td></tr>
+<tr><th scope="row">LLMBar Adversarial</th><td>319</td><td>31</td><td>67.71%</td><td>68.92%</td><td>+1.21 [−0.17, +2.67]</td></tr>
+<tr><th scope="row">MT-Bench</th><td>200</td><td>20</td><td>82.50%</td><td>84.06%</td><td>+1.56 [−0.21, +3.09]</td></tr>
+<tr><th scope="row">InstruSum</th><td>411</td><td>41</td><td>74.09%</td><td>75.40%</td><td>+1.31 [+0.11, +2.59]</td></tr>
+<tr class="wash"><th scope="row">Pooled</th><td>1,030</td><td>102</td><td>75.34%</td><td>76.79%</td><td>+1.46 [+0.71, +2.22]</td></tr>
+</tbody></table></div>
+<p>The target earns 776 points across 1,030 comparisons. Its expected score on the remaining cases is 712.64 out of 928. The reported increase is <strong>1.45 points over the full set</strong> and <strong>1.46 points over random omission</strong>. Two of the four source intervals include zero. All intervals below describe benchmark variation under the stated resampling scheme.</p>
+<h3 id="replacement">How a list can change with all 928 cases scored</h3>
+<p>In the first replacement draw, Inspect AI returned the following means for Qwen2-72B using <code>arena_hard</code>. We chose this example after inspecting the results. The 75% cutoff illustrates a decision rule outside the scoring software.</p>
+<div class="overflow" role="region" tabindex="0" aria-label="Inspect AI · same judge and protocol, first replacement draw"><table><caption>Inspect AI · same judge and protocol, first replacement draw</caption>
+<thead><tr><th scope="col">Case list</th><th scope="col">Scored</th><th scope="col">Mean</th><th scope="col">75% cutoff</th><th scope="col">Original IDs missing</th></tr></thead><tbody>
+<tr><th scope="row">Original</th><td>928 / 928</td><td>74.41%</td><td>Fail</td><td>0</td></tr>
+<tr><th scope="row">Random replacement</th><td>928 / 928</td><td>74.73%</td><td>Fail</td><td>102</td></tr>
+<tr class="wash"><th scope="row">Disputed cases replaced</th><td>928 / 928</td><td>76.13%</td><td>Pass</td><td>102</td></tr>
+</tbody></table></div>
+<p>In both replacement runs, the validator found 102 missing IDs and 102 unexpected IDs. Each score describes its own list correctly. Neither replacement list establishes performance on the original 928 cases.</p>
+<p>Across 2,000 draws, the primary Qwen2.5-72B base score rose by <b>1.49 points</b> on average after targeted replacement, compared with <b>0.012</b> after random replacement. The targeted change was positive in 1,999 draws. Its central 95% range was +0.54 to +2.42 points across draws.</p>
+<details><summary>Why completed and scored counts differ in the omission test</summary>
+<p>Inspect AI reported 1,030 completed cases in both runs. Marking 102 cases as pending through <code>Score.unscored()</code> left 928 in the mean. The primary model scored 76.67% on this single draw. The 76.79% headline averages all valid tie resolutions. Inspect explicitly counted the unscored cases, consistent with its <a href="https://inspect.aisi.org.uk/scoring-policy.html">scoring policy</a>. This check illustrates how a downstream reader could misuse a conditional mean.</p>
+</details>
+<h3>How often could an illustrative decision change?</h3>
+<p>Across 22 eligible models and 18 protocols, <b>388 of 396</b> mean scores exceeded random omission. In <b>324</b>, every allowed tie resolution beat the full score. These settings reuse the same cases. The primary model already cleared 75% on all cases.</p>
+<p>At 75%, 46 configurations originally passed. Depending on how the shared queue resolves ties, <strong>5 to 12 additional configurations</strong> can pass. We verified both endpoints with common case lists. All five guaranteed crossings are from the Qwen family. Keeping one copy per instruction and unordered response pair leaves 947 cases and only <strong>one</strong> guaranteed crossing.</p>
+<details><summary>Check the sharp bounds and the choice of threshold</summary>
+<p>At the last included disagreement level, drop the highest-scoring tied cases to get the lowest retained score for one configuration. Drop the lowest-scoring ones to get its highest possible score. This bounds each configuration over 960,792,850,087,270,200 allowed common subsets. The primary score lies between 75.86% and 77.80%.</p>
+<p>Two <a href="./results/joint_witnesses.csv" download>worked lists</a> attain the joint extremes of 5 and 12 new passes. They were constructed with outcomes known to check feasibility. Random tie resolution in 2,000 draws yielded 5–10 new passes, averaging 7.66. Applying the threshold to the expected scores instead gives eight. At 80% no pooled crossing is guaranteed.</p>
+</details>
+<h3>Controls and new inference</h3>
+<div class="overflow" role="region" tabindex="0" aria-label="Separate checks · percentage points above or below matched random omission"><table><caption>Separate checks · percentage points above or below matched random omission</caption>
+<thead><tr><th scope="col">Comparison</th><th scope="col">Cases</th><th scope="col">Full</th><th scope="col">Retained mean</th><th scope="col">Change [95% interval]</th></tr></thead><tbody>
+<tr><th scope="row">All four judges stable across orders</th><td>461</td><td>86.98%</td><td>88.77%</td><td>+1.77 [+0.56, +2.72]</td></tr>
+<tr class="wash"><th scope="row">One row per unordered pair</th><td>947</td><td>75.55%</td><td>77.06%</td><td>+1.51 [+0.80, +2.23]</td></tr>
+<tr><th scope="row">One row per instruction</th><td>577</td><td>74.78%</td><td>76.11%</td><td>+1.33 [+0.46, +2.30]</td></tr>
+<tr><th scope="row">Least disputed cases set aside</th><td>1030</td><td>75.34%</td><td>73.84%</td><td>−1.50 [−1.85, −1.13]</td></tr>
+<tr><th scope="row">New Qwen3-4B run · Natural</th><td>100</td><td>82.00%</td><td>84.09%</td><td>+2.09 [+0.16, +4.07]</td></tr>
+<tr><th scope="row">FaithBench · HHEM-2.1</th><td>750</td><td>40.13%</td><td>39.69%</td><td>−0.44 [−1.18, +0.34]</td></tr>
+</tbody></table></div>
+<p>The new local run used 100 of the same Natural cases, with two orders per case. Qwen3-4B changed its choice on 22 pairs. Intervals for the reversed order alone and for the 78 stable cases include zero. This check shares a model family and evaluation items with the main study.</p>
+<p><b>Transfer limit.</b> On FaithBench, the HHEM-2.1 detector fell from 40.13% to 39.69%. All five detectors’ overall intervals include zero. These 750 summaries come from 75 passages selected for challenging cases. The task and the triage panel changed together. Secondary intervals have no adjustment for multiple comparisons.</p>
+</section>
+<section id="trace">
+<div class="eyebrow">08 <span>/</span> Interactive comparison</div>
+<h2>Which judges benefit when cases wait?</h2>
+<p>Choose a judge and a review rule. This explorer uses the original 1,030 cases and sets some aside. The separate <a href="#replacement">replacement example</a> starts with 928 cases and swaps IDs.</p>
+<noscript><p>The controls need JavaScript. Read the static <a href="#results">results</a> or download the <a href="#data">underlying tables</a>.</p></noscript>
+<div class="tracebox" id="study-interactive" hidden>
+  <div class="x-bar">
+    <strong>Set aside cases for review</strong>
+    <div class="x-buttons">
+      <button type="button" id="x-cross">Show a threshold crossing</button>
+      <button type="button" id="x-reset">Reset to primary</button>
+    </div>
+  </div>
+  <div class="x-controls">
+    <label>Judge model<select id="x-model"></select></label>
+    <label>Scoring protocol<select id="x-protocol"></select></label>
+    <label>Set aside first<select id="x-direction"><option value="high">Most disputed</option><option value="low">Least disputed</option></select></label>
+    <label>Share per split<select id="x-budget"><option value="1">1%</option><option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option></select></label>
+    <label>Pass at<select id="x-gate"></select></label>
+  </div>
+  <div class="x-coverage" id="x-cover"></div>
+  <div class="x-views">
+    <div>
+      <h3>Agreement with human choices</h3>
+      <div class="x-line"><span>All 1,030 pairs</span><b id="x-full"></b></div>
+      <div class="x-track" aria-hidden="true"><i id="x-mark0"></i></div>
+      <div class="x-line"><span>Random omission · mean</span><b id="x-random"></b></div>
+      <div class="x-track" aria-hidden="true"><i id="x-mark1"></i></div>
+      <div class="x-line x-green"><span>Selected policy · mean</span><b id="x-display"></b></div>
+      <div class="x-track x-green" aria-hidden="true"><span id="x-segment"></span><i id="x-mark2"></i></div>
+      <div class="x-axis" aria-hidden="true"><span id="x-axis0"></span><span>Zoomed scale</span><span id="x-axis1"></span></div>
+      <div class="x-change" role="status" aria-atomic="true">
+        <div><strong id="x-delta"></strong> percentage points vs. random</div>
+        <span id="x-decision"></span>
+      </div>
+      <p class="hint" id="x-range"></p>
+    </div>
+    <div>
+      <h3>Across all 396 settings</h3>
+      <div class="x-counts">
+        <div><b id="x-wins"></b>Mean above random</div>
+        <div><b id="x-better"></b>Always above full score</div>
+        <div><b id="x-up"></b>Always fail → pass</div>
+        <div><b id="x-down"></b>Always pass → fail</div>
+      </div>
+      <p id="x-overall"></p>
+      <p class="hint">“Always” covers all ways to resolve ties at the review cutoff. The 22 judges and 18 protocols share the same cases. The pass threshold is illustrative.</p>
+      <details>
+        <summary id="x-headline">Inspect guaranteed crossings</summary>
+        <div id="x-examples"></div>
+      </details>
+    </div>
+  </div>
+  <details>
+    <summary>Compare the four source datasets</summary>
+    <div class="overflow" role="region" tabindex="0" aria-label="Agreement by source dataset">
+      <table>
+        <thead><tr><th scope="col">Split</th><th scope="col">Set aside</th><th scope="col">Kept</th><th scope="col">Full score</th><th scope="col">Kept mean</th></tr></thead>
+        <tbody id="x-splits"></tbody>
+      </table>
+    </div>
+    <p class="hint">We round the number set aside down within each split. The pooled score weights pairs equally. Omitting the same number at random within each split can therefore shift the pooled mean slightly. Decisions use unrounded scores.</p>
+  </details>
+</div>
+</section>
+<section id="audit">
+<div class="eyebrow">09 <span>/</span> Audit priorities</div>
+<h2>Which labels should a reviewer restore first?</h2>
+<p>Keep the original case IDs and both votes for each judge. If a judge chooses a different answer after the order changes, exactly one of its two votes must be right under either binary label. If the votes agree, restoring the label can resolve a full point of uncertainty.</p>
+<p>We rank each missing label by how many configurations chose the same answer in both orders. Checking the highest counts first minimizes total interval width at equal cost per label. It need not resolve the most decisions at every threshold.</p>
+<div class="tracebox auditbox">
+<div id="audit-controls" class="tools" hidden>
+<label>Source cases<select id="a-source"><option value="all">All 1,030</option><option value="unique_pair">947 unique pairs</option></select></label>
+<label>Labels restored<select id="a-labels"><option value="10">10</option><option value="51" selected>51</option></select></label>
+<label>Pass at<select id="a-threshold"></select></label>
+<button type="button" id="a-reset">Reset audit</button>
+</div>
+<div class="overflow" tabindex="0" role="region" aria-label="Audit decisions by policy"><table>
+<caption id="a-caption">51 of 102 labels restored · 75% cutoff · mean over 2,000 draws</caption>
+<thead><tr><th scope="col">Review order</th><th scope="col">Pass</th><th scope="col">Fail</th><th scope="col">Pending</th></tr></thead>
+<tbody id="a-rows">
+<tr><th scope="row">Random</th><td>24.28</td><td>343.10</td><td>28.62</td></tr>
+<tr><th scope="row">Most disputed first</th><td>24.09</td><td>342.98</td><td>28.93</td></tr>
+<tr class="wash"><th scope="row">Most stable votes first</th><td>29.73</td><td>342.81</td><td>23.46</td></tr>
+</tbody></table></div>
+<p class="measure" id="a-summary" role="status">Restoring labels with the most stable votes first left 5.16 fewer decisions pending than random review, a reduction of 18.0%.</p>
+<p class="hint">Each restored label is shared across 396 configurations. Pass requires the lowest possible score to reach the cutoff. Fail requires even the highest possible score to miss it. The rest stay pending. The budget counts labels, not minutes.</p>
+</div>
+<details><summary>Apply the check to a list of original IDs</summary>
+<p>Let C be the verified points, N the original count, M the number of missing labels and S the number of those cases with opposite votes. The possible full score runs from <strong>(C + S/2) / N</strong> to <strong>(C + M − S/2) / N</strong>. This assumes one fixed binary label per case.</p>
+<p>The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5l/GATE.md">standalone validator</a> can also enforce mandatory checks. It rejects unexpected and duplicate IDs. It assumes that each trusted ID is bound to the correct case contents and version. When the full evidence exists, score the original list directly.</p>
+</details>
+</section>
+<section id="data">
+<div class="eyebrow">Data archive <span>/</span> 23 searchable tables</div>
+<h2 id="v-head">Inspect the evidence case by case</h2>
+<p>Browse the 21 analysis tables and two Inspect AI outputs. Select a file, search the rows or match an exact field. The download includes the full table. In case records, the source and zero-based index identify a comparison.</p>
+<div id="v-panel" hidden>
+  <div class="v-tools">
+    <label>Result file<select id="v-file" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label id="v-scope-label"><span id="v-scope-title">Category</span><select id="v-scope" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label>Column<select id="v-column" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label><span id="v-label">Search rows</span><input type="search" id="v-search" aria-controls="v-grid" placeholder="Find a value in any column" autocomplete="off"></label>
+    <a class="v-download" id="v-download" download href="./results/primary.csv"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="v-format">Download CSV</span></a>
+  </div>
+  <div class="v-shortcuts" role="group" aria-label="Example filters">
+    <span>Try a filter</span>
+    <button type="button" data-file="swaps.csv" data-column="protocol" data-value="arena_hard">928 scored</button>
+    <button type="button" data-file="tie_gates.csv" data-column="threshold" data-value="75">75% cutoff</button>
+    <button type="button" data-file="robustness.csv" data-column="sample" data-value="unique_pair">Unique pairs</button>
+    <button type="button" data-file="faith_results.csv" data-column="metric" data-value="overall">FaithBench</button>
+    <button type="button" id="v-reset">Clear filters</button>
+  </div>
+  <p id="v-note"></p>
+  <div id="v-grid" role="region" tabindex="0" aria-label="Result rows" aria-describedby="v-note">
+    <table id="v-table"><thead></thead><tbody></tbody></table>
+    <p id="v-message" hidden></p>
+  </div>
+  <div class="v-footer">
+    <span id="v-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div class="v-pager" role="group" aria-label="Results pagination">
+      <button id="v-prev" type="button" aria-controls="v-grid" disabled>Previous</button>
+      <label>Page <select id="v-page" aria-controls="v-grid" autocomplete="off" disabled></select></label>
+      <span id="v-pages"></span>
+      <button id="v-next" type="button" aria-controls="v-grid" disabled>Next</button>
+    </div>
+  </div>
+</div>
+<details id="v-index" open><summary>Direct downloads · 23 CSV files</summary><div class="v-files">
+<div class="v-set"><h4>Scores and cases</h4>
+<div class="v-item"><a href="./results/primary.csv" download>primary.csv</a> <small>5 rows</small><p>Full, random and retained scores with bootstrap intervals for the four sources and their pooled comparison.</p></div>
+<div class="v-item"><a href="./results/cases.csv" download>cases.csv</a> <small>1,030 rows</small><p>One record per comparison, with the human choice, six selection votes and target agreement in each order.</p></div>
+<div class="v-item"><a href="./results/triage.csv" download>triage.csv</a> <small>16 rows</small><p>Case counts and target error rates by minority count and source.</p></div>
+<div class="v-item"><a href="./results/sensitivity.csv" download>sensitivity.csv</a> <small>10 rows</small><p>Omission shares, opposite selection order, separate presentations and order-stable subsets.</p></div>
+<div class="v-item"><a href="./results/transfer.csv" download>transfer.csv</a> <small>396 rows</small><p>All 22 eligible models with 18 protocols each. The target is included.</p></div>
+<div class="v-item"><a href="./results/trios.csv" download>trios.csv</a> <small>2,024 rows</small><p>Every three-model panel that excludes the primary judge.</p></div>
+<div class="v-item"><a href="./results/local.csv" download>local.csv</a> <small>4 rows</small><p>Fresh Qwen3-4B results for both orders, each order separately and stable cases.</p></div>
+<div class="v-item"><a href="./results/faith_results.csv" download>faith_results.csv</a> <small>15 rows</small><p>Five detectors on FaithBench with overall and class-specific results. Bao et al., adapted under CC BY-NC-SA 4.0.</p></div>
+</div>
+<div class="v-set"><h4>Decisions and uncertainty</h4>
+<div class="v-item"><a href="./results/gate_means.csv" download>gate_means.csv</a> <small>16 rows</small><p>Thresholds applied to expected scores across all settings and the 22 base settings.</p></div>
+<div class="v-item"><a href="./results/gates.csv" download>gates.csv</a> <small>32 rows</small><p>Mean counts of changes over 2,000 draws by threshold and policy.</p></div>
+<div class="v-item"><a href="./results/decisions75.csv" download>decisions75.csv</a> <small>1,584 rows</small><p>How often each configuration crossed 75% under each of four policies.</p></div>
+<div class="v-item"><a href="./results/tie_gates.csv" download>tie_gates.csv</a> <small>8 rows</small><p>Guaranteed and possible crossings in each direction for the full grid of thresholds.</p></div>
+<div class="v-item"><a href="./results/tie_limits.csv" download>tie_limits.csv</a> <small>396 rows</small><p>Minimum and maximum displayed score for each setting over all admissible boundary ties.</p></div>
+<div class="v-item"><a href="./results/joint_witnesses.csv" download>joint_witnesses.csv</a> <small>8 rows</small><p>Two constructed case selections attaining 5 and 12 new passes. Indices within each split start at zero.</p></div>
+<div class="v-item"><a href="./results/macro.csv" download>macro.csv</a> <small>396 rows</small><p>Each source receives equal weight, including the minimum and maximum over ties.</p></div>
+<div class="v-item"><a href="./results/macro_exact.csv" download>macro_exact.csv</a> <small>8 rows</small><p>Exact number and probability of meeting each cutoff under equal source weights for the main judge.</p></div>
+</div>
+<div class="v-set"><h4>Replacement and recovery</h4>
+<div class="v-item"><a href="./results/robustness.csv" download>robustness.csv</a> <small>4 rows</small><p>Remove repeated pairs or keep the first comparison per instruction. Includes the replacement controls.</p></div>
+<div class="v-item"><a href="./results/simulation.csv" download>simulation.csv</a> <small>4 rows</small><p>Changes in reported agreement under targeted and random omissions and replacements.</p></div>
+<div class="v-item"><a href="./results/first_mask.csv" download>first_mask.csv</a> <small>102 rows</small><p>The exact 102 IDs awaiting review in the first omission draw.</p></div>
+<div class="v-item"><a href="./results/expected.csv" download>expected.csv</a> <small>6 rows</small><p>Inspect AI omission replay for three configurations with completed, scored and unscored counts.</p></div>
+<div class="v-item"><a href="./results/swaps.csv" download>swaps.csv</a> <small>9 rows</small><p>Inspect AI replacement replay and comparison against the original ID list.</p></div>
+<div class="v-item"><a href="./results/recovery.csv" download>recovery.csv</a> <small>64 rows</small><p>Random recovery of shared labels with and without retained paired votes.</p></div>
+<div class="v-item"><a href="./results/priority.csv" download>priority.csv</a> <small>160 rows</small><p>Five audit orders at two label budgets on all comparisons and on unique pairs.</p></div>
+</div>
+</div></details>
+<p><strong>Data sources.</strong> Liu et al. released the <a href="https://huggingface.co/datasets/yale-nlp/ReIFE/tree/8ea5629618d2e2d1203ee6b0fb5050092f435137">ReIFE archive</a> under Apache 2.0. We extracted numerical decisions and reference labels for LLMBar, MT-Bench and InstruSum. See the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5l/README.md">source credits</a>.</p>
+<p>We adapted numerical records from <a href="https://aclanthology.org/2025.naacl-short.38/">FaithBench by Bao et al.</a> by removing text, grouping annotations and simulating review. The adapted extract and its results are available under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. See the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5l/FAITH.md">method and attribution</a>.</p>
+<p><a href="#reproduce">Reproduction steps</a> · <a href="L5L_Reproducible.zip" download>Full archive</a> · <a href="L5L_Reproduction_Guide.txt">Field definitions</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5l/local/recorded">Local decision records</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5l/integration">Inspect AI scripts</a></p>
+</section>
+</main>
+<footer><div class="shell"><a href="../">← Shared Safeguards Bench</a><a href="../l5k/">Previous pilot · L5K</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5l">Experiment source</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
