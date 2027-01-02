@@ -193,10 +193,10 @@ header nav a,header .brand{white-space:nowrap}
  header nav{display:flex;flex-wrap:wrap;justify-content:center;height:auto;gap:0 12px}
  header nav a{height:38px;justify-content:center;font-size:12px}
 }
-@media(max-width:900px){
+@media(max-width:1000px){
  header nav{column-gap:0}
  header nav a:nth-child(-n+4){flex-basis:25%}
- header nav a:nth-child(n+5){flex-basis:11.11%}
+ header nav a:nth-child(n+5){flex-basis:10%}
 }
 @media(max-width:650px){
  header nav a:nth-child(-n+4){flex-basis:20.5%;padding-inline:3px}

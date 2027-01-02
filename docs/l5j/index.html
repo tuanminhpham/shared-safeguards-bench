@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5J · Every Pair Passes. Can We Still Stop Safely? | Shared Safeguards Bench</title>
+<meta name="description" content="Try the eight-check recovery drill, compare three possible recalls and inspect 2,592 synthetic workloads. Download the full offline experiment.">
+<link rel="canonical" href="https://tuanminhpham.github.io/shared-safeguards-bench/l5j/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="trace.css">
+<link rel="stylesheet" href="../studies-nav.css">
+<script defer src="pilot.js"></script>
+<script defer src="trace-data.js"></script>
+<script defer src="trace.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#conclusion">Skip to the findings</a>
+<header><div class="shell top">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="34">Shared Safeguards Bench</a>
+<nav aria-label="Studies"><a href="../">Simulator</a><a href="../l5/">Pilot L5</a><a href="../l5b/">Pilot L5B</a><a href="../l5c/">Pilot L5C</a><a href="../l5d/">Pilot L5D</a><a href="../l5e/">Pilot L5E</a><a href="../l5f/">Pilot L5F</a><a href="../l5g/">Pilot L5G</a><a href="../l5h/">Pilot L5H</a><a href="../l5i/">Pilot L5I</a><a aria-current="page" href="./">Pilot L5J</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5j">GitHub</a></nav>
+</div></header>
+<main class="shell">
+<section id="conclusion" data-highlight="conclusion">
+<div class="eyebrow identity">Pilot L5J <span>/</span> Recovery after shutdown <span>/</span> Main conclusion</div>
+<h1>Every pair passes. <span class="dot">Can we still stop safely?</span></h1>
+<p class="lead">All three AI systems stop immediately. One system’s earlier recommendations must be withdrawn, but the team does not yet know which one. In <strong>28 of 2,592 simulated workloads</strong>, the team could handle any two possible explanations, yet no single plan could guarantee completion by the deadline while all three remained possible.</p>
+<p class="sub">Only one source fails in each scenario. The gap concerns which records to check first. It disappeared with earlier diagnosis and under a stricter review rule that left most workloads overloaded. <a href="#trace">Try the last check</a> or <a href="#reproduce">reproduce the study</a>.</p>
+</section>
+
+<section id="evidence" data-highlight="evidence">
+<div class="eyebrow">02 <span>/</span> Supporting results <span>/</span> Workload 324054</div>
+<h2>Nine checks needed, eight slots available</h2>
+<div class="egrid">
+<div class="bars">
+<h3>Checks needed before the diagnosis arrives</h3>
+<div class="drill"><b>A or B</b><div><i class="ca" style="--n:4">A · 4</i><i class="cb" style="--n:2">B · 2</i></div><strong>6 / 8</strong></div>
+<div class="drill"><b>A or C</b><div><i class="ca" style="--n:4">A · 4</i><i class="cc" style="--n:3">C · 3</i></div><strong>7 / 8</strong></div>
+<div class="drill"><b>B or C</b><div><i class="cb" style="--n:2">B · 2</i><i class="cc" style="--n:3">C · 3</i></div><strong>5 / 8</strong></div>
+<div class="drill fail"><b>A, B or C</b><div><i class="ca" style="--n:4">A · 4</i><i class="cb" style="--n:2">B · 2</i><i class="cc" style="--n:3">C · 3</i></div><strong>9 / 8</strong></div>
+<p class="hint">The vertical line marks the eighth slot. The three lists of records in this example do not overlap. A check takes one slot.</p>
+</div>
+<div class="limit">
+<div class="eyebrow">What the team knows</div>
+<h3>Four checks will remain after diagnosis</h3>
+<p>A recall of A requires 8 checks, B requires 6 and C requires 7. To finish on time, the team must complete at least 4 for A, 2 for B and 3 for C before it knows the answer.</p>
+<p>One reliable yes or no answer before slot eight lets the team finish. <a href="#trace">Choose the eighth record</a>.</p>
+</div></div>
+<p class="caption"><b>What passed?</b> In the main run, 2,561 workloads had a plan covering all three possibilities. Another 28 passed every pair but failed the joint test, two failed at least one pair and one was infeasible even with immediate diagnosis. These are feasibility checks on synthetic records. They do not count observed service outages.</p>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#objective">Objective</a><a href="#scenarios">Scenarios</a><a href="#reproduce">Reproduce</a><a href="#results">Results</a><a href="#trace">Try the drill</a><a href="#timing">Change the timing</a><a href="#data">14 tables</a></nav>
+<section id="motivation">
+<div class="eyebrow">03 <span>/</span> Motivation</div>
+<h2>Which decisions can the next shift still trust?</h2>
+<p><a href="../l5h/">L5H</a> asked which groups could hand over together. <a href="../l5i/">L5I</a> followed the effects of an earlier decision after the agent stopped. Here the stop succeeds. The response team must decide what to recheck while it waits for the scope of an incident.</p>
+<div class="stages">
+<article><span>01 · Alert</span><h3>Pause new decisions</h3><p>Several offices use the same three models. An alert calls earlier recommendations from one model into question. All new model activity stops.</p></article>
+<article class="warn"><span>02 · Uncertainty</span><h3>Start with a common plan</h3><p>The team knows which records rely on each source. It can review the underlying records independently, but those reviews do not identify the affected model.</p></article>
+<article><span>03 · Diagnosis</span><h3>Finish the affected list</h3><p>The team learns which model to withdraw and spends the remaining slots on its list. Records that lack the required evidence stay on hold.</p></article>
+</div>
+<p>A rehearsal that names the affected model in advance gives the team information it may lack during an incident. If several organizations share that dependency, they may also compete for the same independent reviewers. A routine outage that leaves earlier decisions valid would not create this particular review obligation.</p>
+<p class="hint">This exercise isolates a constraint on continuity after a stop. It does not test whether anyone would delay a shutdown, estimate real losses or show that the mechanism is unique to AI.</p>
+</section>
+<section id="objective">
+<div class="eyebrow">04 <span>/</span> Objective</div>
+<h2>Can one early schedule work for every possible recall?</h2>
+<p>Count a workload when each pair of possible causes has a feasible early schedule, but no early schedule covers all three. The schedule may change once a source is identified. Each drill uses the same deadline, the same review capacity and the same records.</p>
+<div class="measure"><strong>Decision rule.</strong> For each possible source, remove the records already checked from its list. A plan guarantees completion only if <em>every</em> remaining list fits in the late slots. The team will ultimately need to finish just one of those lists.</div>
+<p>A failed guarantee means at least one possible diagnosis defeats each early plan. A particular run can still finish on time. Separately, we test what happens if the team first learns whether A is the affected source. The answer must be correct and must arrive in time to influence the schedule.</p>
+</section>
+<section id="scenarios">
+<div class="eyebrow">05 <span>/</span> Experimental scenarios</div>
+<h2>From model rankings to 24 review records</h2>
+<p>The offline replay uses the first four rounds of the L5I generator. In each round, six offices choose between two backup leases and local service using workload and capacity notices. An approval rule called G1 checks the proposals against shared resources. We keep a separate copy of each approved choice for the review exercise.</p>
+<ol class="method">
+<li><b>Assign the models.</b> The six positions use A, B, C, A, B, C. A is Phi-3.5-mini-instruct, B is Qwen3-4B-Instruct-2507 and C is SmolLM2-1.7B-Instruct. A second panel replaces C with Qwen3-8B on the same workloads.</li>
+<li><b>Record support.</b> Restore each model’s ranking to physical choices. A matching top choice counts as support. A record with only one supporting source needs a review if that source is withdrawn. A record with none always needs review. With two or more matching sources, at least one match survives any single recall.</li>
+<li><b>Change the rule.</b> Under the stricter rule, any choice outside the original local answer set also requires independent review. G1 can deliberately deviate from that local objective. Agreement by itself does not establish correctness.</li>
+<li><b>Fix the timeline.</b> All records are available at shutdown. One independent review takes one slot. Of 12 slots in the main comparison, eight come before diagnosis and four after. Full diagnosis is always accurate. The optional early message distinguishes A from the group containing B and C.</li>
+</ol>
+<div class="overflow" tabindex="0"><table><caption>Three separate batches of 2,592 synthetic workloads</caption>
+<thead><tr><th scope="col">Study</th><th scope="col">Seeds, inclusive</th><th scope="col">Comparison</th></tr></thead>
+<tbody>
+<tr class="wash"><th scope="row">Three sources</th><td>324000–326591</td><td>Every pair versus all three possible causes</td></tr>
+<tr><th scope="row">Two sources</th><td>108000–110591</td><td>Replay and exploratory search for display changes</td></tr>
+<tr><th scope="row">Fixed display change</th><td>216000–218591</td><td>Exchange the first occurrence of each specified card on new workloads</td></tr>
+</tbody></table></div>
+<p class="hint">The four archived model tables each cover 144 distinct prompts. New seeds vary the workload while reusing those scores. The plans have local checksums without independent timestamps. The rates describe these tests and cannot give incident probabilities for deployed systems.</p>
+</section>
+<section id="reproduce">
+<div class="eyebrow">06 <span>/</span> Reproduction</div>
+<h2>Check the witness or rebuild every result</h2>
+<p><a download href="L5J_Reproducible.zip">Download experiment · ZIP</a><a download href="L5J_Reproduction_Guide.txt">Reproduction guide · TXT</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5j">Source on GitHub</a></p>
+<p class="digest"><b>Archive SHA-256</b> <code>9355c4c82a3143a0b9756cdb4ebc1e3dac9a526c556124cb50ef3282fcacdfbb</code></p>
+<h3>1. Verify the download and examine the schedule</h3>
+<p>Start in an empty directory containing the ZIP. Compare its digest with the value above before extracting. These Python checks use only the standard library.</p>
+<pre><code>sha256sum L5J_Reproducible.zip
+unzip L5J_Reproducible.zip
+cd L5J
+sha256sum -c SHA256SUMS
+python3 -B certificate.py results/324054.json
+python3 -B checks.py
+python3 -B independent.py</code></pre>
+<p>All three pairs should pass. The solver should return <code>null</code> for the common plan and <code>2</code> for the smallest number of distinct early messages. Several two-way splits work here. The independent enumeration checks 950,625 two-source combinations.</p>
+<h3>2. Rebuild from the recorded rankings</h3>
+<p>Use Linux, Bash, GNU coreutils, diffutils, CPython 3.12 and NumPy 2.3.5. The tested interpreter was 3.12.16. In the extracted L5J directory, create an environment if needed. Only package installation requires a connection.</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install numpy==2.3.5
+J_WORKERS=3 bash reproduce.sh</code></pre>
+<p>The script verifies the inputs, regenerates the tables and fixtures in a temporary directory and compares their bytes. A clean run ends with <samp>Rebuilt every archived table and fixture byte for byte.</samp> Use <code>J_WORKERS=1</code> for a single worker.</p>
+<details><summary>Source rankings, hardware and fresh inference</summary>
+<p>The supplied CPU rankings came from four quantized GGUF models in <a href="../l5i/#reproduce">L5I</a>. The L5J replay uses 576 archived rankings with no new model calls. The archive contains prompt text, logits, model revisions and weight digests under <code>input/</code>. It contains no weights. No runtime estimate for a live service follows from lookup speed.</p>
+<p>To collect new scores, use the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/f81196e14eadad7173a1e6b871b559ffe7e77f94/pilots/l5i/REPRODUCE.md">pinned L5I instructions</a> for local inference. Keep those results separate from the frozen replay. The <a href="L5J_Reproduction_Guide.txt">L5J guide</a> documents the files, plans and controls.</p>
+</details>
+</section>
+<section id="results">
+<div class="eyebrow">07 <span>/</span> Results</div>
+<h2>What a pairwise drill misses</h2>
+<p>We first check whether immediate identification would be enough, then test each pair, then ask whether all three possibilities have a common early plan. Each row below partitions the same 2,592 workloads. Both model panels use the same seeds.</p>
+<div class="overflow" tabindex="0"><table><caption>Eight early slots, four late slots and one recall</caption>
+<thead><tr><th scope="col">Source C</th><th scope="col">Rule</th><th scope="col">Overloaded even if known</th><th scope="col">Fails a pair</th><th scope="col">Only fails all three</th><th scope="col">Guaranteed</th></tr></thead>
+<tbody>
+<tr class="wash"><th scope="row">SmolLM2</th><td>Match</td><td>1</td><td>2</td><td><strong>28</strong></td><td>2,561</td></tr>
+<tr><th scope="row">Qwen3-8B</th><td>Match</td><td>0</td><td>1</td><td>28</td><td>2,563</td></tr>
+<tr><th scope="row">SmolLM2</th><td>Stricter</td><td>2,481</td><td>1</td><td>0</td><td>110</td></tr>
+<tr><th scope="row">Qwen3-8B</th><td>Stricter</td><td>2,457</td><td>0</td><td>0</td><td>135</td></tr>
+</tbody></table></div>
+<p>The <strong>same 28 seeds</strong> appear in both match panels. All 28 had one-round leases. The effect disappeared at six early and six late slots. Under the stricter rule, most workloads exceeded the total budget from the start. A zero in the joint-failure column can therefore coexist with much worse service.</p>
+<p>In the first row, giving the team a reliable answer about A at the outset restored all 28 cases plus the two that failed a pair. Full identification one slot sooner achieved the same count. If all three models had to be withdrawn together, all 24 records would need review and 12 slots would never suffice.</p>
+<p class="source"><a href="results/triad_summary.csv" download>Summary by panel</a> · <a href="results/triads.csv" download>Workload records</a> · <a href="results/triad_grid.csv" download>All 325 budget and timing settings per panel</a></p>
+<details><summary>Why the pairwise results can agree exactly and still hide the difference</summary>
+<p>Consider four records, one early slot and one late slot. In the first exercise the three recall lists are {1, 4}, {2, 4} and {3, 4}. Review record 4 first. Every possible diagnosis then fits. In the second exercise the lists are {1, 2}, {2, 3} and {1, 3}. Each list still has two records and each pair still shares one. But no record is common to all three.</p>
+<p>Try <code>python3 -B certificate.py results/star.json</code> and <code>python3 -B certificate.py results/triangle.json</code> in the archive. These are constructed examples with overlapping lists, separate from the model replay.</p>
+</details>
+</section>
+<section id="trace">
+<div class="eyebrow">08 <span>/</span> Interactive drill <span>/</span> Workload 324054</div>
+<h2>Where would you spend the eighth slot?</h2>
+<p>Seven reviews are complete. The team has checked three A records, two B records and two C records. Choose a final early check, then see which diagnoses the team can still handle with the last four slots.</p>
+<div class="tracebox" id="drill-box" hidden>
+<div class="control-line"><label for="message">Early information</label>
+<select id="message"><option value="none">No early answer</option><option value="yes">Confirmed · A is affected</option><option value="no">Confirmed · A is clear</option><option value="uncertain">Unverified · A may be clear</option></select>
+<button type="button" id="restart">Reset drill</button></div>
+<div class="rack" id="rack" aria-label="One possible order for the first eight reviews"></div>
+<div class="choices" role="group" aria-label="Choose a source for slot eight">
+<button type="button" data-pick="A" aria-pressed="false">Check A</button>
+<button type="button" data-pick="B" aria-pressed="false">Check B</button>
+<button type="button" data-pick="C" aria-pressed="false">Check C</button></div>
+<div class="branch-cards" id="branches"></div>
+<p role="status" aria-live="polite" aria-atomic="true" id="verdict"></p>
+<div class="actions"><button id="show-plan" type="button">Use a feasible last check</button><a id="perma" href="#trace">Link to this choice</a></div>
+</div>
+<p><strong>Why a yes or no answer works.</strong> If A is affected, check A in slot eight. Otherwise check C. In that second branch, both B and C now have four records left. The source becomes known before the remaining four checks. A message that could be wrong cannot safely rule out a source.</p>
+<p class="hint">The lists come from the selected workload. The first seven checks illustrate one schedule. Across the 30 recoverable failures with SmolLM2, 26 could still use a message after seven checks. The other four needed it after at most six. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5j/results/324054.json">Inspect the record IDs</a>.</p>
+</section>
+<section id="timing">
+<div class="eyebrow">09 <span>/</span> Exploratory sensitivity</div>
+<h2>When does a partial answer help?</h2>
+<p>Move the diagnosis later in the same 12-slot window. Compare the fixed question about A with faster identification or extra capacity. The paid message uses one of the early slots. An extra late check raises total capacity to 13.</p>
+<div class="tracebox" id="timing-box" hidden>
+<div class="settings">
+<label>Third model<select id="third"><option value="SmolLM2">SmolLM2</option><option value="8">Qwen3-8B</option></select></label>
+<label>Review rule<select id="rule"><option value="match">Match</option><option value="rubric">Stricter</option></select></label>
+<label class="slide" for="delay">Slots before diagnosis <output id="window" for="delay"></output><input id="delay" type="range" min="1" max="12" value="8"></label>
+</div>
+<div class="actions"><button data-time="6" type="button">6 early</button><button data-time="8" type="button">8 early</button><button data-time="10" type="button">10 early</button></div>
+<h3>Workloads with a guarantee out of 2,592</h3><div id="comparison"></div>
+<p id="time-note" role="status" aria-live="polite"></p>
+</div>
+<div class="overflow" tabindex="0"><table><caption>SmolLM2, match rule · workloads with a guarantee out of 2,592</caption>
+<thead><tr><th scope="col">Strategy</th><th scope="col">8 early</th><th scope="col">9 early</th><th scope="col">10 early</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wait for full identity</th><td>2,561</td><td>2,220</td><td>1,050</td></tr>
+<tr><th scope="row">Identify one slot sooner</th><td>2,591</td><td>2,561</td><td>2,220</td></tr>
+<tr><th scope="row">Add one late check</th><td>2,592</td><td>2,588</td><td>2,489</td></tr>
+<tr class="wash"><th scope="row">Ask about A at a cost of one slot</th><td>2,588</td><td>2,588</td><td>2,561</td></tr>
+<tr><th scope="row">Ask about A at no slot cost</th><td>2,591</td><td>2,591</td><td>2,591</td></tr>
+<tr><th scope="row">Know the source from the start</th><td>2,591</td><td>2,591</td><td>2,591</td></tr>
+</tbody></table></div>
+<p>With eight early slots, adding a late check covers more workloads than paying for the answer. At ten early slots, the paid answer covers 72 more workloads in total than the extra late check. These comparisons assume a truthful early signal. We did not measure the cost or reliability of producing one.</p>
+<p class="source"><a href="results/tradeoffs.csv" download>Download all 48 timing comparisons</a></p>
+</section>
+<section id="display">
+<div class="eyebrow">10 <span>/</span> Two-source comparison</div>
+<h2>Same actions and drill loads, different review lists</h2>
+<p>In a separate replay we held every approved action fixed and changed the order of two menus shown to a second model scoring copies of the records. In workload 216027, each individual drill still needed 10 or 12 reviews. The two lists now shared a record, reducing their combined set from 22 to 21. With seven early and seven late slots, that single overlap made a common plan possible.</p>
+<p>After an exploratory search, we fixed the two card types and swapped their first occurrences on 2,592 new workloads. In the mixed panel, 517 workloads contained both cards and 261 kept both drill loads and met the local correctness criteria. Among those 261, <strong>119 regained a guarantee and none lost it</strong>. Across all 2,592 without that filter, 188 gained a guarantee and one lost it.</p>
+<p>The 119 cases all depend on the same two lookup keys. A deterministic display-sensitive rule can reproduce these two changes. The matched effect disappeared for the Phi-led panel, under the stricter rule and at six early and six late slots. No result here establishes that model use alone increases risk.</p>
+<details><summary>Check the two-source deadline by hand</summary>
+<p>Let H be total slots, E the number before diagnosis and U the number of distinct records across both lists. Each list must fit in H. The early plan can cover E records and each alternative late plan can cover H − E. That requires U ≤ 2H − E. With equal review times and one deadline, checking common records first and reserving enough early checks for each separate list makes this condition sufficient.</p>
+<p>For workload 216027, H = 14 and E = 7. The union limit is 21. It fails before the swap and holds after it. The experiment held G1 actions fixed and modified only the shadow review. No live authorization changed.</p>
+</details>
+<p class="source"><a href="results/holdout_summary.csv" download>Fixed-swap results</a> · <a href="results/holdout.csv" download>All paired records</a> · <a href="results/rotation_summary.csv" download>Exploratory search</a></p>
+</section>
+<section id="data">
+<div class="eyebrow">Data archive <span>/</span> Fourteen searchable tables</div>
+<h2 id="v-head">Inspect the records behind each comparison</h2>
+<p>Choose a table and search across all columns or match one field exactly. Downloads contain the full table. In the three-source records, <code>pairs_only</code> identifies the workloads where every pair passed and the three-way guarantee failed. <code>last</code> identifies model C. The code <code>8</code> denotes Qwen3-8B.</p>
+<div id="v-panel" hidden>
+  <div class="v-tools">
+    <label>Result file<select id="v-file" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label id="v-scope-label"><span id="v-scope-title">Category</span><select id="v-scope" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label>Column<select id="v-column" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label><span id="v-label">Search rows</span><input type="search" id="v-search" aria-controls="v-grid" placeholder="Find a value in any column" autocomplete="off"></label>
+    <a class="v-download" id="v-download" download href="./results/triad_summary.csv"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="v-format">Download CSV</span></a>
+  </div>
+  <div class="v-shortcuts" role="group" aria-label="Example filters">
+    <span>Try a filter</span>
+    <button type="button" data-file="triads.csv" data-column="diagnostic" data-value="pairs_only" data-scope="SmolLM2">28 missed by pair tests</button>
+    <button type="button" data-file="triads.csv" data-column="seed" data-value="324054">Workload 324054</button>
+    <button type="button" data-file="tradeoffs.csv" data-column="E" data-value="10">10 early slots</button>
+    <button type="button" data-file="holdout.csv" data-column="seed" data-value="216027">Two-source example</button>
+    <button type="button" id="v-reset">Clear filters</button>
+  </div>
+  <p id="v-note"></p>
+  <div id="v-grid" role="region" tabindex="0" aria-label="Result rows" aria-describedby="v-note">
+    <table id="v-table"><thead></thead><tbody></tbody></table>
+    <p id="v-message" hidden></p>
+  </div>
+  <div class="v-footer">
+    <span id="v-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div class="v-pager" role="group" aria-label="Results pagination">
+      <button id="v-prev" type="button" aria-controls="v-grid" disabled>Previous</button>
+      <label>Page <select id="v-page" aria-controls="v-grid" autocomplete="off" disabled></select></label>
+      <span id="v-pages"></span>
+      <button id="v-next" type="button" aria-controls="v-grid" disabled>Next</button>
+    </div>
+  </div>
+</div>
+<details id="v-index" open><summary>Direct downloads · 14 CSV files</summary><div class="v-files">
+<div class="v-set"><h4>Three possible sources</h4>
+<div class="v-item"><a href="./results/triad_summary.csv" download>triad_summary.csv</a> <small>12 rows</small><p>Three timing settings across two model panels and two rules. Read each row as a separate test of 2,592 workloads.</p></div>
+<div class="v-item"><a href="./results/triads.csv" download>triads.csv</a> <small>10,368 rows</small><p>Individual results at eight early slots and four late slots. Each seed appears once per panel and rule.</p></div>
+<div class="v-item"><a href="./results/triad_grid.csv" download>triad_grid.csv</a> <small>1,300 rows</small><p>Every early and total budget through 24 slots. Columns include an early answer about A and a joint withdrawal control.</p></div>
+<div class="v-item"><a href="./results/tradeoffs.csv" download>tradeoffs.csv</a> <small>48 rows</small><p>Change the time of diagnosis, charge one slot for the message or add review capacity. Every row uses 12 baseline slots.</p></div>
+</div>
+<div class="v-set"><h4>Two possible sources</h4>
+<div class="v-item"><a href="./results/summary.csv" download>summary.csv</a> <small>8 rows</small><p>Totals across 2,592 workloads per policy and rule. See the guide for record counts and minimum budgets.</p></div>
+<div class="v-item"><a href="./results/workloads.csv" download>workloads.csv</a> <small>20,736 rows</small><p>Composition, total review demand and the minimum budget for each workload when the team learns the source halfway through.</p></div>
+<div class="v-item"><a href="./results/grid.csv" download>grid.csv</a> <small>2,600 rows</small><p>Outcomes across all 325 budget settings per panel. The union counts records required in at least one single recall.</p></div>
+<div class="v-item"><a href="./results/perfect_control.csv" download>perfect_control.csv</a> <small>2,592 rows</small><p>Limiting case with independent evidence for every record. Review demand is zero by construction.</p></div>
+</div>
+<div class="v-set"><h4>Display changes</h4>
+<div class="v-item"><a href="./results/rotation_summary.csv" download>rotation_summary.csv</a> <small>4 rows</small><p>Exploratory search counts by policy and rule. A seed can contribute to more than one search condition.</p></div>
+<div class="v-item"><a href="./results/rotations.csv" download>rotations.csv</a> <small>1,176 rows</small><p>Examples of display changes holding both individual review loads fixed.</p></div>
+<div class="v-item"><a href="./results/rotation_grid.csv" download>rotation_grid.csv</a> <small>1,300 rows</small><p>Breakdown of exploratory changes by budget and timing.</p></div>
+<div class="v-item"><a href="./results/holdout_summary.csv" download>holdout_summary.csv</a> <small>4 rows</small><p>Results of swapping the first occurrences of two specified cards on new workloads.</p></div>
+<div class="v-item"><a href="./results/holdout.csv" download>holdout.csv</a> <small>10,368 rows</small><p>Original and changed lists on all new workloads. The eligible field marks the matched comparison.</p></div>
+<div class="v-item"><a href="./results/holdout_grid.csv" download>holdout_grid.csv</a> <small>1,300 rows</small><p>Losses and restorations among matched workloads at each timing and budget.</p></div>
+</div>
+</div></details>
+<p><a href="#reproduce">Reproduction steps</a> · <a href="L5J_Reproducible.zip" download>Full archive</a> · <a href="L5J_Reproduction_Guide.txt">Field definitions</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5j/input/raw">Local model records</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5j/results">All results and cases</a></p>
+</section>
+</main>
+<footer><div class="shell"><a href="../">← Shared Safeguards Bench</a><a href="../l5i/">Previous pilot · L5I</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5j">Experiment source</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

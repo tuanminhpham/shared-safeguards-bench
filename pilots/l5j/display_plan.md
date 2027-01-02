@@ -1,0 +1,5 @@
+# Exploratory paired challenge after the first replay
+
+Freeze all realized actions. Re-score a separate shadow copy of the 24 decisions with the original Phi and 4i tables. Vary the presentation to 4i at only two records. The prefix, G1 signature, underlying action, Phi shadow vote and every unmodified card stay fixed. Counterfactual scoring is a retrospective review rather than an intervention on the acting controller. The original display is the anchor.
+
+Keep only swaps where both changed old and new 4i top choices are locally correct and the signed action on those two records is also locally correct. The pair must gain a 4i match on one and lose a match on the other, so that each named informed drill has exactly the same size before and after. Check any change in union size (one slot in either direction), then enumerate all 325 feasible budget/timing pairs. Count distinct seeds, not pairs. Keep both directions and both reference and mixed prefixes under the match and strict rubric rules. Report the fixed halfway setting and the existence result separately. The search is exploratory, not a random treatment effect.

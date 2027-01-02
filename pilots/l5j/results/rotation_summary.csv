@@ -1,0 +1,5 @@
+panel,rule,seeds,swappable,changed,lost,restored,both,any_half,at12
+ref,match,2592,50,50,0,50,0,0,0
+ref,rubric,2592,50,50,0,50,0,0,0
+mix,match,2592,538,538,0,538,0,334,2
+mix,rubric,2592,538,538,0,538,0,0,0

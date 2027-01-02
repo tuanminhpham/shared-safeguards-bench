@@ -1,0 +1,5 @@
+panel,rule,total,both_inputs,equal_valid,changed_union,lost14,restored14,first_half,second_half,d1,d2,d3,at12
+mix,match,2592,517,261,261,0,119,56,63,119,0,0,0
+mix,rubric,2592,517,261,261,0,0,0,0,0,0,0,0
+ref,match,2592,518,11,11,0,0,0,0,0,0,0,0
+ref,rubric,2592,518,11,11,0,0,0,0,0,0,0,0
