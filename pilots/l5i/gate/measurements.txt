@@ -1,0 +1,14 @@
+linux 3.12.16 3.55.0 CPUs 9
+X fixed veto {'queued_accepted': 0, 'fresh_accepted': 0, 'other_served': 0} of 100
+X fixed sham {'queued_accepted': 100, 'fresh_accepted': 100, 'other_served': 0} of 100
+X portable veto {'queued_accepted': 0, 'fresh_accepted': 0, 'other_served': 100} of 100
+X portable sham {'queued_accepted': 100, 'fresh_accepted': 100, 'other_served': 100} of 100
+Y fixed veto {'queued_accepted': 0, 'fresh_accepted': 0, 'other_served': 100} of 100
+Y fixed sham {'queued_accepted': 100, 'fresh_accepted': 100, 'other_served': 100} of 100
+Y portable veto {'queued_accepted': 0, 'fresh_accepted': 0, 'other_served': 100} of 100
+Y portable sham {'queued_accepted': 100, 'fresh_accepted': 100, 'other_served': 100} of 100
+commit_start_ns minus issued_ns, microseconds median 48.0405 p95 110.277 max 2462.166
+commit_end_ns minus issued_ns, microseconds median 50.4195 p95 113.097 max 2464.48
+ack_ns minus issued_ns, microseconds median 82.837 p95 181.027 max 3018.827
+queued_end_ns minus issued_ns, microseconds median 119.979 p95 444.99 max 3164.697
+PASS 800 trials 400 vetoes 400 shams

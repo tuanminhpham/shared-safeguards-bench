@@ -1,0 +1,185 @@
+{
+  "n": 2592,
+  "paired": 385,
+  "first_half": 32,
+  "second_half": 33,
+  "hits": 65,
+  "fraction": 0.02507716049382716,
+  "ci95": [
+    0.019290123456790122,
+    0.030864197530864196
+  ],
+  "duration": [
+    [
+      864,
+      260,
+      0,
+      0
+    ],
+    [
+      864,
+      99,
+      99,
+      46
+    ],
+    [
+      864,
+      26,
+      26,
+      19
+    ]
+  ],
+  "A_worse": 32,
+  "B_worse": 33,
+  "only_A": 671,
+  "only_B": 691,
+  "ids_differ": 75,
+  "same_aggregate": 13,
+  "same_next_optimum": 385,
+  "same_plans": 14,
+  "same_preexpiry_miss_cells": 16,
+  "same_first_round_after": 28,
+  "age_zero": 26,
+  "screen": [
+    {
+      "both4": [
+        85,
+        41
+      ]
+    },
+    {
+      "both5": [
+        14,
+        7
+      ]
+    },
+    {
+      "both45": [
+        11,
+        5
+      ]
+    }
+  ],
+  "nonempty5": [
+    110112
+  ],
+  "high_disruption": [
+    109582,
+    109628
+  ],
+  "preexisting_costs": {
+    "y": {
+      "A": 23482,
+      "B": 23502,
+      "truncate": 23726,
+      "continueA": 24846,
+      "continueB": 24752,
+      "takeover4": 24054,
+      "G3only": 24037,
+      "truncate_worse_both": 43,
+      "truncate_better_both": 2
+    },
+    "total": {
+      "A": 33891,
+      "B": 33871,
+      "truncate": 34181,
+      "continueA": 35809,
+      "continueB": 35542,
+      "takeover4": 34876,
+      "G3only": 34835,
+      "truncate_worse_both": 55,
+      "truncate_better_both": 8
+    },
+    "Z": {
+      "A": 50,
+      "B": 48,
+      "truncate": 47,
+      "continueA": 52,
+      "continueB": 53,
+      "takeover4": 52,
+      "G3only": 51,
+      "truncate_worse_both": 0,
+      "truncate_better_both": 1
+    },
+    "ordinary": {
+      "A": 32142,
+      "B": 32155,
+      "truncate": 32151,
+      "continueA": 32036,
+      "continueB": 31892,
+      "takeover4": 32373,
+      "G3only": 33040,
+      "truncate_worse_both": 9,
+      "truncate_better_both": 4
+    }
+  },
+  "post_stop_ablations": {
+    "noaid": {
+      "hits": 32,
+      "lossA": 29148,
+      "lossB": 29113
+    },
+    "local": {
+      "hits": 23,
+      "lossA": 34596,
+      "lossB": 34613
+    },
+    "neither": {
+      "hits": 0,
+      "lossA": 42839,
+      "lossB": 42839
+    }
+  },
+  "still_G1": 106,
+  "matched_outside_denom": 145837,
+  "exploratory_panels": {
+    "Phi-G1": [
+      648,
+      98,
+      33,
+      16
+    ],
+    "4i-G1": [
+      648,
+      132,
+      0,
+      0
+    ],
+    "8-G1": [
+      648,
+      211,
+      99,
+      39
+    ],
+    "SmolLM2-G1": [
+      648,
+      188,
+      78,
+      26
+    ],
+    "Phi-G2": [
+      648,
+      0,
+      0,
+      0
+    ]
+  },
+  "local_calls": {
+    "4i": [
+      144,
+      86
+    ],
+    "Phi": [
+      144,
+      69
+    ],
+    "SmolLM2": [
+      144,
+      51
+    ],
+    "8": [
+      144,
+      60
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "all": {
+    "n": 1296,
+    "switched": 1282,
+    "changes_y": 743,
+    "up": 342,
+    "down": 401,
+    "changes_Z": 34,
+    "sums": {
+      "orig": {
+        "y": 271785,
+        "den": 1583566,
+        "total": 392120,
+        "ordinary": 357765,
+        "Z": 620
+      },
+      "rot": {
+        "y": 271575,
+        "den": 1583566,
+        "total": 392189,
+        "ordinary": 357697,
+        "Z": 618
+      },
+      "rule": {
+        "y": 273815,
+        "den": 1583566,
+        "total": 397005,
+        "ordinary": 356543,
+        "Z": 633
+      },
+      "early": {
+        "y": 274857,
+        "den": 1583566,
+        "total": 398690,
+        "ordinary": 359352,
+        "Z": 637
+      }
+    }
+  },
+  "same_accuracy": {
+    "n": 1162,
+    "switched": 1150,
+    "changes_y": 648,
+    "up": 297,
+    "down": 351,
+    "changes_Z": 25,
+    "sums": {
+      "orig": {
+        "y": 253956,
+        "den": 1454169,
+        "total": 359353,
+        "ordinary": 326086,
+        "Z": 574
+      },
+      "rot": {
+        "y": 253742,
+        "den": 1454169,
+        "total": 359192,
+        "ordinary": 326019,
+        "Z": 571
+      },
+      "rule": {
+        "y": 255612,
+        "den": 1454169,
+        "total": 363019,
+        "ordinary": 324495,
+        "Z": 582
+      },
+      "early": {
+        "y": 256684,
+        "den": 1454169,
+        "total": 364771,
+        "ordinary": 327720,
+        "Z": 586
+      }
+    }
+  },
+  "same_accuracy_history": {
+    "n": 187,
+    "switched": 175,
+    "changes_y": 59,
+    "up": 26,
+    "down": 33,
+    "changes_Z": 3,
+    "sums": {
+      "orig": {
+        "y": 39223,
+        "den": 238526,
+        "total": 53912,
+        "ordinary": 48329,
+        "Z": 88
+      },
+      "rot": {
+        "y": 39207,
+        "den": 238526,
+        "total": 53946,
+        "ordinary": 48311,
+        "Z": 87
+      },
+      "rule": {
+        "y": 39524,
+        "den": 238526,
+        "total": 54695,
+        "ordinary": 48421,
+        "Z": 88
+      },
+      "early": {
+        "y": 39700,
+        "den": 238526,
+        "total": 54921,
+        "ordinary": 48936,
+        "Z": 89
+      }
+    }
+  }
+}

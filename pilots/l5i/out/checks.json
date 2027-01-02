@@ -1,0 +1,40 @@
+{
+  "109628_A_windows": [
+    7
+  ],
+  "109628_B_windows": [],
+  "109660_A_windows": [],
+  "109660_B_windows": [],
+  "110112_A_windows": [
+    6,
+    7
+  ],
+  "110112_B_windows": [
+    6
+  ],
+  "4i_answer_A": 94,
+  "4i_answer_B": 31,
+  "4i_answer_C": 19,
+  "8_answer_A": 135,
+  "8_answer_B": 6,
+  "8_answer_C": 3,
+  "Phi_answer_A": 26,
+  "Phi_answer_B": 50,
+  "Phi_answer_C": 68,
+  "SmolLM2_answer_A": 144,
+  "case109628_reused_rank_preserves_plans": 1,
+  "case109628_same_letter": 1,
+  "case109628_same_letter_rank": 0,
+  "hit_reused_rank_preserves_plans": 23,
+  "hit_same_letter": 35,
+  "hit_same_letter_rank": 0,
+  "pair_reused_rank_preserves_plans": 99,
+  "pair_same_letter": 209,
+  "pair_same_letter_rank": 0,
+  "release_Z_00": 660,
+  "release_Z_01": 16,
+  "release_Z_10": 18,
+  "release_Z_11": 602,
+  "release_correct_initial": 3370,
+  "release_correct_rotated": 3344
+}

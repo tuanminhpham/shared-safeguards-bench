@@ -1,0 +1,80 @@
+{
+  "AB_y": {
+    "lower": 33,
+    "higher": 32,
+    "equal": 60,
+    "sum": -20
+  },
+  "AC_y": {
+    "lower": 21,
+    "higher": 9,
+    "equal": 95,
+    "sum": -24
+  },
+  "CB_y": {
+    "lower": 19,
+    "higher": 27,
+    "equal": 79,
+    "sum": 4
+  },
+  "AB_total": {
+    "lower": 35,
+    "higher": 36,
+    "equal": 54,
+    "sum": 20
+  },
+  "AC_total": {
+    "lower": 49,
+    "higher": 5,
+    "equal": 71,
+    "sum": -57
+  },
+  "CB_total": {
+    "lower": 6,
+    "higher": 43,
+    "equal": 76,
+    "sum": 77
+  },
+  "AB_Z": {
+    "lower": 0,
+    "higher": 2,
+    "equal": 123,
+    "sum": 2
+  },
+  "AC_Z": {
+    "lower": 0,
+    "higher": 0,
+    "equal": 125,
+    "sum": 0
+  },
+  "CB_Z": {
+    "lower": 0,
+    "higher": 2,
+    "equal": 123,
+    "sum": 2
+  },
+  "AB_ordinary": {
+    "lower": 19,
+    "higher": 18,
+    "equal": 88,
+    "sum": -13
+  },
+  "AC_ordinary": {
+    "lower": 11,
+    "higher": 6,
+    "equal": 108,
+    "sum": 1
+  },
+  "CB_ordinary": {
+    "lower": 10,
+    "higher": 15,
+    "equal": 100,
+    "sum": -14
+  },
+  "overlap_y": {
+    "both": 11,
+    "only_AC": 19,
+    "only_CB": 35
+  },
+  "same_actions_AC_but_different_y": 25
+}
