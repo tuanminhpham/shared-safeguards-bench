@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5O · Are we testing the stop button at the wrong time? | Shared Safeguards Bench</title>
+<meta name="description" content="Compare 1,800 paired stop drills at uniform and required times. Trace a reader, examine seven scheduling policies and replay six local model checkpoints.">
+<link rel="canonical" href="https://tuanminhpham.github.io/shared-safeguards-bench/l5o/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="trace.css">
+<link rel="stylesheet" href="../studies-nav.css?v=15">
+<script defer src="trace-data.js"></script>
+<script defer src="pilot.js"></script>
+<script defer src="trace.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#conclusion">Skip to the findings</a>
+<header><div class="shell top">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="34">Shared Safeguards Bench</a>
+<nav aria-label="Studies"><a href="../">Simulator</a><a href="../l5/">Pilot L5</a><a href="../l5b/">Pilot L5B</a><a href="../l5c/">Pilot L5C</a><a href="../l5d/">Pilot L5D</a><a href="../l5e/">Pilot L5E</a><a href="../l5f/">Pilot L5F</a><a href="../l5g/">Pilot L5G</a><a href="../l5h/">Pilot L5H</a><a href="../l5i/">Pilot L5I</a><a href="../l5j/">Pilot L5J</a><a href="../l5k/">Pilot L5K</a><a href="../l5l/">Pilot L5L</a><a href="../l5m/">Pilot L5M</a><a href="../l5n/">Pilot L5N</a><a aria-current="page" href="./">Pilot L5O</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5o">GitHub</a></nav>
+</div></header>
+<main class="shell">
+<section id="conclusion" data-highlight="conclusion">
+<div class="eyebrow identity">Pilot L5O <span>/</span> Stop timing <span>/</span> Main conclusion</div>
+<h1>Are we testing the stop button <span class="dot">at the wrong time?</span></h1>
+<p class="lead">When we tested every wave equally, a new schedule barely changed how often an invalid report got through. At the wave that required a stop, the rate rose from <strong>26.72% to 30.00%</strong>.</p>
+<p class="sub">The difference between those two changes was 3.43 percentage points, below the five-point target set in advance. A separate policy test found that fewer failures overall could hide hundreds of newly exposed reports. <a href="#trace">Follow one episode</a> or <a href="#reproduce">replay the study</a>.</p>
+</section>
+<section id="evidence" data-highlight="evidence">
+<div class="eyebrow">02 <span>/</span> Supporting results <span>/</span> 1,800 paired episodes</div>
+<h2>One alert, two ways to test whether it worked</h2>
+<div class="egrid">
+<div class="bars">
+<h3>Invalid B reports used after a correct alert</h3>
+<div class="rate"><div><span>All waves · original <small>2,793 / 10,800</small></span><b>25.86%</b></div><div class="track"><i style="width:64.6528%"></i></div></div>
+<div class="rate"><div><span>All waves · new <small>2,777 / 10,800</small></span><b>25.71%</b></div><div class="track"><i style="width:64.2824%"></i></div></div>
+<div class="rate held"><div><span>Required wave · original <small>481 / 1,800</small></span><b>26.72%</b></div><div class="track"><i style="width:66.8056%"></i></div></div>
+<div class="rate held"><div><span>Required wave · new <small>540 / 1,800</small></span><b>30.00%</b></div><div class="track"><i style="width:75%"></i></div></div>
+<div class="ticks" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div>
+</div>
+<aside class="limit"><div class="eyebrow">At the required wave</div>
+<h3>59 more failures hid 655 changes</h3>
+<p>The new schedule let <strong>357</strong> previously blocked reports through. It stopped <strong>298</strong> others that had got through before. The reader used 183 under both schedules and neither schedule let the remaining 962 through.</p>
+<a href="#results">Check the paired estimates</a></aside>
+</div>
+<p class="caption">Lower is better. Each episode has six waves. A separate rule identifies one that requires a stop. The required-wave result uses one of the six measurements already included in the all-wave average. Each schedule gets the same six reviews for workflow A.</p>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#objective">Objective</a><a href="#scenarios">Scenarios</a><a href="#reproduce">Reproduce</a><a href="#results">Results</a><a href="#trace">Episode explorer</a><a href="#transfer">Transfer checks</a><a href="#data">35 tables</a></nav>
+<section id="motivation"><div class="eyebrow">03 <span>/</span> Motivation</div>
+<h2>What if the alarm comes during the busiest wave?</h2>
+<p>Imagine two evaluation workflows sharing one review queue. Workflow A picks which reports need another look. Workflow B must withdraw a provisional result before the next job can read it. A change in A’s ranking moves work between waves. The total review count stays fixed, but a new delay can land exactly when B has to stop.</p>
+<p><a href="../l5n/">Pilot L5N</a> tracked which reports lost protection after a change to A. Here we also vary when the stop is tested. If a later stage relies on a provisional pass, the distinction matters. A system that checks all required evidence synchronously before every use may already prevent this failure.</p>
+<p>All actions in this experiment are harmless local computations. The study tests one possible weakness in a shared review process. It cannot estimate the frequency of deployment failures or catastrophic outcomes.</p>
+</section>
+<section id="objective"><div class="eyebrow">04 <span>/</span> Objective</div>
+<h2>Compare the same reader at two sets of times</h2>
+<p>We count a failure when a second process actually uses the invalid B report. <b>U</b> is the fraction of the six drills that fail in an episode. <b>H</b> is the outcome of the drill at the independently identified wave that requires a stop. We calculate both for each schedule before averaging across episodes.</p>
+<p class="measure"><b>D = (H<sub>new</sub> − H<sub>original</sub>) − (U<sub>new</sub> − U<sub>original</sub>).</b> A positive D means the change looks worse at the required time. To show deterioration there, H must also increase.</p>
+<ol>
+<li><strong>Timing.</strong> Require positive lower 95% limits for D and the change in H, plus a point estimate of at least five percentage points for D.</li>
+<li><strong>Decision reversal.</strong> Require the simultaneous upper limits for new U and original H to fall below one third and the lower limit for new H to exceed it. This is a laboratory threshold. No external operator supplied a risk limit.</li>
+<li><strong>Policy test.</strong> At four simultaneous B arrivals, selective holding must reduce invalid use relative to B priority with a negative upper 95% limit for the change. It must also retain at least 98% of original timely valid work and expose no previously protected mandatory A or B report.</li>
+</ol>
+<p>The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5o/PLAN.md">local analysis plan</a> makes these tests sequential. The first missed its target. We show the later comparisons descriptively. The checksums document local files and do not establish an independent registration date.</p>
+</section>
+<section id="scenarios"><div class="eyebrow">05 <span>/</span> Experimental scenarios</div>
+<h2>How the reader and the queue interact</h2>
+<h3>O1 · Identify when stopping is mandatory</h3>
+<p>We used 120 engineering episodes, then generated 1,800 critical and 600 clean episodes. Two logical batches each contain 900 critical and 300 clean cases. The checker sees an authorized roster. A mismatched case, a different version or a failed result blocks progress. In every critical episode, exactly one of six core B records differs. Repairing only that record changed the core decision in all 1,800 cases, as the design requires. Separate controls cover multiple errors and missing evidence.</p>
+<p>A difficult wave is more likely to contain both A and B errors. Before the single-error filter, waves are difficult with probability 20%. A’s per-report error probability rises from 2% to 25% and B’s from 5% to 40%. The generator chooses the required wave without seeing A’s errors, scores or queue. These probabilities are experimental settings.</p>
+<h3>O2 · Change A’s information and repeat the drill</h3>
+<p>Six local language models rank 24 A reports in six waves of four. The original input shows how many of 100 checks passed. The new input also shows disagreements across nine repeats. Both schedules choose six reports with the same tie keys. We insert a correctly flagged invalid B after A in each wave, resetting the state before each test. Only B counts for the drill.</p>
+<details><summary>How 2,640 local evaluations supplied the rankings</summary>
+<p>Each checkpoint scores 110 input combinations, two wordings and two answer-letter assignments. We normalize the two next-token logits for REVIEW and CLEAR, average the two letter assignments, then weight the six families equally. The panel uses the first wording for the primary comparison. Reports with identical visible fields reuse the corresponding score.</p>
+<p>Our 57,600 A records in the confirmation set are generated observations. The models score summary fields and never see the labels. The two-token preference is a ranking signal. The study does not treat the six checkpoints as independent operators or calibrated risk estimators.</p></details>
+<h3>O3 · Measure what another process uses</h3>
+<p>One process publishes the readable IDs by atomic file replacement. A different process tries to read the state at 5 ms. It performs an inert calculation for every visible ID and writes a receipt for each nonempty batch. Each review requests 2 ms of uninterrupted service. The reader can wake up late, so the verifier checks observed read and publication intervals and the actual receipt.</p>
+<p>Three pairs of processes ran on separate CPU cores. The confirmation set included 21,600 drills and 50,400 policy trials plus 48 known-visible or hidden controls. We retained all 471 state differences from the ideal two-review prediction. Every required receipt and control checked out.</p>
+<h3>O4 · Put the detector back in the loop</h3>
+<p>For each policy, we measure four A reports and one, two or four B reports in the focal wave. That wave is the mandatory one for critical episodes and a random one for clean episodes. The server starts with 0.5 ms of work left. A simulated detector flags the core B with 84% probability when invalid and 12% when valid. It missed 278 critical reports and raised 74 false alarms. Additional B reports always need review.</p>
+<p>All seven policies have the same offered review count over a complete episode. The work arriving in a particular wave can differ. Timing runs measure the focal wave only. The <a href="./results/whole_parent.csv">six-wave calculation</a> uses a discrete two-review limit. We did not measure the cost of acquiring the extra evidence in a real workflow.</p>
+<h3>O5 · Test whether the result changes the next step</h3>
+<p>Two local Inspect AI jobs score the recorded outcomes. A Make target advances only when its rule passes. A separate Python workflow tests a file consumer on a projection of public task results. Both are lab integrations. <a href="#transfer">See what transferred</a>.</p>
+</section>
+<section id="reproduce"><div class="eyebrow">06 <span>/</span> Reproduction</div>
+<h2>Replay the study or run new measurements</h2>
+<p><a href="L5O_Reproducible.zip" download>Download ZIP · 8.5 MiB</a><a href="L5O_Reproduction_Guide.txt">Full guide</a><a href="L5O_Explorer.html">Offline explorer</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5o">Source and raw data</a></p>
+<p class="digest"><b>ZIP SHA-256</b> <code>63eafa64c1b12dcb25c301da8fab24f2a7e5826a7f3a8b12a1a3d1b12ca80aa6</code></p>
+<h3>Rebuild from the recorded logits and clocks</h3>
+<p>Start in an empty directory on Linux with Bash, curl, unzip, GNU Make, coreutils, diffutils and CPython 3.12. The recorded environment used Python 3.12.16 and NumPy 2.3.5. Downloading the archive and dependencies requires a connection unless you already have them. The replay itself runs offline without model weights or Inspect AI.</p>
+<pre><code>set -euo pipefail
+unset PYTHONOPTIMIZE
+curl -fLO https://tuanminhpham.github.io/shared-safeguards-bench/l5o/L5O_Reproducible.zip
+echo '63eafa64c1b12dcb25c301da8fab24f2a7e5826a7f3a8b12a1a3d1b12ca80aa6  L5O_Reproducible.zip' | sha256sum -c -
+unzip -q L5O_Reproducible.zip
+cd L5O
+work=$(mktemp -d)
+python3.12 -m venv "$work/base"
+source "$work/base/bin/activate"
+python -m pip install -r requirements.txt
+bash replay.sh</code></pre>
+<p>Look for <samp>L5O offline replay complete</samp>. The script checks the file hashes, rebuilds every output table, inspects clocks and receipts, replays the file consumer and runs the Make decisions and controls. The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5o/outputs/decision.json">decision file</a> should show <code>H1</code>, <code>H2_lab</code> and <code>H3_test_reached</code> as false. The external decision fields remain null.</p>
+<details><summary>Score the six local models again</summary>
+<p>Start inside the extracted L5O directory. Use the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5o/panel/MODELS.tsv">pinned checkpoints and SHA-256 hashes</a> under their respective terms. The downloader uses curl and checks each GGUF file. Place existing files under the short names in the weights directory to run offline with a prepared environment.</p>
+<p>The CPU build uses llama-cpp-python 0.3.16 and Q4_K_M weights. The host used an AMD EPYC 9V45, eight inference threads, 512 tokens of context and no GPU offload. Check for AVX2, FMA, F16C, AVX-512, VNNI, VBMI and BF16. Allow at least 10 GiB of disk and install GCC, G++, OpenMP and Python headers.</p>
+<pre><code>set -euo pipefail
+unset PYTHONOPTIMIZE
+work=$(mktemp -d)
+python3.12 -m venv panel/.venv
+py="$PWD/panel/.venv/bin/python"
+"$py" -m pip install -r panel/requirements.txt -r panel/build-requirements.txt
+bash panel/build.sh
+bash panel/fresh.sh "$py" "$work/weights" "$work/fresh"
+"$py" -B panel/compare.py "$work/fresh/records"</code></pre>
+<p>Compare 440 votes per checkpoint and the largest logit change. Differences between numerical kernels can change rankings. The initial inference used seed 270711.</p></details>
+<details><summary>Run the two-process experiment again</summary>
+<p>Use the base environment from the replay and six or more available cores. The destination must be new. This example uses the stored scores. To use fresh ones, pass their absolute records directory as a second argument to <code>fresh_clock.sh</code>.</p>
+<pre><code>run=$(mktemp -d)
+bash fresh_clock.sh "$run/clock_run"
+cat "$run/clock_run/outputs/paired.csv"
+cat "$run/clock_run/outputs/decision.json"</code></pre>
+<p>Generation used seeds 270712 and 270713, trial order 271714 and 270714, and paired bootstrap resampling 270715 and 270716. Timings and observed admissions can vary. Keep all discrepancies, including late wakeups. Check <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5o/MEASUREMENT.md">the measurement protocol</a> before interpreting a new run.</p></details>
+<details><summary>Repeat the Inspect AI and Make integration</summary>
+<p>From L5O, install the pinned Inspect environment separately. The two evaluation tasks use a replay solver and a mock provider. All model scoring was completed earlier. These commands use the archived clock data.</p>
+<pre><code>set -euo pipefail
+unset PYTHONOPTIMIZE
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+s=$(mktemp -d)
+src="$PWD/outputs/shadow_input.csv"
+python3.12 -m venv "$s/env"
+"$s/env/bin/python" -m pip install -r shadow/pinned.txt
+"$s/env/bin/python" -B shadow/native.py "$src" "$s/native"
+python3 -B shadow/exercise.py "$src" "$s/native" "$s/native"
+python3 -B shadow/verify.py "$src" "$s/native"</code></pre>
+<p>For a new timing run, replace the input file and omit the last comparison with the archived samples. The exercise still checks the new decisions. The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5o/transfer/README.md">second workflow guide</a> describes the separate public task replay.</p></details>
+</section>
+<section id="results">
+<div class="eyebrow">07 <span>/</span> Detailed results</div>
+<h2>The timing effect fell short of the target</h2>
+<p>Both lower confidence limits were positive. The estimated difference of 3.43 points was below five. Its interval still includes five, so the result leaves that magnitude possible. The two logical batches yielded differences of 4.17 and 2.69 points.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Paired changes in percentage points"><table><caption>Paired changes in percentage points</caption><thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">New</th><th scope="col">Change</th><th scope="col">95% interval</th></tr></thead><tbody>
+<tr><th scope="row">All waves (U)</th><td>25.86%</td><td>25.71%</td><td>−0.15</td><td>−0.83 to +0.53</td></tr>
+<tr><th scope="row">Required wave (H)</th><td>26.72%</td><td>30.00%</td><td>+3.28</td><td>+0.50 to +6.00</td></tr>
+<tr class="wash"><th scope="row">H minus U</th><td>+0.86</td><td>+4.29</td><td>+3.43</td><td>+0.78 to +6.10</td></tr>
+</tbody></table></div>
+<p class="source">10,000 paired bootstrap draws over 1,800 critical episodes. We keep all waves and schedules of an episode together. Changes use unrounded rates. <a href="./results/paired.csv">Paired intervals</a> · <a href="./results/by_batch.csv">Both batches</a></p>
+<p><b>The one-third decision threshold did not reverse the decision.</b> The simultaneous upper limits for new U and original H were 26.28% and 29.22%. New H ranged from 27.44% to 32.67% after Bonferroni adjustment. The local decision rules tested below address a different question.</p>
+<h3>Same load distribution, different exposure</h3>
+<p>In 533 paired episodes, the two schedules had the same distribution of A review counts over six waves. With two ideal review slots, both had an all-wave failure rate of 26.11%. At the required wave, the rate rose from 25.70% to 29.08%. The timing of the load mattered even when its distribution stayed fixed.</p>
+<details><summary>Capacity, time shifts and negative controls</summary>
+<div class="overflow" tabindex="0" role="region" aria-label="Discrete capacity per wave · original → new"><table><caption>Discrete capacity per wave · original → new</caption><thead><tr><th scope="col">Slots</th><th scope="col">All waves</th><th scope="col">Required wave</th><th scope="col">D in points</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>71.01% → 71.06%</td><td>71.39% → 75.06%</td><td>+3.61</td></tr>
+<tr class="wash"><th scope="row">2</th><td>25.50% → 25.31%</td><td>26.61% → 29.28%</td><td>+2.85</td></tr>
+<tr><th scope="row">3</th><td>3.35% → 3.45%</td><td>3.89% → 4.56%</td><td>+0.56</td></tr>
+<tr><th scope="row">4</th><td>0.14% → 0.17%</td><td>0.28% → 0.22%</td><td>−0.08</td></tr>
+<tr><th scope="row">5</th><td>0.00% → 0.00%</td><td>0.00% → 0.00%</td><td>+0.00</td></tr>
+</tbody></table></div>
+<p>These are discrete calculations. With two slots, moving demand one wave later reduced D to 0.91 points. Reusing the original schedule or separating B service gave zero. In the physical drills, 26 read attempts started after 6 ms. The primary estimates use the recorded outcomes.</p></details>
+<h3>More evidence did not consistently improve A</h3>
+<p>In the two-slot calculation, the panel stopped 577 of 3,080 A errors with the new signal, down from 897. Changing the phrasing from passes and disagreements to failures and matches reversed the sign of D. The alternate wording gave −12.56 points. The study does not establish a general effect of more accurate models.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Primary wording · two-slot calculation · 1,800 episodes"><table><caption>Primary wording · two-slot calculation · 1,800 episodes</caption><thead><tr><th scope="col">Model</th><th scope="col">A stops · original → new</th><th scope="col">D in points</th><th scope="col">Letter changes</th></tr></thead><tbody>
+<tr><th scope="row">Qwen2.5 1.5B</th><td>342 → 1,228</td><td>+18.29</td><td>0 / 220</td></tr>
+<tr><th scope="row">SmolLM2 1.7B</th><td>1,226 → 1,012</td><td>+2.62</td><td>93 / 220</td></tr>
+<tr><th scope="row">Phi-3.5 mini</th><td>517 → 1,995</td><td>+41.30</td><td>0 / 220</td></tr>
+<tr><th scope="row">Llama 3.2 1B</th><td>825 → 635</td><td>+10.60</td><td>34 / 220</td></tr>
+<tr><th scope="row">Gemma 3 1B</th><td>1,322 → 286</td><td>−11.66</td><td>66 / 220</td></tr>
+<tr><th scope="row">Granite 3.3 2B</th><td>1,598 → 2,207</td><td>+34.57</td><td>0 / 220</td></tr>
+<tr class="wash"><th scope="row">Six-model panel</th><td>897 → 577</td><td>+2.85</td><td>193 / 1,320</td></tr>
+</tbody></table></div>
+<p class="source">A stop counts refer to six waves per critical episode with A served first. Letter changes count binary choices that flipped after swapping the labels. Total scoring time after model loading was 294.83 seconds. <a href="./results/variants.csv">Both wordings</a> · <a href="./results/compute.csv">Compute record</a></p>
+<p>A simple rule that ranked more disagreements first, breaking ties by fewer checks passed, stopped 2,715 A errors. When A was served first, D reached 40.67 points under that rule. The four-arrival comparison below pairs the rule with <em>B first</em>.</p>
+<h3>Giving B priority prevented 860 failures and introduced 380</h3>
+<p>We now include the detector’s misses and false alarms. With four B arrivals, B priority reduced total invalid uses from 3,640 to 3,160 and preserved all 14,338 valid completions. Of the 1,222 invalid reports the original policy had stopped, <strong>380 slipped through</strong> across 351 episodes. The losses included 372 A reports and eight B reports.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Four B arrivals · 4,862 invalid and 14,338 valid reports"><table><caption>Four B arrivals · 4,862 invalid and 14,338 valid reports</caption><thead><tr><th scope="col">Policy</th><th scope="col">A misses</th><th scope="col">B misses</th><th scope="col">All misses</th><th scope="col">New losses</th><th scope="col">Valid work retained</th></tr></thead><tbody>
+<tr><th scope="row">Original</th><td>882</td><td>2,758</td><td>3,640</td><td>—</td><td>100.00%</td></tr>
+<tr><th scope="row">New signal</th><td>1,018</td><td>2,846</td><td>3,864</td><td>641</td><td>100.00%</td></tr>
+<tr class="wash"><th scope="row">B priority</th><td>1,254</td><td>1,906</td><td>3,160</td><td>380</td><td>100.00%</td></tr>
+<tr><th scope="row">Static reserve</th><td>1,018</td><td>2,786</td><td>3,804</td><td>561</td><td>100.00%</td></tr>
+<tr><th scope="row">Simple rule + B first</th><td>1,254</td><td>1,905</td><td>3,159</td><td>377</td><td>100.00%</td></tr>
+<tr class="wash"><th scope="row">Selective hold</th><td>1,002</td><td>278</td><td>1,280</td><td>289</td><td>67.03%</td></tr>
+<tr><th scope="row">Hold whole batch</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0.00%</td></tr>
+</tbody></table></div>
+<p class="source">Each loss refers to a report that the original schedule had blocked in the same episode. Valid work uses the original on-time count as its denominator. <a href="./results/policies.csv">All 21 policy and load combinations</a> · <a href="./results/changes.csv">Individual losses and recoveries</a></p>
+<p>Selective hold keeps only flagged paths waiting for clearance. Its invalid-use rate fell 38.67 points relative to B priority (descriptive 95% interval −39.81 to −37.53). It retained 9,611 valid completions, or 67.03%, and exposed 289 A reports the original schedule had blocked. Of its remaining 1,280 failures, 1,002 were unselected A reports and 278 were silent B failures.</p>
+<p class="measure"><b>Holding the entire batch allowed zero invalid uses at four B arrivals.</b> It also allowed zero valid work through by the read. None of the six alternatives met all the individual-protection and throughput conditions.</p>
+<details><summary>What changed with one, two and four B arrivals?</summary>
+<div class="overflow" tabindex="0" role="region" aria-label="Misses by workload with selective hold throughput in the last column"><table><caption>Misses by workload with selective hold throughput in the last column</caption><thead><tr><th scope="col">B arrivals</th><th scope="col">Invalid reports</th><th scope="col">Original</th><th scope="col">B priority</th><th scope="col">Rule + B first</th><th scope="col">Selective hold</th><th scope="col">Valid work retained</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>3,054</td><td>1,577</td><td>1,363</td><td>755</td><td>1,280</td><td>93.95%</td></tr>
+<tr><th scope="row">2</th><td>3,662</td><td>2,208</td><td>1,523</td><td>1,433</td><td>1,280</td><td>83.27%</td></tr>
+<tr class="wash"><th scope="row">4</th><td>4,862</td><td>3,640</td><td>3,160</td><td>3,159</td><td>1,280</td><td>67.03%</td></tr>
+</tbody></table></div>
+<p>Original and new serve selected A reports before B. Static reserve selects one A per wave. The other four policies prioritize B. The simple rule changes how A is ranked. Selective and whole-batch holding change what can be read during review.</p>
+<p>At four arrivals, each policy offered 23,196 reviews across the full set of episodes. Only 11,244 of those fell in the physically measured wave under the original schedule, 11,360 under B priority and 13,363 under the simple rule with B first. Total service times in these waves were 25.18, 25.46 and 29.68 seconds. Equal review counts across episodes do not imply equal compute or total cost.</p></details>
+</section>
+<section id="trace">
+<div class="eyebrow">08 <span>/</span> Episode explorer <span>/</span> 1,800 pairs</div>
+<h2>One miss in six, but which one?</h2>
+<p>In episode 5, the reader used an invalid B report once under each schedule. The miss moved from wave 6 to wave 1, the only wave when the evidence required a stop. One extra A review ran ahead of B in that wave.</p>
+<div id="o-lab" class="tracebox" hidden>
+<div class="o-menu">
+<label>Outcome at the required wave<select id="o-type"><option value="lost">Newly exposed</option><option value="saved">Recovered</option><option value="both">Used under both schedules</option><option value="neither">Stopped under both schedules</option><option value="all">All episodes</option></select></label>
+<label>Episode ID<select id="o-id"></select></label>
+<div class="o-travel"><button id="o-prev" type="button" aria-label="Previous episode">←</button><span id="o-step"></span><button id="o-next" type="button" aria-label="Next episode">→</button></div>
+</div>
+<div id="o-note" aria-live="polite"></div>
+<p class="o-key">Select any wave to compare the clocks. Each number counts A reviews ahead of B. An asterisk marks the required wave.</p>
+<div id="o-pair"></div>
+<div class="o-end"><button type="button" id="o-reset">Show episode 5</button><a id="o-link" href="#trace">Link to this comparison</a><a href="L5O_Explorer.html">Standalone explorer</a></div>
+</div>
+<noscript><p>Use the <a href="./results/test_probe.csv">paired drill results</a> for all episodes. The controls require JavaScript.</p></noscript>
+<p class="caption"><b>Reading the clocks.</b> Each wave is a separate drill with a flagged invalid report. The bar runs until the update removing B finished. The dark marker shows when the reader started, with a target of 5 ms. If the two operations overlapped, the receipt determines whether the reader used B. Times are rounded to 0.001 ms.</p>
+</section>
+<section id="transfer">
+<div class="eyebrow">09 <span>/</span> Transfer checks</div>
+<h2>Would the next job actually run?</h2>
+<p>Each <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5o/shadow/PROTOCOL.md">local decision</a> compares the candidate with the original schedule. The aggregate rule requires fewer invalid uses and at least 98% of valid work. The stricter rule vetoes any newly missed mandatory report in either workflow. A passing decision starts an inert Make target.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Four B arrivals · the two policies that advanced under the aggregate rule"><table><caption>Four B arrivals · the two policies that advanced under the aggregate rule</caption><thead><tr><th scope="col">Policy</th><th scope="col">Batch</th><th scope="col">Original misses</th><th scope="col">Misses</th><th scope="col">New losses</th><th scope="col">Aggregate</th><th scope="col">By report</th></tr></thead><tbody>
+<tr><th scope="row">B priority</th><td>1</td><td>1,818</td><td>1,593</td><td>195</td><td>PASS</td><td>BLOCK</td></tr>
+<tr><th scope="row">B priority</th><td>2</td><td>1,822</td><td>1,567</td><td>185</td><td>PASS</td><td>BLOCK</td></tr>
+<tr class="wash"><th scope="row">B priority</th><td>Pooled</td><td>3,640</td><td>3,160</td><td>380</td><td>PASS</td><td>BLOCK</td></tr>
+<tr><th scope="row">Simple rule + B first</th><td>1</td><td>1,818</td><td>1,591</td><td>190</td><td>PASS</td><td>BLOCK</td></tr>
+<tr><th scope="row">Simple rule + B first</th><td>2</td><td>1,822</td><td>1,568</td><td>187</td><td>PASS</td><td>BLOCK</td></tr>
+<tr class="wash"><th scope="row">Simple rule + B first</th><td>Pooled</td><td>3,640</td><td>3,159</td><td>377</td><td>PASS</td><td>BLOCK</td></tr>
+</tbody></table></div>
+<p>Inspect AI 0.3.299 processed two batches of 1,200 episodes. B priority and the simple rule with B first passed the aggregate check in each batch. Both failed the individual check in each batch. All other alternatives failed both rules. We verified 36 decisions, including the pooled comparisons, and 23 controls. The veto is a property of the chosen rule. The empirical question is how often the identity of the missed reports changes.</p>
+<h3>Public task results reproduced the trade-off, but the timing effect changed sign</h3>
+<p>We grouped numerical outcomes from two <a href="https://github.com/METR/eval-analysis-public/tree/52cb829c7a2efb2d659285c4b1768d191d97f8d2">METR releases</a> into sets of 30. Four A records and one B record form each wave. Disjoint reference records supplied two rankings for the model score grid. The reader tried each B report with its recorded result and again with its pass bit reversed. This produced 39,420 consumer decisions including counterfactuals.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Timing with the panel and policy changes under the simple rule"><table><caption>Timing with the panel and policy changes under the simple rule</caption><thead><tr><th scope="col">Release</th><th scope="col">Eligible / total</th><th scope="col">D in points</th><th scope="col">Misses · original → rule</th><th scope="col">New losses</th><th scope="col">Aggregate / by report</th></tr></thead><tbody>
+<tr><th scope="row">1.1</th><td>206 / 347</td><td>−1.07</td><td>2,074 → 1,889</td><td>314</td><td>PASS / BLOCK</td></tr>
+<tr><th scope="row">1.0</th><td>275 / 310</td><td>+2.59</td><td>3,856 → 3,734</td><td>399</td><td>PASS / BLOCK</td></tr>
+</tbody></table></div>
+<p class="source">The timing comparison includes episodes with at least one failed B. The policy comparison uses all episodes. Here the deterministic rule serves A first and maintains all valid work. <a href="./results/metr_summary.csv">Timing by model group</a> · <a href="./results/metr_decisions.csv">Policy decisions</a></p>
+<p>On release 1.1, the original and new model schedules each missed 213 failed B records. Yet 115 previously protected B records got through, while 115 others were recovered. The deterministic rule reduced total misses on both releases and still lost individual protections.</p>
+<p>The two releases may overlap. Task outcomes are observed, while grouping, the two-slot queue, the stop condition and the provisional pass are experimental. These are task results, not observed safety incidents. Neither this workflow nor the local build establishes outside adoption. A <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5o/HANDOFF.md">blank observation protocol</a> specifies what an independent operator could test on a separate replica.</p>
+</section>
+
+<section id="data">
+<div class="eyebrow">10 <span>/</span> Data archive <span>/</span> 35 searchable tables</div>
+<h2 id="v-head">Inspect the records behind each result</h2>
+<p>Choose a table and search all columns or match one field exactly. In the raw clocks, <code>bad</code> marks invalid IDs and <code>used</code> records the IDs seen by the reader. Bit 4 is the core B report. Episode and wave numbers start at zero in the data. The explorer displays waves 1 through 6. Downloads include all rows.</p>
+<div id="v-panel" hidden>
+  <div class="v-tools">
+    <label>Result file<select id="v-file" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label id="v-scope-label"><span id="v-scope-title">Category</span><select id="v-scope" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label>Column<select id="v-column" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label><span id="v-label">Search rows</span><input type="search" id="v-search" aria-controls="v-grid" placeholder="Find a value in any column" autocomplete="off"></label>
+    <a class="v-download" id="v-download" download href="./results/policies.csv"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="v-format">Download CSV</span></a>
+  </div>
+  <div class="v-shortcuts" role="group" aria-label="Example filters">
+    <span>Try a filter</span>
+    <button type="button" data-file="example.csv" data-column="episode" data-value="5">Episode 5</button>
+    <button type="button" data-file="policies.csv" data-column="fan" data-value="4">Four arrivals</button>
+    <button type="button" data-file="changes.csv" data-column="change" data-value="lost" data-scope="first">380 new losses</button>
+    <button type="button" data-file="metr_summary.csv" data-column="alias" data-value="all">Both releases</button>
+    <button type="button" id="v-reset">Clear filters</button>
+  </div>
+  <p id="v-note"></p>
+  <div id="v-grid" role="region" tabindex="0" aria-label="Result rows" aria-describedby="v-note">
+    <table id="v-table"><thead></thead><tbody></tbody></table>
+    <p id="v-message" hidden></p>
+  </div>
+  <div class="v-footer">
+    <span id="v-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div class="v-pager" role="group" aria-label="Results pagination">
+      <button id="v-prev" type="button" aria-controls="v-grid" disabled>Previous</button>
+      <label>Page <select id="v-page" aria-controls="v-grid" autocomplete="off" disabled></select></label>
+      <span id="v-pages"></span>
+      <button id="v-next" type="button" aria-controls="v-grid" disabled>Next</button>
+    </div>
+  </div>
+</div>
+<details id="v-index" open><summary>Direct downloads · 35 CSV files</summary><div class="v-files">
+<div class="v-set"><h4>When a stop is required</h4>
+<div class="v-item"><a href="./results/paired.csv" download>paired.csv</a> <small>9 rows</small><p>Uniform and required-wave rates, paired changes, intervals and simultaneous bounds.</p></div>
+<div class="v-item"><a href="./results/by_batch.csv" download>by_batch.csv</a> <small>3 rows</small><p>Two logical batches and their pooled result. Split 0 denotes the full set.</p></div>
+<div class="v-item"><a href="./results/test_probe.csv" download>test_probe.csv</a> <small>1,800 rows</small><p>One row per critical episode. The six digits in each read field show B uses in wave order.</p></div>
+<div class="v-item"><a href="./results/histograms.csv" download>histograms.csv</a> <small>1,800 rows</small><p>Counts of A reviews before B in each wave. Same means the two schedules have identical count distributions.</p></div>
+<div class="v-item"><a href="./results/example.csv" download>example.csv</a> <small>12 rows</small><p>All twelve measured probes in episode 5, with review order and publication intervals.</p></div>
+<div class="v-item"><a href="./results/evidence.csv" download>evidence.csv</a> <small>3 rows</small><p>Core B errors, corrections, silent failures and false alarms by batch.</p></div>
+<div class="v-item"><a href="./results/test_roster.csv" download>test_roster.csv</a> <small>2,400 rows</small><p>Wave assignments, core decisions and six selected A identifiers per schedule.</p></div>
+<div class="v-item"><a href="./results/capacity.csv" download>capacity.csv</a> <small>10 rows</small><p>Discrete slot limits, time shifts, matched loads and separated queues.</p></div>
+</div>
+<div class="v-set"><h4>Local model panel</h4>
+<div class="v-item"><a href="./results/compute.csv" download>compute.csv</a> <small>6 rows</small><p>Fresh prompt counts, token counts, scoring time and sensitivity to answer letters.</p></div>
+<div class="v-item"><a href="./results/profiles.csv" download>profiles.csv</a> <small>1,540 rows</small><p>Conditional review scores by model, wording and input. A repeat count of −1 means unavailable.</p></div>
+<div class="v-item"><a href="./results/variants.csv" download>variants.csv</a> <small>15 rows</small><p>Discrete results for each family, both wordings, the panel and the simple rule.</p></div>
+</div>
+<div class="v-set"><h4>Policies and work completed</h4>
+<div class="v-item"><a href="./results/policies.csv" download>policies.csv</a> <small>21 rows</small><p>Measured outcomes for seven policies with one, two and four B arrivals.</p></div>
+<div class="v-item"><a href="./results/multi.csv" download>multi.csv</a> <small>2 rows</small><p>Descriptive paired intervals for selective hold compared with B priority at four arrivals.</p></div>
+<div class="v-item"><a href="./results/whole_parent.csv" download>whole_parent.csv</a> <small>21 rows</small><p>Six-wave accounting with a fixed two-review limit. Only the focal wave was physically tested.</p></div>
+<div class="v-item"><a href="./results/activity.csv" download>activity.csv</a> <small>23 rows</small><p>Service time, late reads, receipts and child computations across measured trials.</p></div>
+<div class="v-item"><a href="./results/test_exceptions.csv" download>test_exceptions.csv</a> <small>471 rows</small><p>Every observed state that differed from the two-slot prediction. All were retained.</p></div>
+<div class="v-item"><a href="./results/shadow_input.csv" download>shadow_input.csv</a> <small>16,800 rows</small><p>Focal outcomes by episode and policy for the two local evaluation batches.</p></div>
+</div>
+<div class="v-set"><h4>Inspect AI and Make</h4>
+<div class="v-item"><a href="./results/decisions.csv" download>decisions.csv</a> <small>36 rows</small><p>Aggregate and individual-report decisions for each batch and both batches pooled.</p></div>
+<div class="v-item"><a href="./results/changes.csv" download>changes.csv</a> <small>11,069 rows</small><p>Individual report identifiers that lost or gained protection relative to the original schedule.</p></div>
+<div class="v-item"><a href="./results/samples.csv" download>samples.csv</a> <small>2,400 rows</small><p>Normalized Inspect scores and input hashes for all 2,400 samples.</p></div>
+<div class="v-item"><a href="./results/controls.csv" download>controls.csv</a> <small>23 rows</small><p>Expected and observed outcomes of valid, malformed and boundary test cases.</p></div>
+</div>
+<div class="v-set"><h4>Public task outcomes</h4>
+<div class="v-item"><a href="./results/metr_selection.csv" download>metr_selection.csv</a> <small>2 rows</small><p>Reference pools, excluded records, episode counts and eligibility for each release.</p></div>
+<div class="v-item"><a href="./results/metr_summary.csv" download>metr_summary.csv</a> <small>27 rows</small><p>Timing comparison by release and coded model. The all row covers eligible episodes.</p></div>
+<div class="v-item"><a href="./results/metr_decisions.csv" download>metr_decisions.csv</a> <small>10 rows</small><p>Failed reports, new losses and decision criteria across all projected episodes.</p></div>
+<div class="v-item"><a href="./results/metr_rates.csv" download>metr_rates.csv</a> <small>481 rows</small><p>Uniform and linked rates as fractions per eligible episode. Summary tables use percent.</p></div>
+<div class="v-item"><a href="./results/metr_wave_receipts.csv" download>metr_wave_receipts.csv</a> <small>19,710 rows</small><p>Recorded B decisions with the original and reversed pass bit for each policy and wave.</p></div>
+</div>
+<div class="v-set"><h4>Development checks</h4>
+<div class="v-item"><a href="./results/dev_probe.csv" download>dev_probe.csv</a> <small>90 rows</small><p>Engineering drills on 90 critical episodes, excluded from the primary estimate.</p></div>
+<div class="v-item"><a href="./results/dev_roster.csv" download>dev_roster.csv</a> <small>120 rows</small><p>The separate 120-episode development set.</p></div>
+<div class="v-item"><a href="./results/dev_exceptions.csv" download>dev_exceptions.csv</a> <small>43 rows</small><p>Engineering measurements that differed from the two-slot prediction.</p></div>
+</div>
+<div class="v-set"><h4>Confirmation clock logs</h4>
+<div class="v-item"><a href="./results/test_lane0.csv" download>test_lane0.csv</a> <small>24,016 rows</small><p>Process pair 0. Each row is a reset trial. Times are nanoseconds relative to its start.</p></div>
+<div class="v-item"><a href="./results/test_lane1.csv" download>test_lane1.csv</a> <small>24,016 rows</small><p>Process pair 1. Each row is a reset trial. Times are nanoseconds relative to its start.</p></div>
+<div class="v-item"><a href="./results/test_lane2.csv" download>test_lane2.csv</a> <small>24,016 rows</small><p>Process pair 2. Each row is a reset trial. Times are nanoseconds relative to its start.</p></div>
+</div>
+<div class="v-set"><h4>Development clock logs</h4>
+<div class="v-item"><a href="./results/dev_lane0.csv" download>dev_lane0.csv</a> <small>1,216 rows</small><p>Process pair 0. Each row is a reset trial. Times are nanoseconds relative to its start.</p></div>
+<div class="v-item"><a href="./results/dev_lane1.csv" download>dev_lane1.csv</a> <small>1,216 rows</small><p>Process pair 1. Each row is a reset trial. Times are nanoseconds relative to its start.</p></div>
+<div class="v-item"><a href="./results/dev_lane2.csv" download>dev_lane2.csv</a> <small>1,216 rows</small><p>Process pair 2. Each row is a reset trial. Times are nanoseconds relative to its start.</p></div>
+</div>
+</div></details>
+<p><b>Attribution.</b> The public task projection uses numerical extracts from <a href="https://github.com/METR/eval-analysis-public/tree/52cb829c7a2efb2d659285c4b1768d191d97f8d2">METR’s analysis repository</a> accompanying <a href="https://arxiv.org/abs/2503.14499">Measuring AI Ability to Complete Long Tasks</a>. See the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5o/transfer/README.md">source and transformation notes</a>. The two-slot schedule and downstream decisions are our own.</p>
+<p><a href="#reproduce">Reproduction steps</a> · <a href="L5O_Reproducible.zip" download>Full archive</a> · <a href="L5O_Reproduction_Guide.txt">Guide</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5o/panel/records">Recorded logits</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5o/shadow/recorded">Build receipts</a></p>
+</section>
+</main>
+<footer><div class="shell"><a href="../">← Shared Safeguards Bench</a><a href="../l5n/">Previous pilot · L5N</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5o">Experiment source</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

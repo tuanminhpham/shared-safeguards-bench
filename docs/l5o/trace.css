@@ -1,0 +1,33 @@
+#o-lab{padding:clamp(12px,2vw,25px)}
+.o-menu,.o-travel,.o-end,.o-head,.o-detail{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.o-menu{align-items:end}
+.o-menu label{max-width:100%;min-width:0;flex:1 0 auto;color:var(--muted);font-size:14px;font-weight:600}
+.o-menu label:first-child{flex:3 1 300px}
+.o-menu select{display:block;width:100%;border:1px solid #b8cec3;border-radius:8px;background:#fff;color:var(--ink);height:44px;padding:0 10px;font:600 15px/20px Arial,sans-serif;margin-top:4px}
+.o-travel{gap:9px;min-height:44px;justify-content:space-between;font-size:14px}
+.o-travel button{width:44px;height:44px;padding:0;font-size:18px}
+#o-step{min-width:85px;text-align:center}
+#o-note{font-weight:650;color:var(--ink);margin-top:21px}
+.o-key{font-size:14px;color:var(--muted);margin:4px 0 16px}
+#o-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#o-pair article{background:var(--light);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}
+.o-head,.o-detail{justify-content:space-between;font-size:14px;gap:3px 8px}
+.o-head h3{font-size:20px;margin:0}
+.o-waves{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0 18px}
+.o-waves button{background:#e1f2e9;color:#13553f;border:1px solid transparent;padding:7px 0;font-size:12px;line-height:1.4}
+.o-waves .o-used{color:#87340a;background:#ffe7d6}
+.o-waves button span{display:block;font-size:22px;font-weight:700}
+.o-waves button[aria-pressed=true]{border-color:#113c39;box-shadow:inset 0 0 0 1px #113c39}
+.o-waves button:hover{border-color:#0d7561}
+.o-detail strong{color:var(--green)}
+.o-detail .o-bad{color:#913908}
+.o-clock{height:11px;position:relative;background:#dce5df;border-radius:3px;margin:12px 0}
+.o-clock span{display:block;height:100%;border-radius:3px;background:#208168}
+.o-clock.o-late span{background:#c05b2c}
+.o-clock i{position:absolute;width:3px;background:#0e282b;top:-5px;bottom:-5px;transform:translateX(-50%)}
+.o-times{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:14px}
+.o-end{margin-top:18px;font-size:14px}
+.o-end a:last-child{margin-left:auto}
+#o-lab button:disabled{opacity:.45;cursor:default}
+@media(max-width:810px){#o-pair{grid-template-columns:minmax(0,1fr)}.o-end a:last-child{margin:0}}
+@media(max-width:590px){.o-menu label{flex-basis:100%}.o-travel{width:100%}.o-menu{gap:8px}#o-pair article{padding:11px}.o-head h3{font-size:17px}.o-waves{gap:3px}.o-waves button{font-size:11px}.o-waves button span{font-size:19px}.o-end{gap:10px}.o-times,.o-head{font-size:13px}.o-menu select{font-size:14px}}

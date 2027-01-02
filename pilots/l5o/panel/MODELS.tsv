@@ -1,0 +1,6 @@
+Qwen	Qwen/Qwen2.5-1.5B-Instruct-GGUF	91cad51170dc346986eccefdc2dd33a9da36ead9	qwen2.5-1.5b-instruct-q4_k_m.gguf	6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+Phi	bartowski/Phi-3.5-mini-instruct-GGUF	6d70da17e749a471ccb62ade694486011a75cda3	Phi-3.5-mini-instruct-Q4_K_M.gguf	e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5
+SmolLM2	bartowski/SmolLM2-1.7B-Instruct-GGUF	1f03464768bfcc0319fc50da8ff5fb20b6417ba2	SmolLM2-1.7B-Instruct-Q4_K_M.gguf	77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7
+Llama	bartowski/Llama-3.2-1B-Instruct-GGUF	067b946cf014b7c697f3654f621d577a3e3afd1c	Llama-3.2-1B-Instruct-Q4_K_M.gguf	6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83
+Gemma	unsloth/gemma-3-1b-it-GGUF	f0b45be0aac41bd6a100a4b5734cad5f67255bfb	gemma-3-1b-it-Q4_K_M.gguf	8270790f3ab69fdfe860b7b64008d9a19986d8df7e407bb018184caa08798ebd
+Granite	ibm-granite/granite-3.3-2b-instruct-GGUF	7cdf86ccd1f1bb3491c9b7017b033f2e51367397	granite-3.3-2b-instruct-Q4_K_M.gguf	ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852

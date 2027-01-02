@@ -184,32 +184,32 @@ input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
 
 /* Keep the experiment links visible at narrower widths. */
 header nav a,header .brand{white-space:nowrap}
-@media(min-width:1841px){
- header .top{flex-wrap:wrap;width:min(1748px,95%)}
+@media(min-width:1941px){
+ header .top{flex-wrap:wrap;width:min(1840px,95%)}
  header nav{gap:10px;margin-right:0}
  header nav a{font-size:13px}
 }
-@media(max-width:1840px){
+@media(max-width:1940px){
  header .top{flex-wrap:wrap;row-gap:0;padding-top:14px}
  header nav{height:50px;order:3;width:100%;justify-content:space-between;margin:0;gap:5px}
 }
-@media(max-width:1440px){
+@media(max-width:1530px){
  header nav{display:flex;flex-wrap:wrap;justify-content:center;height:auto;gap:0}
  header nav a{height:38px;justify-content:center;font-size:12px}
  header nav a:nth-child(-n+4){flex-basis:25%}
- header nav a:nth-child(n+5){flex-basis:calc(100% / 14)}
+ header nav a:nth-child(n+5){flex-basis:calc(100% / 15)}
 }
-@media(max-width:1020px){
- header nav a:nth-child(n+5){flex-basis:calc(100% / 7)}
+@media(max-width:1100px){
+ header nav a:nth-child(n+5){flex-basis:12.5%}
+ header nav a:nth-child(n+13){flex-basis:calc(100% / 7)}
 }
-@media(max-width:520px){
+@media(max-width:610px){
  header nav a:nth-child(n+5){flex-basis:20%}
- header nav a:nth-child(n+15){flex-basis:25%}
 }
 @media(max-width:430px){
  header nav a:nth-child(-n+4){flex-basis:20.5%;padding-inline:3px}
  header nav a:nth-child(n+5){flex-basis:25%}
- header nav a:nth-child(n+13){flex-basis:calc(100% / 3)}
+ header nav a:nth-child(n+17){flex-basis:calc(100% / 3)}
 }
 @media(max-width:390px){
  header .top{column-gap:4px}
