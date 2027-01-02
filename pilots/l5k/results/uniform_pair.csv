@@ -1,0 +1,5 @@
+mode,arm,expected_checks,wrong,valid_pass
+plain,even,332/3,80/3,310/3
+plain,odd,332/3,80/3,310/3
+examples,even,302/3,0,93
+examples,odd,302/3,0,93

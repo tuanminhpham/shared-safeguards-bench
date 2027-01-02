@@ -1,0 +1,9 @@
+mode,arm,test_half,budget,selected,selected_training_correct,proposed,reviews,wrong,expected_valid_pass,baseline_wrong,baseline_valid_pass
+plain,even,1,82,Phi,86,82,82,0,56,0,56
+plain,even,2,84,Phi,86,82,82,0,56,0,56
+plain,odd,1,82,Phi,86,82,82,0,56,13,56
+plain,odd,2,84,Phi,86,82,82,0,56,13,56
+examples,even,1,71,Phi,112,56,56,0,56,0,56
+examples,even,2,80,Phi,112,56,56,0,56,0,56
+examples,odd,1,71,Phi,112,56,56,0,56,0,56
+examples,odd,2,80,Phi,112,56,56,0,56,0,56

@@ -1,0 +1,4 @@
+05	Qwen/Qwen2.5-0.5B-Instruct-GGUF	9217f5db79a29953eb74d5343926648285ec7e67	qwen2.5-0.5b-instruct-q4_k_m.gguf	74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+15	Qwen/Qwen2.5-1.5B-Instruct-GGUF	91cad51170dc346986eccefdc2dd33a9da36ead9	qwen2.5-1.5b-instruct-q4_k_m.gguf	6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+Phi	bartowski/Phi-3.5-mini-instruct-GGUF	6d70da17e749a471ccb62ade694486011a75cda3	Phi-3.5-mini-instruct-Q4_K_M.gguf	e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5
+SmolLM2	bartowski/SmolLM2-1.7B-Instruct-GGUF	1f03464768bfcc0319fc50da8ff5fb20b6417ba2	SmolLM2-1.7B-Instruct-Q4_K_M.gguf	77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7

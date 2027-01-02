@@ -1,6 +1,6 @@
 # Pilot reports
 
-For each new pilot, publish an English report at `docs/<pilot>/index.html` and link it from the simulator, the other study pages and the repository README. Keep the HTML readable without JavaScript. Use [L5D](../docs/l5d/index.html), [L5E](../docs/l5e/index.html), [L5F](../docs/l5f/index.html), [L5G](../docs/l5g/index.html), [L5H](../docs/l5h/index.html), [L5I](../docs/l5i/index.html) and [L5J](../docs/l5j/index.html) as working examples.
+For each new pilot, publish an English report at `docs/<pilot>/index.html` and link it from the simulator, the other study pages and the repository README. Keep the HTML readable without JavaScript. Use [L5D](../docs/l5d/index.html), [L5E](../docs/l5e/index.html), [L5F](../docs/l5f/index.html), [L5G](../docs/l5g/index.html), [L5H](../docs/l5h/index.html), [L5I](../docs/l5i/index.html), [L5J](../docs/l5j/index.html) and [L5K](../docs/l5k/index.html) as working examples.
 
 ## Put the findings first
 
@@ -31,3 +31,5 @@ For L5H, run `python3 -B pilots/build_l5h_pages.py` with CPython 3.12 and NumPy 
 For L5I, run `python3 -B pilots/build_l5i_pages.py` under CPython 3.12. Check the two downloads, seven CSV previews, three case comparisons and their round links. The builder creates pairs.csv from the matched primary and control records. From a fresh extraction, enter L5I and run `sha256sum -c SHA256SUMS` and `N=4 bash replay.sh rebuilt` with NumPy 2.3.5. All 12 output files should agree byte for byte. Keep the 2,592 main workloads separate from the 1,296 menu updates and the 800 local gate trials.
 
 For L5J, run `python3 -B pilots/build_l5j_pages.py` under CPython 3.12. Check both downloads, the eight-slot drill, 48 timing rows and 14 CSV previews. In a new extraction enter L5J, run `python3 -B checks.py` and then `J_WORKERS=3 bash reproduce.sh` with NumPy 2.3.5. Every table and fixture should agree byte for byte. Count the 28 shared workloads once across the two third-model variants. Distinguish alternative diagnoses of a single failure from a simultaneous withdrawal.
+
+For L5K, run `python3 -B pilots/build_l5k_pages.py` under CPython 3.12. Check the two downloads, the review controls and all 15 CSV previews. From a fresh extraction, enter L5K and run `bash replay.sh`. Compare the regenerated tables and standalone explorer byte for byte. Keep the 28 synthetic case families distinct from their repeated presentations. Report the prompt and model controls alongside the primary reversal. Distinguish local model scores from simulated independent reviews and the mathematical example.

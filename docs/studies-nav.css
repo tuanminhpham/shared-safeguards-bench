@@ -1,18 +1,19 @@
 /* Keep the common study navigation together as the series grows. */
 header .top nav{gap:2px;justify-content:center}
-header .top nav a{white-space:nowrap;padding:8px 4px}
+header .top nav a{white-space:nowrap;padding:8px 4px;font-size:13px}
 header .top nav a:last-child{margin-left:6px}
-@media(max-width:1220px){
+@media(max-width:1260px){
  header .top{justify-content:center;gap:6px;padding:12px 0}
  header .top nav a:last-child{margin-left:0}
 }
-@media(max-width:1000px){
+@media(max-width:1100px){
  header .top nav{width:100%}
- header .top nav a{font-size:13px}
+ header .top nav a{flex:0 0 calc(14.285% - 2px);text-align:center}
 }
-@media(max-width:900px){
- header .top nav a{flex:0 0 calc(16.666% - 2px);text-align:center}
+@media(max-width:610px){
+ header .top nav a{flex-basis:calc(20% - 2px);font-size:12px}
 }
-@media(max-width:540px){
- header .top nav a{flex-basis:calc(25% - 2px);font-size:12px}
+@media(max-width:410px){
+ header .top nav a{flex-basis:calc(25% - 2px);padding-inline:1px}
+ header .top nav a:nth-child(n+5){flex-basis:calc(33.33% - 2px)}
 }

@@ -184,23 +184,26 @@ input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
 
 /* Keep the experiment links visible at narrower widths. */
 header nav a,header .brand{white-space:nowrap}
-@media(min-width:1511px){header .shell{width:min(1380px,94%)}header nav{gap:10px;margin-right:0}}
+@media(min-width:1511px){
+ header .top{flex-wrap:wrap;width:min(1420px,94%)}
+ header nav{gap:10px;margin-right:0}
+}
 @media(max-width:1510px){
  header .top{flex-wrap:wrap;row-gap:0;padding-top:14px}
  header nav{height:50px;order:3;width:100%;justify-content:space-between;margin:0;gap:5px}
 }
-@media(max-width:1110px){
- header nav{display:flex;flex-wrap:wrap;justify-content:center;height:auto;gap:0 12px}
+@media(max-width:1150px){
+ header nav{display:flex;flex-wrap:wrap;justify-content:center;height:auto;gap:0}
  header nav a{height:38px;justify-content:center;font-size:12px}
-}
-@media(max-width:1000px){
- header nav{column-gap:0}
  header nav a:nth-child(-n+4){flex-basis:25%}
- header nav a:nth-child(n+5){flex-basis:10%}
+ header nav a:nth-child(n+5){flex-basis:9.09%}
 }
-@media(max-width:650px){
+@media(max-width:750px){
+ header nav a:nth-child(n+5){flex-basis:16.66%}
+}
+@media(max-width:430px){
  header nav a:nth-child(-n+4){flex-basis:20.5%;padding-inline:3px}
- header nav a:nth-child(n+5){flex-basis:20%}
+ header nav a:nth-child(n+5){flex-basis:25%}
 }
 @media(max-width:390px){
  header .brand{font-size:14px;gap:5px}

@@ -1,0 +1,13 @@
+{
+  "model": "15",
+  "weight": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "seed": 27081,
+  "threads": 8,
+  "n_ctx": 512,
+  "n_gpu_layers": 0,
+  "python": "3.12.16",
+  "llama": "0.3.16",
+  "numpy": "2.3.5",
+  "build": "CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |",
+  "cpu": "AMD EPYC 9V45 96-Core Processor"
+}

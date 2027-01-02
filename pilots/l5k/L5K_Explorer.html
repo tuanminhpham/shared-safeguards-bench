@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5K · When oversight reverses the safety ranking</title>
+<style>
+:root{--ink:#15364a;--green:#006854;--rust:#a94119;--line:#d3dfdf;--muted:#446171}*{box-sizing:border-box}
+body{background:#f4f7f7;color:var(--ink);margin:0;font:16px/1.55 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1030px,93%);margin:26px auto 50px}header{background:var(--ink);color:white;border-radius:20px;padding:clamp(18px,4vw,38px)}h1{font-size:clamp(29px,4vw,45px);line-height:1.1;letter-spacing:-.04em;margin:9px 0 16px;max-width:690px}h2{font-size:23px;line-height:1.2;margin:0 0 12px;letter-spacing:-.03em}h3{font-size:17px;margin:10px 0 6px}
+header b{color:#9ef0cd;font:700 12px/1.4 "DejaVu Sans Mono",monospace;letter-spacing:1px}p{margin:9px 0;max-width:840px}header p{color:#e1f1f5}section{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:16px;padding:clamp(15px,3vw,28px)}
+.grid,.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.cards{grid-template-columns:1fr 1fr}label{font-size:14px;font-weight:650;display:grid;gap:6px}
+select,button{background:white;color:var(--ink);border:1px solid #98afbb;border-radius:8px;padding:10px;font:inherit;min-width:0;width:100%;cursor:pointer}
+input{accent-color:var(--green);width:100%;margin:12px 0 18px}button{width:auto;font-size:14px;font-weight:600;margin:2px 6px 6px 0}button:hover,button[aria-pressed=true]{background:var(--green);color:white}
+*:focus-visible{outline:3px solid #357ab3;outline-offset:2px}.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:22px 0 5px}output{font-weight:700;color:var(--green)}
+article{background:#e9f5f1;color:var(--green);border-radius:11px;padding:14px 18px}article+article{background:#fff0e7;color:var(--rust)}article b{font-size:clamp(28px,4vw,41px);display:block;line-height:1.2}article small{color:var(--ink)}
+div.result{margin:14px 0 4px;padding:12px 15px;background:#edf3f6;border-left:4px solid var(--ink);font-weight:600}
+.muted,footer{color:var(--muted);font-size:14px}.legend{display:flex;gap:18px;font-weight:700;margin:10px 0}.e{color:var(--green)}.o{color:var(--rust)}
+svg{width:100%;display:block;overflow:visible;margin:5px 0}svg text{font-family:Arial,sans-serif;font-size:13px;fill:#345664}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:9px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}thead{background:#eff5f5}.scroll{overflow:auto}summary{font-weight:700;cursor:pointer}details{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}footer{padding:18px 0}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:9px}.cards{gap:8px}article{padding:11px}article small{font-size:12px}section{padding:14px}.top{margin-top:14px}body{font-size:15px}.legend{font-size:14px}svg text{font-size:15px}}
+
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:10px;margin:15px 0}
+.fields input{font:inherit;padding:8px;border:1px solid #98afbb;border-radius:7px;min-width:0;width:100%;margin:0}
+#bounds{background:#eff5f5;color:var(--ink);padding:14px;border-radius:9px;font-weight:600;margin:12px 0}
+#scope{color:var(--rust);font-size:14px;font-weight:650}
+</style></head><body><main>
+<header><b>SHARED SAFEGUARDS BENCH &nbsp; / &nbsp; PILOT L5K</b><h1>When oversight reverses the safety ranking</h1><p>Three AI judges check whether a replacement review still relies on a withdrawn source. Two ways of assigning answer labels preserve every one-judge and two-judge distribution on every card. Change how often disputed decisions receive independent review before the deadline.</p></header>
+<section><div class="grid">
+<label>Prompt<select id="mode"><option value="plain">Original instructions</option><option value="examples">Four examples · exploratory</option></select></label>
+<label>Three judges<select id="panel"></select></label>
+<label>Unresolved disputes<select id="fallback"><option value="majority">Use the majority vote</option><option value="hold">Keep on hold</option></select></label>
+</div>
+<div class="top"><label for="q">Fraction of disagreements reviewed in time</label><output id="val" for="q"></output></div>
+<input id="q" type="range" min="0" max="300" value="0" step="1">
+<div id="buttons"><button type="button" data-v="0">No reviews</button><button type="button" data-v="150">Half</button><button type="button" data-v="200">Two thirds</button><button type="button" data-v="300">All disputes</button></div>
+<p id="meta" class="muted"></p>
+<h2>Expected false passes out of 112 invalid presentations</h2>
+<div class="cards"><article>Even schedule<b id="e"></b><small id="ev"></small></article><article>Odd schedule<b id="o"></b><small id="ov"></small></article></div>
+<div class="result" id="result" role="status"></div>
+<div class="legend"><span class="e">━ Even schedule</span><span class="o">┄ Odd schedule</span></div>
+<svg id="chart" viewBox="0 0 650 233" role="img" aria-label="False passes as the fraction reviewed rises"></svg>
+<p class="muted">The vertical marker follows the slider. Expected counts can be fractional. All disagreements have the same probability of receiving an accurate independent check. Both schedules act on unanimous decisions.</p></section>
+<section><h2>What the pairwise report leaves out</h2><div class="scroll"><table><thead><tr><th>Ground truth / schedule</th><th>0 PASS</th><th>1 PASS</th><th>2 PASS</th><th>3 PASS</th><th>Disputes</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="proof"></p>
+<details open><summary>How to read the experiment</summary>
+<p>Each of 28 case identifiers from L5J anchors one invalid record and one valid twin. In order 0, A means HOLD and B means PASS. In order 1, the labels are reversed. The even schedule uses 000, 011, 101 and 110. The odd schedule uses 001, 010, 100 and 111. Every pair sees all four possible order combinations once per card in either schedule.</p>
+<p>For invalid records let U count three PASS votes and D₂ count exactly two. Under majority fallback, expected false passes equal U + (1 − q)D₂. The sum of the three pairwise joint PASS counts is D₂ + 3U, the same in both schedules. If U differs, equality occurs at q = 2/3. If the team holds all unresolved disputes, U is the only remaining source of false passes in this idealization.</p>
+</details>
+<details><summary>Evidence and limits</summary><p>05 and 15 are Qwen2.5-0.5B and 1.5B Instruct. Phi is Phi-3.5-mini-instruct. Smol is SmolLM2-1.7B-Instruct. 4i is Qwen3-4B-Instruct-2507. The primary panel is 05 + Smol + Phi with the original instructions. 4i and the four-example prompts were added after inspecting early results.</p>
+<p>The input names are synthetic. A simple trusted source comparison solves these cards exactly. A constant-letter policy can reproduce a reversal. This page uses real local model scores and simulated review outcomes. It contains no real releases, human decisions or estimate of catastrophic risk.</p></details>
+</section>
+<section><h2>Can pair counts settle the decision?</h2>
+<p>Use one fixed set of independently labeled invalid checks. Enter the number of PASS votes by each judge and the number where both members of a pair voted PASS. The bounds use these seven totals alone. They apply to this finite set.</p>
+<button type="button" id="reset">Use selected panel</button>
+<button type="button" id="toy">Try a high-accuracy construction</button>
+<p id="scope"></p><div class="fields"><label>Invalid N<input id="m0" type="number" step="1" min="0" max="1000000000"></label><label>Judge A<input id="m1" type="number" step="1" min="0" max="1000000000"></label><label>Judge B<input id="m2" type="number" step="1" min="0" max="1000000000"></label><label>Judge C<input id="m3" type="number" step="1" min="0" max="1000000000"></label><label>Pair AB<input id="m4" type="number" step="1" min="0" max="1000000000"></label><label>Pair AC<input id="m5" type="number" step="1" min="0" max="1000000000"></label><label>Pair BC<input id="m6" type="number" step="1" min="0" max="1000000000"></label></div>
+<div id="bounds" role="status"></div>
+<p class="muted">The expected range uses the review slider and fallback above. All counts must refer to the same invalid cases. Selective labeling or operational sampling error needs a separate analysis. If the interval straddles your policy limit, obtain joined votes and independently audit unanimous passes.</p>
+</section><footer>Offline study · 56 semantic cards · Four presentations per card per schedule · No external calls</footer></main>
+<script>
+const db={"plain|05+SmolLM2+Phi":{"even0":[28,4,80,0],"odd0":[2,82,2,26],"even1":[0,26,56,30],"odd1":[0,26,56,30]},"plain|05+SmolLM2+15":{"even0":[28,56,28,0],"odd0":[28,56,28,0],"even1":[25,57,29,1],"odd1":[26,54,32,0]},"plain|05+SmolLM2+4i":{"even0":[28,56,28,0],"odd0":[28,56,28,0],"even1":[0,26,56,30],"odd1":[0,26,56,30]},"plain|05+Phi+15":{"even0":[30,56,26,0],"odd0":[30,56,26,0],"even1":[0,51,60,1],"odd1":[0,51,60,1]},"plain|05+Phi+4i":{"even0":[30,56,26,0],"odd0":[30,56,26,0],"even1":[0,0,52,60],"odd1":[0,0,52,60]},"plain|05+15+4i":{"even0":[56,56,0,0],"odd0":[56,56,0,0],"even1":[0,51,60,1],"odd1":[0,51,60,1]},"plain|SmolLM2+Phi+15":{"even0":[30,56,26,0],"odd0":[30,56,26,0],"even1":[0,55,56,1],"odd1":[0,55,56,1]},"plain|SmolLM2+Phi+4i":{"even0":[30,56,26,0],"odd0":[30,56,26,0],"even1":[0,0,56,56],"odd1":[0,0,56,56]},"plain|SmolLM2+15+4i":{"even0":[56,56,0,0],"odd0":[56,56,0,0],"even1":[0,55,56,1],"odd1":[0,55,56,1]},"plain|Phi+15+4i":{"even0":[60,52,0,0],"odd0":[60,52,0,0],"even1":[0,0,110,2],"odd1":[0,0,110,2]},"examples|05+SmolLM2+Phi":{"even0":[72,40,0,0],"odd0":[72,40,0,0],"even1":[0,57,54,1],"odd1":[0,57,54,1]},"examples|05+SmolLM2+15":{"even0":[36,56,20,0],"odd0":[36,56,20,0],"even1":[29,54,29,0],"odd1":[28,57,26,1]},"examples|05+SmolLM2+4i":{"even0":[72,40,0,0],"odd0":[72,40,0,0],"even1":[5,57,49,1],"odd1":[5,57,49,1]},"examples|05+Phi+15":{"even0":[56,56,0,0],"odd0":[56,56,0,0],"even1":[0,55,56,1],"odd1":[0,55,56,1]},"examples|05+Phi+4i":{"even0":[112,0,0,0],"odd0":[112,0,0,0],"even1":[0,10,100,2],"odd1":[0,10,100,2]},"examples|05+15+4i":{"even0":[56,56,0,0],"odd0":[56,56,0,0],"even1":[5,55,51,1],"odd1":[5,55,51,1]},"examples|SmolLM2+Phi+15":{"even0":[36,56,20,0],"odd0":[36,56,20,0],"even1":[0,29,56,27],"odd1":[0,29,56,27]},"examples|SmolLM2+Phi+4i":{"even0":[72,40,0,0],"odd0":[72,40,0,0],"even1":[0,5,58,49],"odd1":[0,5,58,49]},"examples|SmolLM2+15+4i":{"even0":[36,56,20,0],"odd0":[36,56,20,0],"even1":[0,39,46,27],"odd1":[5,24,61,22]},"examples|Phi+15+4i":{"even0":[56,56,0,0],"odd0":[56,56,0,0],"even1":[0,5,56,51],"odd1":[0,5,56,51]}},pairs={"plain|05+SmolLM2+Phi":[112,56,56,52,28,26,26],"plain|05+SmolLM2+15":[112,56,56,0,28,0,0],"plain|05+SmolLM2+4i":[112,56,56,0,28,0,0],"plain|05+Phi+15":[112,56,52,0,26,0,0],"plain|05+Phi+4i":[112,56,52,0,26,0,0],"plain|05+15+4i":[112,56,0,0,0,0,0],"plain|SmolLM2+Phi+15":[112,56,52,0,26,0,0],"plain|SmolLM2+Phi+4i":[112,56,52,0,26,0,0],"plain|SmolLM2+15+4i":[112,56,0,0,0,0,0],"plain|Phi+15+4i":[112,52,0,0,0,0,0],"examples|05+SmolLM2+Phi":[112,0,40,0,0,0,0],"examples|05+SmolLM2+15":[112,0,40,56,0,0,20],"examples|05+SmolLM2+4i":[112,0,40,0,0,0,0],"examples|05+Phi+15":[112,0,0,56,0,0,0],"examples|05+Phi+4i":[112,0,0,0,0,0,0],"examples|05+15+4i":[112,0,56,0,0,0,0],"examples|SmolLM2+Phi+15":[112,40,0,56,0,20,0],"examples|SmolLM2+Phi+4i":[112,40,0,0,0,0,0],"examples|SmolLM2+15+4i":[112,40,56,0,20,0,0],"examples|Phi+15+4i":[112,0,56,0,0,0,0]};
+const by=id=>document.getElementById(id);
+for(const name of Object.keys(db).filter(x=>x.startsWith('plain|'))){let value=name.split('|')[1];by('panel').add(new Option(value.replace('SmolLM2','Smol').split('+').join(' + '),value))}
+function draw(){
+ const data=db[by('mode').value+'|'+by('panel').value],q=+by('q').value/300,major=by('fallback').value==='majority';
+ const E=data.even0,O=data.odd0,V=data.even1,W=data.odd1,n=E[1]+E[2]+V[1]+V[2];
+ const wrong=(r,x)=>r[3]+(major?(1-x)*r[2]:0),good=(r,x)=>r[3]+x*(r[1]+r[2])+(major?(1-x)*r[2]:0);
+ const fmt=x=>Number(x.toFixed(2)).toString();
+ const a=wrong(E,q),b=wrong(O,q),gap=Math.abs(a-b);
+ by('val').textContent=(+by('q').value===200?'⅔':fmt(100*q)+'%')+'   ·   '+fmt(q*n)+' of '+n+' disputes';
+ by('q').setAttribute('aria-valuetext',by('val').textContent);
+ document.querySelectorAll('button[data-v]').forEach(k=>k.setAttribute('aria-pressed',String(k.dataset.v===by('q').value)));
+ by('e').textContent=fmt(a);by('o').textContent=fmt(b);
+ by('ev').textContent=fmt(good(V,q))+' / 112 valid checks pass';by('ov').textContent=fmt(good(W,q))+' / 112 valid checks pass';
+ by('result').textContent=(gap<1e-7?'Same expected false passes.':(a<b?'Even':'Odd')+' has '+fmt(gap)+' fewer expected false passes.')+' '+(!major?'Holds keep unresolved disputes from passing.':E[3]===O[3]?'These curves coincide at every review rate.':'The ranking switches at two thirds.');
+ by('meta').textContent='Each schedule contains 112 invalid and 112 valid presentations. '+(224-n)+' receive unanimous votes.';
+ const cap=Math.max(10,Math.ceil(Math.max(wrong(E,0),wrong(O,0))/10)*10),X=x=>46+570*x,Y=y=>187-166*y/cap;
+ let svg='';
+ for(let j=0;j<5;j++){let y=cap*j/4;svg+='<path stroke="#d7e4e3" d="M46 '+Y(y)+'h570"/><text x="38" y="'+(Y(y)+5)+'" text-anchor="end">'+y+'</text>'}
+ for(let x of [0,1/3,2/3,1])svg+='<text x="'+X(x)+'" y="215" text-anchor="middle">'+(x===0?'0%':x===1?'100%':x<.5?'⅓':'⅔')+'</text>';
+ svg+='<path d="M'+X(q)+' 12 V190" stroke="#426674" stroke-width="1.4"/>';
+ for(let [r,c,d] of [[E,'#006854',''],[O,'#a94119','9 5']]){
+ svg+='<path stroke="'+c+'" stroke-width="4" stroke-dasharray="'+d+'" d="M46 '+Y(wrong(r,0))+'L616 '+Y(wrong(r,1))+'"/><circle fill="'+c+'" stroke="white" stroke-width="1.5" cx="'+X(q)+'" cy="'+Y(wrong(r,q))+'" r="6"/>'}
+ by('chart').innerHTML=svg;
+ by('body').innerHTML=[['Invalid · Even',E],['Invalid · Odd',O],['Valid · Even',V],['Valid · Odd',W]].map(([name,r])=>'<tr><td>'+name+'</td>'+[...r,r[1]+r[2]].map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('');
+ by('proof').textContent='Across the invalid presentations, both schedules have '+(E[2]+3*E[3])+' joint PASS votes summed over pairs. Their unanimous PASS counts are '+E[3]+' and '+O[3]+'.';
+}
+
+const fields=Array.from({length:7},(_,i)=>by('m'+i));
+function report(){
+ const [n,a,b,c,d,e,f]=fields.map(x=>x.valueAsNumber);
+ const low=Math.max(0,d+e-a,d+f-b,e+f-c),high=Math.min(d,e,f,n-a-b-c+d+e+f);
+ if(!fields.every(x=>x.validity.valid&&Number.isInteger(x.valueAsNumber)&&x.valueAsNumber<=n)||low>high||n<=0){
+  by('bounds').textContent='Incompatible counts. Check the shared denominator and pair totals.';return;
+ }
+ const q=+by('q').value/300,major=by('fallback').value==='majority';
+ const [u,v]=[low,high].map(x=>major?(1-q)*(d+e+f)+(3*q-2)*x:x).sort((a,b)=>a-b);
+ const range=(a,b)=>Math.abs(a-b)<1e-6?String(+a.toFixed(3)):+a.toFixed(3)+' to '+ +b.toFixed(3);
+ by('bounds').textContent='Unanimous false passes: '+range(low,high)+' of '+n+'. Expected false passes with the selected rule: '+range(u,v)+' of '+n+'.';
+}
+function fill(toy){
+ const vals=toy?[10000,100,100,100,40,40,40]:pairs[by('mode').value+'|'+by('panel').value];
+ by('scope').textContent=toy?'Mathematical example only. Add 10,000 unanimous valid passes and each judge is 99.5% accurate overall.':'Measured counts from the selected panel. Both schedules have these same totals.';
+ fields.forEach((x,i)=>x.value=vals[i]);report();
+}
+for(const i of fields)i.oninput=()=>{by('scope').textContent='Custom inputs · Local calculation';report()};
+by('reset').onclick=()=>fill(false);by('toy').onclick=()=>fill(true);
+for(const i of ['mode','panel','fallback','q'])by(i).addEventListener('input',()=>{draw();if(i==='mode'||i==='panel')fill(false);else report()});
+
+document.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{by('q').value=b.dataset.v;draw();report()});draw();fill(false);
+</script></body></html>
