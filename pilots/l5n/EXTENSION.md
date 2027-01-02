@@ -1,0 +1,5 @@
+# Exploratory extension after seeing the discrete results
+
+The full capacity grid changes the sign of the net effect on B. Retain the original 5 ms, eight-arm clock experiment. Run a distinct sweep to check reproducibility of the direction on actual consumer observations at 3, 5, 7, 9 and 11 ms for 2 ms review units. The sweep reuses the same 900 pairs and both A rankings. It is not independent confirmation. Randomize all ten combinations within each episode with seed 270607. Since the isolated waves are by definition reset and A has no physical recipient here, measure only the focal wave in this sweep. Do not claim matched realized CPU time for this separate diagnostic. All settings are reported.
+
+Also compare the simple non-LLM disagreement rule combined with B-first and with borrowing. This prevents attributing a scheduling advantage to LLMs and was added after the primary comparison. Compare simultaneous flagged B requests under a fixed two-slot deadline as an explicit limitation of priority, not as measured demand.

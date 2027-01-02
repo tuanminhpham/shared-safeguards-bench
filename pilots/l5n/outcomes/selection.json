@@ -1,0 +1,27 @@
+{
+  "conclusion": {
+    "(missing)": 50,
+    "cancelled": 23639,
+    "failure": 20652,
+    "startup_failure": 135,
+    "success": 510020
+  },
+  "mutually_exclusive_counts": {
+    "history_under_100": 334812,
+    "missing_conclusion_if_completed": 0,
+    "missing_repo_or_time": 0,
+    "negative_elapsed": 5,
+    "not_completed": 50,
+    "other_conclusion_if_completed": 23774,
+    "retained": 116523,
+    "success_out_of_range": 79332
+  },
+  "retained_failures": 4264,
+  "retained_feature_pairs": 64,
+  "retained_repositories": 665,
+  "source_rows": 554496,
+  "status": {
+    "completed": 554446,
+    "queued": 50
+  }
+}

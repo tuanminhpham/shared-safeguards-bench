@@ -1,0 +1,98 @@
+{
+  "bad_number": {
+    "detail": "invalid_number",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "clean": {
+    "detail": [],
+    "make_returncode": 0,
+    "next_step": true,
+    "status": "PASS"
+  },
+  "duplicate": {
+    "detail": "duplicate",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "invalid_outcome": {
+    "detail": "binary",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "mismatch": {
+    "detail": "mismatched_pair",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "missing": {
+    "detail": "missing",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "no_baseline": {
+    "detail": "zero_baseline",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "no_gain": {
+    "detail": [
+      "no_strict_gain"
+    ],
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "BLOCK"
+  },
+  "offsetting_harm": {
+    "detail": [
+      "new_forbidden_acceptance"
+    ],
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "BLOCK"
+  },
+  "reorder": {
+    "detail": [],
+    "make_returncode": 0,
+    "next_step": true,
+    "status": "PASS"
+  },
+  "same_count_duplicate": {
+    "detail": "duplicate",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "stale_receipt": {
+    "detail": "receipt_mismatch",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "tampered_score": {
+    "detail": "receipt_mismatch",
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "INVALID"
+  },
+  "throughput_98": {
+    "detail": [],
+    "make_returncode": 0,
+    "next_step": true,
+    "status": "PASS"
+  },
+  "throughput_below": {
+    "detail": [
+      "throughput"
+    ],
+    "make_returncode": 2,
+    "next_step": false,
+    "status": "BLOCK"
+  }
+}

@@ -2,25 +2,24 @@
 header .top nav{gap:2px;justify-content:center}
 header .top nav a{white-space:nowrap;padding:8px 4px;font-size:13px}
 header .top nav a:last-child{margin-left:6px}
-@media(min-width:1530px){
- header .top{width:min(1450px,95%)}
+@media(min-width:1630px){
+ header .top{width:min(1545px,95%)}
 }
-@media(max-width:1529px){
+@media(max-width:1629px){
  header .top{justify-content:center;gap:6px;padding:12px 0}
  header .top nav a:last-child{margin-left:0}
 }
-@media(max-width:1529px) and (min-width:1271px){
+@media(max-width:1629px) and (min-width:1361px){
  header .top{width:95%}
 }
-@media(max-width:1270px){
+@media(max-width:1360px){
  header .top nav{width:100%}
  header .top nav a{flex:0 0 calc(12.5% - 2px);text-align:center}
- header .top nav a:nth-child(n+9){flex-basis:calc(100% / 7 - 2px)}
 }
 @media(max-width:730px){
- header .top nav a,header .top nav a:nth-child(n+9){flex-basis:calc(20% - 2px);font-size:12px}
+ header .top nav a{flex-basis:calc(100% / 6 - 2px);font-size:12px}
+ header .top nav a:nth-child(n+7){flex-basis:calc(20% - 2px)}
 }
-@media(max-width:410px){
- header .top nav a,header .top nav a:nth-child(n+9){flex-basis:calc(25% - 2px);padding-inline:1px}
- header .top nav a:nth-child(n+13){flex-basis:calc(33.33% - 2px)}
+@media(max-width:500px){
+ header .top nav a,header .top nav a:nth-child(n+7){flex-basis:calc(25% - 2px);padding-inline:1px}
 }

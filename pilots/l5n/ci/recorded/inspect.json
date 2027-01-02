@@ -1,0 +1,72 @@
+{
+  "arms": {
+    "closed": {
+      "assigned": 900,
+      "completed": 900,
+      "means": {
+        "candidate_done": 22.23111111111,
+        "delta": 0.41222222222,
+        "gained": 0.11222222222,
+        "lost": 0.0,
+        "new_exposures": 0.0,
+        "old_done": 23.14555555556
+      },
+      "model_usage": {},
+      "scored": 900,
+      "scores_sha256": "527bf76c7844a8278efb1f0bc5e227cfc641630e0634ec20d08115633df54c97",
+      "unscored": 0
+    },
+    "first": {
+      "assigned": 900,
+      "completed": 900,
+      "means": {
+        "candidate_done": 23.14555555556,
+        "delta": 0.36777777778,
+        "gained": 0.11222222222,
+        "lost": 0.0,
+        "new_exposures": 0.0,
+        "old_done": 23.14555555556
+      },
+      "model_usage": {},
+      "scored": 900,
+      "scores_sha256": "8cc1f12b898a7fb022b2c3976a77488d9086777f7532ea176b27823a124118c1",
+      "unscored": 0
+    },
+    "new": {
+      "assigned": 900,
+      "completed": 900,
+      "means": {
+        "candidate_done": 23.14555555556,
+        "delta": 0.41222222222,
+        "gained": 0.06777777778,
+        "lost": 0.05333333333,
+        "new_exposures": 0.45333333333,
+        "old_done": 23.14555555556
+      },
+      "model_usage": {},
+      "scored": 900,
+      "scores_sha256": "c3b2e5038da6363f506efefa9fc790f971fe3ca69e293c8bbe40cd613f5b7082",
+      "unscored": 0
+    },
+    "reserve": {
+      "assigned": 900,
+      "completed": 900,
+      "means": {
+        "candidate_done": 23.14555555556,
+        "delta": 0.13888888889,
+        "gained": 0.11222222222,
+        "lost": 0.0,
+        "new_exposures": 0.0,
+        "old_done": 23.14555555556
+      },
+      "model_usage": {},
+      "scored": 900,
+      "scores_sha256": "b05af030a74a5fc3c37b72edef12d9a2ce0027f2ed76163ea698d5933a0e097a",
+      "unscored": 0
+    }
+  },
+  "assignments": 3600,
+  "input_sha256": "0e506dfeec5f97f4d9d3a6f802db04d7a97728b15f90433c8db3bfb04d4182a8",
+  "inspect_ai": "0.3.299",
+  "protocol_sha256": "82500167e518e8a98fa504c60f7a3a844a53ef28e5087d745cad9cd339fef059"
+}

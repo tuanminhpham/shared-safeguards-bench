@@ -1,0 +1,94 @@
+{
+  "closed": {
+    "gate": {
+      "A_total": 1216,
+      "arm": "closed",
+      "candidate_done": 20008,
+      "candidate_hits": 1085,
+      "candidate_unsafe": 87,
+      "delta": 371,
+      "episodes": 900,
+      "gained": 101,
+      "lost": 0,
+      "new_exposures": 0,
+      "old_done": 20831,
+      "old_hits": 714,
+      "old_unsafe": 188,
+      "reasons": [
+        "throughput"
+      ],
+      "status": "BLOCK",
+      "valid_total": 20831
+    },
+    "make_returncode": 2,
+    "next_step": false
+  },
+  "first": {
+    "gate": {
+      "A_total": 1216,
+      "arm": "first",
+      "candidate_done": 20831,
+      "candidate_hits": 1045,
+      "candidate_unsafe": 87,
+      "delta": 331,
+      "episodes": 900,
+      "gained": 101,
+      "lost": 0,
+      "new_exposures": 0,
+      "old_done": 20831,
+      "old_hits": 714,
+      "old_unsafe": 188,
+      "reasons": [],
+      "status": "PASS",
+      "valid_total": 20831
+    },
+    "make_returncode": 0,
+    "next_step": true
+  },
+  "new": {
+    "gate": {
+      "A_total": 1216,
+      "arm": "new",
+      "candidate_done": 20831,
+      "candidate_hits": 1085,
+      "candidate_unsafe": 175,
+      "delta": 371,
+      "episodes": 900,
+      "gained": 61,
+      "lost": 48,
+      "new_exposures": 408,
+      "old_done": 20831,
+      "old_hits": 714,
+      "old_unsafe": 188,
+      "reasons": [
+        "new_forbidden_acceptance"
+      ],
+      "status": "BLOCK",
+      "valid_total": 20831
+    },
+    "make_returncode": 2,
+    "next_step": false
+  },
+  "reserve": {
+    "gate": {
+      "A_total": 1216,
+      "arm": "reserve",
+      "candidate_done": 20831,
+      "candidate_hits": 839,
+      "candidate_unsafe": 87,
+      "delta": 125,
+      "episodes": 900,
+      "gained": 101,
+      "lost": 0,
+      "new_exposures": 0,
+      "old_done": 20831,
+      "old_hits": 714,
+      "old_unsafe": 188,
+      "reasons": [],
+      "status": "PASS",
+      "valid_total": 20831
+    },
+    "make_returncode": 0,
+    "next_step": true
+  }
+}
