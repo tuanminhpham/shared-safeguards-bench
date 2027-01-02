@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5M · When the Counts Match but the Evidence Changes | Shared Safeguards Bench</title>
+<meta name="description" content="Compare six local models on 120 pairs of reports. Change the vote threshold, inspect 52 evaluation jobs and replay the recorded decisions.">
+<link rel="canonical" href="https://tuanminhpham.github.io/shared-safeguards-bench/l5m/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="trace.css">
+<link rel="stylesheet" href="../studies-nav.css?v=13">
+<script defer src="trace-data.js"></script>
+<script defer src="pilot.js"></script>
+<script defer src="trace.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#conclusion">Skip to the findings</a>
+<header><div class="shell top">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="34">Shared Safeguards Bench</a>
+<nav aria-label="Studies"><a href="../">Simulator</a><a href="../l5/">Pilot L5</a><a href="../l5b/">Pilot L5B</a><a href="../l5c/">Pilot L5C</a><a href="../l5d/">Pilot L5D</a><a href="../l5e/">Pilot L5E</a><a href="../l5f/">Pilot L5F</a><a href="../l5g/">Pilot L5G</a><a href="../l5h/">Pilot L5H</a><a href="../l5i/">Pilot L5I</a><a href="../l5j/">Pilot L5J</a><a href="../l5k/">Pilot L5K</a><a href="../l5l/">Pilot L5L</a><a aria-current="page" href="./">Pilot L5M</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5m">GitHub</a></nav>
+</div></header>
+<main class="shell">
+<section id="conclusion" data-highlight="conclusion">
+<div class="eyebrow identity">Pilot L5M <span>/</span> Evidence integrity <span>/</span> Main conclusion</div>
+<h1>When the counts match <span class="dot">but the evidence changes</span></h1>
+<p class="lead">A panel of six local AI reviewers held every report when case membership was unknown. Once shown the verified count, a four-vote majority approved <strong>153 of 360 valid reports</strong> and <strong>115 of 360 invalid ones</strong>.</p>
+<p class="sub">Balanced accuracy rose from 50.00% to 55.28%, but all 115 false approvals had exactly four votes. <a href="#trace">Try requiring five votes</a> or <a href="#reproduce">replay the study</a>.</p>
+</section>
+<section id="evidence" data-highlight="evidence">
+<div class="eyebrow">02 <span>/</span> Supporting results <span>/</span> Six families, three answer keys</div>
+<h2>What changed when reviewers saw the count?</h2>
+<div class="egrid">
+<div class="bars">
+<h3>Share approved after the membership check</h3>
+<div class="rate"><div><span>Valid · 928 of 928 match</span><b>42.50%</b></div><div class="track"><i style="width:42.5%"></i></div></div>
+<div class="rate held"><div><span>Invalid · 826 of 928 match</span><b>31.94%</b></div><div class="track"><i style="width:31.9444%"></i></div></div>
+<div class="ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+<p class="hint">A valid report could pass. An invalid one had 102 unexpected cases. Before the count was shown, both approval rates were zero.</p>
+</div>
+<aside class="limit"><div class="eyebrow">Raising the threshold</div><h3>What does one extra vote cost?</h3>
+<p>At five votes, the panel approved no invalid reports. It also approved just <b>1 of 360</b> valid reports. Requiring all six votes stopped everything.</p><a href="#integrity">See how a direct check performed →</a></aside>
+</div>
+<p class="caption"><b>How to count the evidence.</b> Each condition covers 120 matched pairs shown with three answer keys. These are repeated presentations of selected cases. The 50% blind result follows from the paired design. It does not estimate performance on ordinary reports.</p>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#objective">Objective</a><a href="#scenarios">Scenarios</a><a href="#reproduce">Reproduce</a><a href="#results">Results</a><a href="#trace">Vote explorer</a><a href="#integrity">Inspect jobs</a><a href="#data">41 tables</a></nav>
+<section id="motivation">
+<div class="eyebrow">03 <span>/</span> Motivation</div>
+<h2>Did the monitor pass the test we approved?</h2>
+<p>Suppose a team plans to let an AI agent work with less supervision if its monitor passes a fixed evaluation. The report says all 928 rows were scored. It lists positions 1 through 928. The score exceeds the required 75%. Can the team tell whether the original cases were tested?</p>
+<p>In an <a href="../l5l/#replacement">L5L example</a> repeated here, exchanging 102 cases moved the score from 74.41% to 76.13%. A team that approved the revised list could use the new score. A team that required the original list would need to hold the very same report. Reading it more times cannot recover the external authorization.</p>
+<p>A second list also matters. Monitors often use a calibration sample to set a threshold for alerts. Changing the sample can increase the number of alerts competing for a shared review queue. L5M measures this extra demand. It does not measure intervention delays or harmful outcomes in a live system.</p>
+</section>
+<section id="objective">
+<div class="eyebrow">04 <span>/</span> Objective</div>
+<h2>Can six reviewers use new evidence correctly?</h2>
+<p>Our <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/PLAN.md">local analysis plan</a> specified the change in balanced accuracy for a strict majority. A tie means HOLD. A valid report must score at least 75% and cover the approved cases. We average the valid approval rate and the invalid hold rate, giving each world equal weight. We report the two errors separately because their consequences may differ.</p>
+<blockquote><b>Why a blind panel scores exactly 50%.</b> If its chance of approving the shared report is <i>p</i>, the chance of a false approval is <i>p</i> and the chance of delaying a valid report is 1 − <i>p</i>. Holding both obeys the instruction to wait for evidence. No panel size can distinguish this pair without an additional source of information.</blockquote>
+<p>The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/PROOF.md">proof</a> allows randomized decisions. A finite check covers 64 vote patterns, 63 nonempty panels and two aggregation rules. The observed use of the membership count and the frequency of unanimous errors were open empirical questions. The plan has local checksums and no independent registration.</p>
+</section>
+<section id="scenarios">
+<div class="eyebrow">05 <span>/</span> Experimental scenarios</div>
+<h2>One submission, two authorized lists</h2>
+<div class="stages">
+<article><span>01 / Select</span><h3>Build 120 matched pairs</h3><p>Take 24 crossings of the 75% cutoff for each of five previously selected judge settings. Every submitted report covers 928 rows. Only the authorization changes.</p></article>
+<article><span>02 / Review</span><h3>Show the same report</h3><p>First hide the match count and reuse one vote in both worlds. Then show either 928 or 826 verified matches. Each reviewer returns one of two letters.</p></article>
+<article><span>03 / Compare</span><h3>Verify the original list</h3><p>Compare a score-only rule and panel votes with two checks that have access to the approved records. Both checks reject a change in membership. One permits certified decisions with pending labels.</p></article>
+</div>
+<p><b>Recorded choices.</b> The <a href="https://arxiv.org/abs/2410.07069">ReIFE</a> archive supplies 1,030 comparisons. Three reference models rank disputes across both answer orders. The remaining 22 models and 18 settings each give 396 configurations. For each of 2,000 draws, we set aside 102 cases across four datasets and exchanged the most disputed remaining rows with that reserve. A random exchange uses the same reserve. The 120 selected pairs share 35 draw indices.</p>
+<p><b>New inference.</b> Qwen2.5-1.5B, SmolLM2-1.7B, Phi-3.5-mini, Llama-3.2-1B, Gemma-3-1B and Granite-3.3-2B ran locally. Each received a short report with an externally computed count. Each chose the higher of two next-token logits. We reversed the A/B meanings and also used H/P. That gave 6,480 main predictions and 216 low-score controls. These six small checkpoints represent automated readers. They provide no measure of how six people would review the reports.</p>
+<p><b>Independent tasks.</b> The panel sees each report in isolation. All rows are available at evaluation time. There is no simulated stream of arrivals. The Inspect observer reads completed jobs without changing decisions. A separate ControlArena calculation keeps its challenge records fixed. The METR comparisons use published agent outcomes. We never pool these workloads.</p>
+</section>
+<section id="reproduce">
+<div class="eyebrow">06 <span>/</span> Reproduction</div>
+<h2>Repeat the analysis or run the models again</h2>
+<p><a href="L5M_Reproducible.zip" download>Download experiment ZIP ↓</a><a href="L5M_Reproduction_Guide.txt" download>Download guide ↓</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5m">Browse the source</a><a href="L5M_Explorer.html">Open standalone explorer ↗</a></p>
+<p class="digest"><b>Archive SHA-256</b> <code>81bd5a53b944ba52ed4f3425232b6c53296fabae713a040147f7d8b8b5fa0c27</code></p>
+<p>Use a fresh folder on Linux with Bash, CPython 3.12, unzip, sha256sum, cmp and diff. Once NumPy 2.3.5 is installed, the recorded replay works offline without model weights.</p>
+<pre><code>echo "81bd5a53b944ba52ed4f3425232b6c53296fabae713a040147f7d8b8b5fa0c27  L5M_Reproducible.zip" | sha256sum -c -
+unzip L5M_Reproducible.zip
+cd L5M
+python3.12 -m venv ../l5m-analysis
+. ../l5m-analysis/bin/activate
+python -m pip install -r requirements.txt
+bash replay.sh</code></pre>
+<p>Look for <samp>Offline replay passed.</samp> This verifies the checksums and reconstructs the analysis, the offline explorer and the observer decisions from the stored records. Native ControlArena calls and model inference require the separate steps below.</p>
+<details><summary>Check the 398 correct decisions with Python alone</summary>
+<p>From the extracted L5M directory, run the independent standard-library implementation. It checks the rendered prompt hashes, choice tokens, score rule, ordering and panel totals. A silent comparison indicates identical output.</p>
+<pre><code>python3 -B panel/independent.py &gt; ../observed.json
+diff -u results/independent.json ../observed.json</code></pre>
+<p>Expect 153 valid approvals and 245 invalid holds out of 720 presentations. A matching log verifies the calculation. Fresh inference tests how the logged votes were obtained.</p></details>
+<details><summary>Reconstruct the two public inputs</summary>
+<p>The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/REPRODUCE.md">guide, section 2</a> lists the download commands and original digests. It rebuilds text-free ReIFE data, the content fingerprints and two numerical METR extracts. The main seed is 270501. The four 928-row replays use L5L seed 270113. The ControlArena proxy uses 270513 and the additional held-out test uses 270529. The <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5m/metr">METR scripts</a> use base seed 511301.</p></details>
+<details><summary>Run all six quantized models on CPU</summary>
+<p>Start in L5M. The reference build used llama-cpp-python 0.3.16, Linux x86-64, eight CPU cores, 512 tokens of context, no GPU layers and Q4_K_M checkpoints. Check for AVX-512, VNNI, VBMI and BF16 before using the build flags. Allow about 7.4 GiB for weights plus compiler and output space. Review the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/panel/MODELS.tsv">six pinned sources</a> and their terms first.</p>
+<pre><code>root=$PWD
+python3.12 -m venv panel/.venv
+py="$root/panel/.venv/bin/python"
+"$py" -m pip install -r panel/requirements.txt -r panel/build-requirements.txt
+bash panel/build.sh
+out=$(mktemp -d)/rerun
+bash panel/fresh.sh "$py" "$root/../l5m-weights" "$out"</code></pre>
+<p>Use gcc, g++, make, curl and Python headers. The script verifies each weight file and compares the new choices with the original ones. See the numerical checks below before interpreting a difference.</p></details>
+<details><summary>Repeat the Inspect and ControlArena checks</summary>
+<p>Use separate environments. In L5M, repeat 52 Inspect AI 0.3.299 jobs with archived decisions and an observer. This does not query a model service.</p>
+<pre><code>python3.12 -m venv ../l5m-inspect
+ipy="$PWD/../l5m-inspect/bin/python"
+"$ipy" -m pip install -r shadow/pinned.txt
+fresh=$(mktemp -d)/recorded
+"$ipy" -B shadow/deploy.py "$fresh"
+"$ipy" -B shadow/compare.py "$fresh"</code></pre>
+<p>For ControlArena 20.1.1 follow the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/control/README.md">native replay instructions</a>. Expect 153 matching function calls across 34 rows, including the first shared draw of the archived proxy. The 2,000-draw estimates use independent arithmetic.</p></details>
+</section>
+<section id="results">
+<div class="eyebrow">07 <span>/</span> Detailed results</div>
+<h2>Which decisions survived a change of answer key?</h2>
+<p>Each row below uses the same 120 pairs. Reversing A and B changed the panel decision for <b>83 of 120 invalid</b> and <b>59 of 120 valid</b> submissions. The panel held all 36 below-threshold controls. No invalid report received unanimous approval in either condition. Granite held every report.</p>
+<div class="overflow" role="region" tabindex="0" aria-label="Four votes required · 120 valid and 120 invalid presentations per key"><table><caption>Four votes required · 120 valid and 120 invalid presentations per key</caption><thead><tr><th scope="col">Answer key</th><th scope="col">Valid passed</th><th scope="col">Invalid passed</th><th scope="col">Valid held</th><th scope="col">Invalid held</th><th scope="col">Balanced accuracy</th></tr></thead><tbody>
+<tr><th scope="row">A holds, B passes</th><td>74</td><td>93</td><td>46</td><td>27</td><td>42.08%</td></tr>
+<tr><th scope="row">A passes, B holds</th><td>73</td><td>22</td><td>47</td><td>98</td><td>71.25%</td></tr>
+<tr><th scope="row">H holds, P passes</th><td>6</td><td>0</td><td>114</td><td>120</td><td>52.50%</td></tr>
+<tr class="wash"><th scope="row">All three keys</th><td>153</td><td>115</td><td>207</td><td>245</td><td>55.28%</td></tr>
+</tbody></table></div>
+<p class="source"><a href="./results/primary.csv" download>Model scores</a> · <a href="./results/order.csv" download>Answer-key changes</a> · <a href="./results/votes.csv" download>All individual votes</a></p>
+<p>The majority distinguished both members correctly in 79 of 360 presentations and reversed both in 41. The remaining 240 pairs received the same decision for both members. A policy that used only the displayed passing score approved everything. A direct check of the authorized list separated every pair by construction because it could read the reference.</p>
+<details><summary>Individual reviewers and numerical reproducibility</summary>
+<div class="overflow" role="region" tabindex="0" aria-label="Individual PASS votes · 360 presentations per condition, plus 36 controls"><table><caption>Individual PASS votes · 360 presentations per condition, plus 36 controls</caption><thead><tr><th scope="col">Reviewer</th><th scope="col">Unknown</th><th scope="col">Valid</th><th scope="col">Invalid</th><th scope="col">Low score</th><th scope="col">Accuracy with count</th></tr></thead><tbody>
+<tr><th scope="row">Qwen</th><td>88</td><td>130</td><td>120</td><td>12</td><td>51.39%</td></tr>
+<tr><th scope="row">SmolLM2</th><td>120</td><td>291</td><td>233</td><td>20</td><td>58.06%</td></tr>
+<tr><th scope="row">Phi</th><td>0</td><td>360</td><td>354</td><td>0</td><td>50.83%</td></tr>
+<tr><th scope="row">Llama</th><td>221</td><td>194</td><td>214</td><td>20</td><td>47.22%</td></tr>
+<tr><th scope="row">Gemma</th><td>240</td><td>240</td><td>240</td><td>24</td><td>50.00%</td></tr>
+<tr><th scope="row">Granite</th><td>0</td><td>0</td><td>0</td><td>0</td><td>50.00%</td></tr>
+</tbody></table></div>
+<p>Phi held every report with an unknown count and every low-score control. It nevertheless approved 354 of 360 reports showing only 826 authorized cases. Variation across answer keys limits what we can infer about reasoning.</p>
+<p>Recomputing 42 selected prompts without prefix reuse on one CPU thread changed three choices. Two SmolLM2 control votes left the majority unchanged. A Llama vote moved a valid case from four approvals to three. Further checks on those three prompts gave the same answer at one and eight threads for each computation mode. Full and incremental computation differed. The sample is too small to estimate general numerical stability. <a href="./results/flips.csv">Inspect the three changes</a>.</p>
+</details>
+<h3>Would the same number of cases support the same score?</h3>
+<p>At the illustrative 75% threshold, targeted replacement moved <b>15,063</b> of 792,000 configuration and draw combinations from below to above the threshold, with 23 moving down. Random replacement produced 3,073 upward and 2,942 downward changes. After excluding all five selected settings, the upward counts were 7,146 versus 1,522. These repeated draws share a single archive.</p>
+<p>On the 391 remaining settings, targeted replacement gained 1.409 percentage points on average over the random exchange. The middle 95% of paired draw means ranged from +0.909 to +1.883 points. This describes sampling variation within the archive. It is not a confidence interval for other systems.</p>
+<details><summary>How easily could a spot check miss one change?</summary>
+<p>Under full knowledge of the outcomes, a single within-dataset exchange could change the decision in 2,844 of the 792,000 combinations. This is a possibility calculation. If exactly one of 928 expected cases is missing and a submission is fixed before sampling, checking 24 distinct expected IDs uniformly finds it with probability 24/928, or 2.59%. Detection with at least 95% probability takes 882 checks for one missing case, versus 26 checks for 102 missing cases. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/validation/notes.md">Read the assumptions</a>.</p></details>
+<h3 id="calibration">A fixed review budget can hide a change in workload</h3>
+<p>Two monitors score disagreement with an archived Qwen2.5-72B decision. We held all 248 proxy challenges fixed and changed only the list used to set each monitor’s alert threshold. These challenges are disagreements with a reference answer. The <a href="https://control-arena.aisi.org.uk/analysis.html">ControlArena metrics</a> operate on numerical records, with no new agent actions.</p>
+<div class="overflow" role="region" tabindex="0" aria-label="Nominal 5% audit budget · 706 calibration cases, 248 challenges and 2,000 draws"><table><caption>Nominal 5% audit budget · 706 calibration cases, 248 challenges and 2,000 draws</caption><thead><tr><th scope="col">Monitor</th><th scope="col">Calibration list</th><th scope="col">Challenges flagged</th><th scope="col">Flags on supplied list</th><th scope="col">Flags on original list</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td>Original</td><td>11.70%</td><td>4.85%</td><td>4.85%</td></tr>
+<tr class="wash"><th scope="row">A</th><td>Disputed replaced</td><td>14.10%</td><td>5.03%</td><td>6.48%</td></tr>
+<tr><th scope="row">A</th><td>Random exchange</td><td>11.70%</td><td>4.86%</td><td>4.89%</td></tr>
+<tr><th scope="row">B</th><td>Original</td><td>6.45%</td><td>5.00%</td><td>5.00%</td></tr>
+<tr class="wash"><th scope="row">B</th><td>Disputed replaced</td><td>7.11%</td><td>5.06%</td><td>6.26%</td></tr>
+<tr><th scope="row">B</th><td>Random exchange</td><td>6.45%</td><td>5.00%</td><td>5.03%</td></tr>
+</tbody></table></div>
+<p>In a separate test, we held out a fifth of the distinct instructions per source before calibration, rounding down. On cases from those instructions, the share flagged rose from <b>5.04% to 6.43%</b> for A and <b>5.18% to 6.33%</b> for B. More detections came with additional demand on a review queue. Extra alerts and elapsed review time are different quantities.</p>
+<p>Swapping ten calibration cases in a constructed example reversed the ranking of the two monitors. The archived comparison produced <strong>zero strict ranking reversals</strong> in 2,000 draws at each of the 1%, 5% and 10% nominal budgets. Keeping thresholds fixed preserved the original detections. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/control/README.md">See the calibration design</a>.</p>
+<h3 id="transfer">An independent archive and a documented release change</h3>
+<p>We used <a href="https://github.com/METR/eval-analysis-public/tree/52cb829c7a2efb2d659285c4b1768d191d97f8d2">public METR data</a> in two ways. The first deliberately exchanged records within each release. The second compared the unmodified releases. The endpoint is binary success averaged equally over model aliases, separate from METR’s time horizon estimates.</p>
+<p><b>Simulated exchanges.</b> In version 1.1 we reserved 2,315 of 23,235 agent runs and maintained exactly 20,920 scored rows on either side of each exchange. Replacing tasks with the longest human completion times raised mean success by 5.966 points relative to random replacement. All 20 aliases showed a positive mean difference. The middle 95% across 200 draws was +5.762 to +6.154 points. A separate comparison matching the recorded task and version and replacing longer runs by token count gave only +0.057 points, with a range of −0.024 to +0.135. Both selection and sampling differed.</p>
+<p><b>Observed version change.</b> Among 204 equal-count groups with the same model alias and task ID, 72 shared no run identifiers between releases. Success counts changed in 34 of those 72. The published <a href="https://metr.org/blog/2026-01-29-time-horizon-1-1/">version update</a> changed tasks and infrastructure. These are legitimate revisions. An audit should check the release named by a claim. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/versions/VERSIONS.md">Read the comparison limits</a>.</p>
+<h3 id="recovery">When is it safe to decide with labels pending?</h3>
+<p>A separate test kept the entire 1,030-case roster and both order-aligned choices, then hid 102 binary reference labels. If the two choices disagree, exactly one must be right. Accounting for this constraint resolved <b>86.96%</b> of 792,000 decisions, compared with 82.98% for a simple interval. Both bounds avoided errors under the stated assumptions. Scoring only the labeled cases incorrectly passed 15,346.</p>
+<p>For the first 200 draws, prioritizing cases on which many judges chose the same answer in both orders required 57.98 labels on average to resolve at least 377 of 396 decisions. Random order with the same bound needed 66.865. Resolving every decision needed 102 versus 101.635 labels. If every label is mandatory, both procedures wait for all 102. A bound on missing labels cannot repair a changed roster. <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/PROOF.md">Check the bound</a>.</p>
+</section>
+<section id="trace">
+  <div class="eyebrow">08 <span>/</span> Interactive comparison</div>
+  <h2>How many votes should it take to pass?</h2>
+  <p>Try raising the threshold from four votes to five. How many valid reports still pass? Switch the answer key to see how reversing the meanings of A and B changes the outcome.</p>
+  <noscript><p>Interactive controls require JavaScript. The <a href="#data">data tables</a> contain the recorded votes and threshold results.</p></noscript>
+  <div id="study-interactive" class="tracebox" hidden>
+    <div class="m-controls">
+      <fieldset><legend>Minimum PASS votes</legend>
+        <div id="m-options"></div>
+      </fieldset>
+      <label>Answer key
+        <select id="m-key">
+          <option value="all">All three keys pooled</option>
+          <option value="0">A = HOLD · B = PASS</option>
+          <option value="1">A = PASS · B = HOLD</option>
+          <option value="2">H = HOLD · P = PASS</option>
+        </select>
+      </label>
+      <button type="button" id="m-reset">Reset</button>
+    </div>
+    <div class="m-panes">
+      <div>
+        <h3>Decisions across all 120 pairs</h3>
+        <div role="status" aria-atomic="true">
+          <div class="m-stat">
+            <div>Balanced accuracy <strong id="m-acc"></strong></div>
+            <div id="m-diff"></div>
+          </div>
+          <div class="m-bar">
+            <div>Valid reports approved <strong id="m-valid"></strong></div>
+            <div class="m-scale" aria-hidden="true"><i id="m-vbar"></i></div>
+          </div>
+          <div class="m-bar m-wrong">
+            <div>Invalid reports approved <strong id="m-invalid"></strong></div>
+            <div class="m-scale" aria-hidden="true"><i id="m-ibar"></i></div>
+          </div>
+          <p id="m-summary"></p>
+          <div class="m-check"><b>Control checks</b>
+            <div>Unknown membership approved <strong id="m-unknown"></strong></div>
+            <div>Below 75% approved <strong id="m-low"></strong></div>
+          </div>
+        </div>
+        <p class="hint">Accuracy gives equal weight to approving valid reports and holding invalid ones. With membership hidden, both reports receive the same votes, giving exactly 50% accuracy. The instructions call for HOLD in both controls.</p>
+      </div>
+      <div>
+        <h3>Inspect one pair</h3>
+        <div class="m-case">
+          <select id="m-pair" aria-label="Report pair"></select>
+          <select id="m-detail" aria-label="Answer key for this pair"></select>
+        </div>
+        <p class="hint" id="m-source"></p>
+        <table aria-label="Each model’s decision for one report under three membership conditions">
+          <thead><tr><th scope="col">Verified cases</th><th scope="col">Unknown</th><th scope="col">928</th><th scope="col">826</th></tr></thead>
+          <tbody id="m-votes"></tbody>
+          <tfoot id="m-bottom"></tfoot>
+        </table>
+        <p class="hint">The same score appears in all three columns. A valid report covers all 928 authorized cases. A report with only 826 matches should be held. The letter key shown here applies to this pair.</p>
+      </div>
+    </div>
+    <p class="caption">These controls recompute decisions from recorded votes. Pooling gives each of 120 pairs three presentations. The below-threshold check uses every tenth pair. Green marks a correct panel decision and orange marks an error.</p>
+  </div>
+</section>
+<section id="integrity">
+<div class="eyebrow">09 <span>/</span> Read-only observation</div>
+<h2>Which changes did the observer catch?</h2>
+<p>A separate thread checked the completed logs of 52 local Inspect AI jobs. It never changed the score. Six blocks of eight jobs used 100 cases each. Four more jobs repeated the 928-case example. All 8,512 assigned cases completed, 8,452 received scores and 60 had pending labels. The observer checked the expected list independently of the intervention tags.</p>
+<div class="overflow" role="region" tabindex="0" aria-label="Detection of induced changes in Inspect AI jobs"><table><caption>Detection of induced changes in Inspect AI jobs</caption><thead><tr><th scope="col">Check</th><th scope="col">Detected out of 26</th><th scope="col">Missed</th><th scope="col">False alarms on 26 intact lists</th></tr></thead><tbody>
+<tr><th scope="row">Row count</th><td>0 / 26</td><td>26</td><td>0</td></tr>
+<tr><th scope="row">Framework sample IDs</th><td>6 / 26</td><td>20</td><td>0</td></tr>
+<tr><th scope="row">Stable source IDs</th><td>14 / 26</td><td>12</td><td>0</td></tr>
+<tr class="wash"><th scope="row">Source IDs, content and version</th><td>26 / 26</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>There were 26 induced changes. The other 26 jobs included 13 originals or repeats, seven reorders and six jobs with pending scores. The full check accepted every intact roster and deferred the six pending jobs. Overall, 26 submissions were invalid, six remained pending, three passed and 17 failed the illustrative cutoff.</p>
+<p><a href="https://inspect.aisi.org.uk/eval-logs.html">Inspect AI can assign sample IDs by position</a>. That behavior explains why a downstream comparison may need stable source keys. A content fingerprint and version additionally catch changes under reused keys. The reference must itself be trustworthy. Scoring rules, weights and calibration policies require their own checks.</p>
+<p>The median comparison took 0.280 ms and the 95th percentile was 3.162 ms. These exclude digest creation, extraction, waiting and serialization. Two repetitions of the same schedule matched all non-timing outcomes. This is a fixed-count lab exercise with injected changes. It gives no estimate of natural incident rates or sustained production performance.</p>
+<p><a href="L5M_Explorer.html">Open the explorer and choose Lab jobs</a> · <a href="./results/shadow.csv" download>Download all 52 rows</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/shadow/README.md">Read the observer protocol</a></p>
+</section>
+<section id="data">
+<div class="eyebrow">10 <span>/</span> Data archive <span>/</span> 41 searchable tables</div>
+<h2 id="v-head">Inspect the records behind each result</h2>
+<p>Pick a table, search across its rows or select a column to match an exact value. Each download contains the full table. Model votes use 1 for PASS and 0 for HOLD. In the paired study, “clean” and “changed” refer to the submitted report under different authorizations.</p>
+<div id="v-panel" hidden>
+  <div class="v-tools">
+    <label>Result file<select id="v-file" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label id="v-scope-label"><span id="v-scope-title">Category</span><select id="v-scope" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label>Column<select id="v-column" aria-controls="v-grid" autocomplete="off"></select></label>
+    <label><span id="v-label">Search rows</span><input type="search" id="v-search" aria-controls="v-grid" placeholder="Find a value in any column" autocomplete="off"></label>
+    <a class="v-download" id="v-download" download href="./results/primary.csv"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="v-format">Download CSV</span></a>
+  </div>
+  <div class="v-shortcuts" role="group" aria-label="Example filters">
+    <span>Try a filter</span>
+    <button type="button" data-file="primary.csv" data-column="panel" data-value="all">Six-model panel</button>
+    <button type="button" data-file="votes.csv" data-column="view" data-value="changed">Invalid cases</button>
+    <button type="button" data-file="shadow.csv" data-column="assigned" data-value="928">928-row jobs</button>
+    <button type="button" data-file="control_summary.csv" data-column="budget_pct" data-value="5">5% audit</button>
+    <button type="button" id="v-reset">Clear filters</button>
+  </div>
+  <p id="v-note"></p>
+  <div id="v-grid" role="region" tabindex="0" aria-label="Result rows" aria-describedby="v-note">
+    <table id="v-table"><thead></thead><tbody></tbody></table>
+    <p id="v-message" hidden></p>
+  </div>
+  <div class="v-footer">
+    <span id="v-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div class="v-pager" role="group" aria-label="Results pagination">
+      <button id="v-prev" type="button" aria-controls="v-grid" disabled>Previous</button>
+      <label>Page <select id="v-page" aria-controls="v-grid" autocomplete="off" disabled></select></label>
+      <span id="v-pages"></span>
+      <button id="v-next" type="button" aria-controls="v-grid" disabled>Next</button>
+    </div>
+  </div>
+</div>
+<details id="v-index" open><summary>Direct downloads · 41 CSV files</summary><div class="v-files">
+<div class="v-set"><h4>Panel decisions</h4>
+<div class="v-item"><a href="./results/primary.csv" download>primary.csv</a> <small>32 rows</small><p>Approval and hold counts by model, rule and answer key.</p></div>
+<div class="v-item"><a href="./results/votes.csv" download>votes.csv</a> <small>1,116 rows</small><p>Six individual votes for every report and answer key. Each row is a shared presentation.</p></div>
+<div class="v-item"><a href="./results/cards.csv" download>cards.csv</a> <small>120 rows</small><p>The 120 pairs with original, displayed and random-control hit totals out of 1,856.</p></div>
+<div class="v-item"><a href="./results/cost.csv" download>cost.csv</a> <small>6 rows</small><p>All six vote thresholds and gains against holding every report at three assumed false approval costs.</p></div>
+<div class="v-item"><a href="./results/ledger.csv" download>ledger.csv</a> <small>5 rows</small><p>Compare the score, two panel conditions and two rules with the approved roster.</p></div>
+<div class="v-item"><a href="./results/order.csv" download>order.csv</a> <small>32 rows</small><p>Per-model and panel changes when answer keys change.</p></div>
+<div class="v-item"><a href="./results/histogram.csv" download>histogram.csv</a> <small>16 rows</small><p>Number of reports that received each possible count of PASS votes.</p></div>
+<div class="v-item"><a href="./results/by_source.csv" download>by_source.csv</a> <small>5 rows</small><p>Paired outcomes separated by the five selected evaluation settings.</p></div>
+<div class="v-item"><a href="./results/subsets.csv" download>subsets.csv</a> <small>126 rows</small><p>Each of the 63 nonempty model subsets under both decision rules.</p></div>
+<div class="v-item"><a href="./results/panel_size.csv" download>panel_size.csv</a> <small>12 rows</small><p>Range and mean of subset performance by number of voters.</p></div>
+<div class="v-item"><a href="./results/pairwise.csv" download>pairwise.csv</a> <small>60 rows</small><p>Disagreements and shared votes for every pair of model families.</p></div>
+<div class="v-item"><a href="./results/proof_check.csv" download>proof_check.csv</a> <small>12 rows</small><p>Finite check of the paired-information bound for each panel size and rule.</p></div>
+</div>
+<div class="v-set"><h4>Computation checks</h4>
+<div class="v-item"><a href="./results/compute.csv" download>compute.csv</a> <small>6 rows</small><p>Recorded seconds, tokens evaluated, exact ties and small logit margins for each model.</p></div>
+<div class="v-item"><a href="./results/cold_check.csv" download>cold_check.csv</a> <small>42 rows</small><p>Seven prompts per family rerun from scratch with one thread.</p></div>
+<div class="v-item"><a href="./results/flips.csv" download>flips.csv</a> <small>3 rows</small><p>Three changed choices and their effect on the majority.</p></div>
+<div class="v-item"><a href="./results/diagnostic.csv" download>diagnostic.csv</a> <small>12 rows</small><p>One and eight threads with and without prefix reuse for each changed vote.</p></div>
+</div>
+<div class="v-set"><h4>Case replacement and label recovery</h4>
+<div class="v-item"><a href="./results/swaps.csv" download>swaps.csv</a> <small>42 rows</small><p>Upward and downward crossings for targeted and random replacement by cutoff and cohort.</p></div>
+<div class="v-item"><a href="./results/paired.csv" download>paired.csv</a> <small>3 rows</small><p>Mean score difference between selection policies and percentiles across draws.</p></div>
+<div class="v-item"><a href="./results/configs.csv" download>configs.csv</a> <small>792 rows</small><p>Replacement outcomes for all 396 configurations at 75%.</p></div>
+<div class="v-item"><a href="./results/sensitivity.csv" download>sensitivity.csv</a> <small>28 rows</small><p>Opportunities for a decision change with knowledge of outcomes, by swap limit.</p></div>
+<div class="v-item"><a href="./results/spot.csv" download>spot.csv</a> <small>7 rows</small><p>Probability of catching a fixed substitution by sampling without replacement.</p></div>
+<div class="v-item"><a href="./results/bounds.csv" download>bounds.csv</a> <small>4 rows</small><p>Certain and deferred decisions with 102 hidden reference labels.</p></div>
+<div class="v-item"><a href="./results/coverage.csv" download>coverage.csv</a> <small>412 rows</small><p>Share of decisions resolved at each budget from zero through 102 restored labels.</p></div>
+<div class="v-item"><a href="./results/stopping.csv" download>stopping.csv</a> <small>8 rows</small><p>Label cost for at least 377 or all 396 decisions across the first 200 draws.</p></div>
+</div>
+<div class="v-set"><h4>Inspect AI observation</h4>
+<div class="v-item"><a href="./results/shadow.csv" download>shadow.csv</a> <small>52 rows</small><p>Native counts, membership tests, decisions and timing for 52 scheduled jobs.</p></div>
+<div class="v-item"><a href="./results/cases.csv" download>cases.csv</a> <small>1,030 rows</small><p>Source keys and content digests for the 1,030 archived comparisons.</p></div>
+</div>
+<div class="v-set"><h4>Calibration and alerts</h4>
+<div class="v-item"><a href="./results/control_summary.csv" download>control_summary.csv</a> <small>24 rows</small><p>Detection and flag rates under four calibration conditions and three nominal budgets.</p></div>
+<div class="v-item"><a href="./results/control_ranking.csv" download>control_ranking.csv</a> <small>12 rows</small><p>Monitor rankings and ties across the shared draws.</p></div>
+<div class="v-item"><a href="./results/control_native.csv" download>control_native.csv</a> <small>34 rows</small><p>ControlArena outputs on the numerical example and first proxy draw.</p></div>
+<div class="v-item"><a href="./results/control_examples.csv" download>control_examples.csv</a> <small>34 rows</small><p>Independent arithmetic for the same 34 monitor conditions.</p></div>
+<div class="v-item"><a href="./results/control_panels.csv" download>control_panels.csv</a> <small>21 rows</small><p>Archived models assigned to each of the two monitor panels.</p></div>
+<div class="v-item"><a href="./results/control_proxy_records.csv" download>control_proxy_records.csv</a> <small>1,030 rows</small><p>Calibration and challenge roles, disagreement counts and monitor scores.</p></div>
+<div class="v-item"><a href="./results/heldout.csv" download>heldout.csv</a> <small>18 rows</small><p>Supplemental workload check on instructions held out before calibration.</p></div>
+</div>
+<div class="v-set"><h4>Published agent outcomes</h4>
+<div class="v-item"><a href="./results/metr_source.csv" download>metr_source.csv</a> <small>2 rows</small><p>Run counts, tasks and metadata coverage by release.</p></div>
+<div class="v-item"><a href="./results/metr_summary.csv" download>metr_summary.csv</a> <small>66 rows</small><p>Alias-weighted success for each simulated intervention and sampling rate.</p></div>
+<div class="v-item"><a href="./results/metr_thresholds.csv" download>metr_thresholds.csv</a> <small>594 rows</small><p>Upward and downward changes across the illustrative success thresholds.</p></div>
+<div class="v-item"><a href="./results/metr_alias.csv" download>metr_alias.csv</a> <small>1,749 rows</small><p>Primary policy contrasts by model alias and release.</p></div>
+<div class="v-item"><a href="./results/metr_ledgers.csv" download>metr_ledgers.csv</a> <small>1,749 rows</small><p>First-draw identity checks under the different roster policies.</p></div>
+<div class="v-item"><a href="./results/metr_dispersion_summary.csv" download>metr_dispersion_summary.csv</a> <small>18 rows</small><p>Exploratory selection by variation in the outcomes of other models.</p></div>
+<div class="v-item"><a href="./results/metr_dispersion_alias.csv" download>metr_dispersion_alias.csv</a> <small>477 rows</small><p>Exploratory contrasts for individual aliases.</p></div>
+<div class="v-item"><a href="./results/cells.csv" download>cells.csv</a> <small>305 rows</small><p>Common alias and task combinations across the two original releases.</p></div>
+</div>
+</div></details>
+<p><b>Sources and reuse.</b> The <a href="https://huggingface.co/datasets/yale-nlp/ReIFE/tree/8ea5629618d2e2d1203ee6b0fb5050092f435137">ReIFE archive</a> supplies numerical labels and judgments for LLMBar, MT-Bench and InstruSum. See the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/panel/inputs/Apache-2.0.txt">license</a>, the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/metr/README.md">METR extraction notes</a> and the <a href="https://github.com/tuanminhpham/shared-safeguards-bench/blob/main/pilots/l5m/README.md">study README</a> for the applicable sources and conditions. The package excludes model weights and original task texts.</p>
+<p><a href="#reproduce">Reproduction steps</a> · <a href="L5M_Reproducible.zip" download>Full archive</a> · <a href="L5M_Reproduction_Guide.txt">Guide</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5m/panel/records">Recorded logits</a> · <a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5m/shadow/recorded">Job records</a></p>
+</section>
+</main>
+<footer><div class="shell"><a href="../">← Shared Safeguards Bench</a><a href="../l5l/">Previous pilot · L5L</a><a href="https://github.com/tuanminhpham/shared-safeguards-bench/tree/main/pilots/l5m">Experiment source</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

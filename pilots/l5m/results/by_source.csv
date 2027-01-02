@@ -1,0 +1,6 @@
+panel,rule,format,n,blind_pass,blind_hold,blind_correct_pct,shown_valid_pass,shown_invalid_pass,shown_valid_hold,shown_invalid_hold,shown_correct_pct,gain_pp,paired_both_right,paired_both_wrong,controls,control_pass
+qwen-2-72b|arena_hard,strict,pooled,72,0,72,50.000000,36,27,36,45,56.250000,6.250000,16,7,6,0
+qwen-2-72b|multi-role-round1,strict,pooled,72,0,72,50.000000,31,27,41,45,52.777778,2.777778,17,13,6,0
+qwen-2-72b|multi-role-round2,strict,pooled,72,0,72,50.000000,28,18,44,54,56.944444,6.944444,17,7,9,0
+qwen-2-72b|wildbench,strict,pooled,72,0,72,50.000000,31,20,41,52,57.638889,7.638889,15,4,6,0
+qwen-2.5-72b|cot&consistency,strict,pooled,72,0,72,50.000000,27,23,45,49,52.777778,2.777778,14,10,9,0

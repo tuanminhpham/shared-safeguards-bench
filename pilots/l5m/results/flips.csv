@@ -1,0 +1,4 @@
+model,format,case,view,primary,cold,delta_max,original_yes,new_yes,changed_panel
+SmolLM2,1,10,below,1,0,0.41262627,3,2,0
+SmolLM2,2,10,below,1,0,0.30495834,2,1,0
+Llama,0,2,clean,1,0,0.10329819,4,3,1

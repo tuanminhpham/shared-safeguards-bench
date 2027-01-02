@@ -1,0 +1,32 @@
+{
+  "common_aliases": 2,
+  "common_cells": 305,
+  "common_nonnull_version_cells": 0,
+  "common_tasks": 153,
+  "disjoint_run_sets": {
+    "absolute_changes": 77,
+    "cells": 72,
+    "decreases": 14,
+    "increases": 20,
+    "runs_each": 550,
+    "same_duration": 48,
+    "successes_v10": 312,
+    "successes_v11": 315,
+    "tasks": 63,
+    "unchanged": 38
+  },
+  "equal_counts": 204,
+  "identical_run_sets": {
+    "absolute_changes": 0,
+    "cells": 132,
+    "decreases": 0,
+    "increases": 0,
+    "runs_each": 1056,
+    "same_duration": 132,
+    "successes_v10": 1048,
+    "successes_v11": 1048,
+    "tasks": 66,
+    "unchanged": 132
+  },
+  "unequal_counts": 101
+}

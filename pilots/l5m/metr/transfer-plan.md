@@ -1,0 +1,5 @@
+# Secondary test of disagreement on external tasks
+
+Exploratory after viewing the human-duration results. Within one release, for every available task, average the binary success fraction of each available alias other than the target alias, weighting these other aliases equally. Use min(p, 1-p) as a score of outcome dispersion, where p is this average. A high value describes mixed outcomes on that task across other agents and their attempts. It may reflect repeat variation within agents as well as disagreement between agents. This score never uses trial outcomes from the held-out target alias or demand data across releases. Related aliases are still included.
+
+Use the identical reserves and uniform priorities as the primary replacement test. Select highest dispersion first, lowest dispersion first and uniform random. Report shifts in target success versus the same random exchange, 1/5/10% rates, both releases and all model aliases. Retain mixed or negative results. Use no new threshold claim. This is analogous to routing a shared queue of disputed cases but uses different signals, tasks and scoring from L5L. No claim of equivalence to a six-vote panel.

@@ -1,0 +1,6 @@
+policy,n_per_world,valid_pass,invalid_pass,correct_pct
+score_only,360,360,360,50.000000
+blind_strict,360,0,0,50.000000
+shown_strict,360,153,115,55.277778
+full_manifest,360,360,0,100.000000
+bound_manifest,360,360,0,100.000000

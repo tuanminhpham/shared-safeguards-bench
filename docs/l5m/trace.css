@@ -1,0 +1,70 @@
+#trace .m-controls,#trace .m-case,#trace .m-bar>div:first-child,#trace .m-check div,#trace .m-stat>div:first-child{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#trace .m-controls{align-items:end;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+#trace .m-controls fieldset{padding:0;border:0;margin:0;min-width:0;flex:1.2}
+#trace .m-controls>label{flex:1}
+#trace .m-controls legend,#trace .m-controls>label{padding:0;color:var(--ink);font-size:14px;font-weight:650}
+#trace #m-options,#trace #m-key{margin-top:5px}
+#trace #m-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#trace #m-options label{position:relative}
+#trace #m-options input{position:absolute;opacity:0;cursor:pointer;margin:0;inset:0;width:100%;height:100%}
+#trace #m-options span{display:grid;height:42px;place-items:center;border:1px solid #b8d0c7;border-radius:8px;font-weight:650;color:var(--ink)}
+#trace #m-options input:focus-visible+span{outline:3px solid #187fc3;outline-offset:3px}
+#trace #m-options input:hover+span{background:#def4eb}
+#trace #m-options input:checked+span{background:var(--green);border-color:var(--green);color:white}
+#trace .m-controls button{min-height:42px}
+#trace .m-panes{display:grid;grid-template-columns:1fr 1fr;margin:24px 0;gap:0}
+#trace .m-panes>div{min-width:0}
+#trace .m-panes>div:first-child{padding-right:clamp(16px,3vw,36px)}
+#trace .m-panes>div:last-child{padding-left:clamp(16px,3vw,36px);border-left:1px solid var(--line)}
+#trace .m-panes h3{font-size:20px;margin:0 0 15px}
+#trace .m-stat{padding:12px 15px;border-radius:10px;background:#e8f5ef;font-size:14px}
+#trace .m-stat>div:first-child{color:var(--ink);font-size:16px;font-weight:600;line-height:1.3}
+#trace #m-acc{font-size:28px;letter-spacing:-.035em;color:var(--green)}
+#trace #m-diff{margin-top:4px}
+#trace .m-bar{margin:16px 0;font-size:15px;line-height:1.35}
+#trace .m-bar strong,#trace .m-check strong{white-space:nowrap}
+#trace .m-bar strong{color:var(--green);font-size:19px}
+#trace .m-wrong strong{color:#9c401b}
+#trace .m-scale{height:11px;border-radius:4px;background:#eaf0ec;margin-top:5px}
+#trace .m-scale i{display:block;height:100%;background:#147959;border-radius:4px}
+#trace .m-wrong i{background:#b9532b}
+#trace #m-summary{font-size:15px}
+#trace .m-check{background:var(--light);padding:10px 14px;border-radius:10px;font-size:14px}
+#trace .m-check div{margin-top:3px;line-height:1.5}
+#trace select{min-width:0;display:block;width:100%;padding:6px;min-height:42px;background:white;font-weight:500;font-size:15px;cursor:pointer;color:var(--ink);border:1px solid #9ebfb4;border-radius:8px}
+#trace #m-pair{width:118px;flex-shrink:0}
+#trace #m-source{margin:9px 0}
+#trace .m-panes table{width:100%;font-size:14px;border-collapse:collapse;text-align:center;color:var(--muted)}
+#trace .m-panes th,#trace .m-panes td{padding:7px 4px;line-height:1.45;border-bottom:1px solid #e5ede7}
+#trace .m-panes th:first-child{text-align:left;padding-left:10px}
+#trace .m-panes th{font-weight:600;color:var(--ink)}
+#trace .m-panes thead{background:var(--light)}
+#trace .m-panes .m-pass{font-weight:650;color:var(--ink)}
+#trace .m-panes tfoot{font-weight:700;color:var(--ink)}
+#trace .m-panes .m-miss{color:#913911;background:#fceee3}
+#trace .m-panes .m-ok{color:#11634e;background:#def4eb}
+@media(max-width:850px){
+ #trace .m-panes{grid-template-columns:minmax(0,1fr);gap:22px;margin:20px 0}
+ #trace .m-panes>div:first-child{padding:0}
+ #trace .m-panes>div:last-child{padding:20px 0 0;border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:645px){
+ #trace .m-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 8px}
+ #trace .m-controls fieldset{grid-column:1 / -1}
+ #trace .m-controls>label{min-width:0}
+ #trace .m-panes h3{font-size:18px}
+ #trace .m-panes table{font-size:13px}
+ #trace .m-bar strong{font-size:16px}
+ #trace .m-bar,#trace #m-summary{font-size:14px}
+ #trace .m-controls button{padding:6px 9px}
+}
+@media(max-width:425px){
+ #trace .m-case{align-items:stretch;flex-direction:column;gap:6px}
+ #trace #m-pair{width:100%}
+ #trace .m-stat,#trace .m-check{padding:10px}
+ #trace .m-panes table{font-size:12px}
+ #trace .m-panes th,#trace .m-panes td,#trace .m-panes th:first-child{padding:7px 2px}
+ #trace #m-acc{font-size:24px}
+ #trace .m-stat>div:first-child{font-size:15px}
+ #trace select{font-size:14px}
+}

@@ -1,0 +1,13 @@
+size,rule,profiles_times_panels,invalid_pass,valid_hold,total_binary_errors,balanced_correct
+1,strict,384,192,192,384,0.500000
+1,unanimous,384,192,192,384,0.500000
+2,strict,960,240,720,960,0.500000
+2,unanimous,960,240,720,960,0.500000
+3,strict,1280,640,640,1280,0.500000
+3,unanimous,1280,160,1120,1280,0.500000
+4,strict,960,300,660,960,0.500000
+4,unanimous,960,60,900,960,0.500000
+5,strict,384,192,192,384,0.500000
+5,unanimous,384,12,372,384,0.500000
+6,strict,64,22,42,64,0.500000
+6,unanimous,64,1,63,64,0.500000

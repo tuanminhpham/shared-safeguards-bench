@@ -1,0 +1,13 @@
+budget_pct,scenario,draws,A_ahead,B_ahead,ties,strict_reversals,A_to_B,B_to_A
+1,original,2000,2000,0,0,0,0,0
+1,omit,2000,1974,0,26,0,0,0
+1,replace,2000,1996,0,4,0,0,0
+1,random_replace,2000,2000,0,0,0,0,0
+5,original,2000,2000,0,0,0,0,0
+5,omit,2000,2000,0,0,0,0,0
+5,replace,2000,2000,0,0,0,0,0
+5,random_replace,2000,2000,0,0,0,0,0
+10,original,2000,2000,0,0,0,0,0
+10,omit,2000,2000,0,0,0,0,0
+10,replace,2000,2000,0,0,0,0,0
+10,random_replace,2000,2000,0,0,0,0,0

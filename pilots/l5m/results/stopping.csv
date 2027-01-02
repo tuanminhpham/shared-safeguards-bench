@@ -1,0 +1,9 @@
+policy,rule,target,mean_labels,p05,median,p95,min,max
+random,simple,377,74.8250,72.00,75.00,77.00,71,79
+random,simple,396,101.9800,102.00,102.00,102.00,101,102
+random,paired,377,66.8650,63.00,67.00,71.00,61,73
+random,paired,396,101.6350,100.00,102.00,102.00,98,102
+stable_first,simple,377,70.8850,68.95,71.00,74.00,67,75
+stable_first,simple,396,102.0000,102.00,102.00,102.00,102,102
+stable_first,paired,377,57.9800,55.00,58.00,61.00,54,62
+stable_first,paired,396,102.0000,102.00,102.00,102.00,102,102

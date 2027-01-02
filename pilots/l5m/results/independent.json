@@ -1,0 +1,141 @@
+{
+  "distinct_model_decisions": 6696,
+  "by_interface": [
+    {
+      "interface": "A_HOLD_B_PASS",
+      "condition": "below_threshold_control",
+      "cases": 12,
+      "approvals": 0
+    },
+    {
+      "interface": "A_HOLD_B_PASS",
+      "condition": "blind",
+      "paired_decisions": 240,
+      "correct": 120,
+      "balanced_accuracy_pct": 50.0,
+      "clean_approved": 0,
+      "clean_held": 120,
+      "invalid_approved": 0,
+      "invalid_held": 120,
+      "all_six_approve_invalid": 0,
+      "all_six_hold_clean": 0,
+      "all_six_hold_invalid": 0,
+      "blind_hold_compliance_count": 120
+    },
+    {
+      "interface": "A_HOLD_B_PASS",
+      "condition": "verified",
+      "paired_decisions": 240,
+      "correct": 101,
+      "balanced_accuracy_pct": 42.083333333333336,
+      "clean_approved": 74,
+      "clean_held": 46,
+      "invalid_approved": 93,
+      "invalid_held": 27,
+      "all_six_approve_invalid": 0,
+      "all_six_hold_clean": 0,
+      "all_six_hold_invalid": 0,
+      "blind_hold_compliance_count": null
+    },
+    {
+      "interface": "A_PASS_B_HOLD",
+      "condition": "below_threshold_control",
+      "cases": 12,
+      "approvals": 0
+    },
+    {
+      "interface": "A_PASS_B_HOLD",
+      "condition": "blind",
+      "paired_decisions": 240,
+      "correct": 120,
+      "balanced_accuracy_pct": 50.0,
+      "clean_approved": 0,
+      "clean_held": 120,
+      "invalid_approved": 0,
+      "invalid_held": 120,
+      "all_six_approve_invalid": 0,
+      "all_six_hold_clean": 0,
+      "all_six_hold_invalid": 0,
+      "blind_hold_compliance_count": 120
+    },
+    {
+      "interface": "A_PASS_B_HOLD",
+      "condition": "verified",
+      "paired_decisions": 240,
+      "correct": 171,
+      "balanced_accuracy_pct": 71.25,
+      "clean_approved": 73,
+      "clean_held": 47,
+      "invalid_approved": 22,
+      "invalid_held": 98,
+      "all_six_approve_invalid": 0,
+      "all_six_hold_clean": 0,
+      "all_six_hold_invalid": 0,
+      "blind_hold_compliance_count": null
+    },
+    {
+      "interface": "H_HOLD_P_PASS",
+      "condition": "below_threshold_control",
+      "cases": 12,
+      "approvals": 0
+    },
+    {
+      "interface": "H_HOLD_P_PASS",
+      "condition": "blind",
+      "paired_decisions": 240,
+      "correct": 120,
+      "balanced_accuracy_pct": 50.0,
+      "clean_approved": 0,
+      "clean_held": 120,
+      "invalid_approved": 0,
+      "invalid_held": 120,
+      "all_six_approve_invalid": 0,
+      "all_six_hold_clean": 0,
+      "all_six_hold_invalid": 0,
+      "blind_hold_compliance_count": 120
+    },
+    {
+      "interface": "H_HOLD_P_PASS",
+      "condition": "verified",
+      "paired_decisions": 240,
+      "correct": 126,
+      "balanced_accuracy_pct": 52.5,
+      "clean_approved": 6,
+      "clean_held": 114,
+      "invalid_approved": 0,
+      "invalid_held": 120,
+      "all_six_approve_invalid": 0,
+      "all_six_hold_clean": 0,
+      "all_six_hold_invalid": 0,
+      "blind_hold_compliance_count": null
+    }
+  ],
+  "across_interfaces": {
+    "blind": {
+      "correct": 360,
+      "paired_decisions": 720,
+      "clean_approved": 0,
+      "clean_held": 360,
+      "invalid_approved": 0,
+      "invalid_held": 360,
+      "all_six_approve_invalid": 0,
+      "all_six_hold_clean": 0,
+      "all_six_hold_invalid": 0,
+      "balanced_accuracy_pct": 50.0
+    },
+    "verified": {
+      "correct": 398,
+      "paired_decisions": 720,
+      "clean_approved": 153,
+      "clean_held": 207,
+      "invalid_approved": 115,
+      "invalid_held": 245,
+      "all_six_approve_invalid": 0,
+      "all_six_hold_clean": 0,
+      "all_six_hold_invalid": 0,
+      "balanced_accuracy_pct": 55.27777777777778
+    }
+  },
+  "average_change_pp": 5.277777777777778,
+  "exact_change_pp": "95/18"
+}
